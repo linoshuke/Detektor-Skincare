@@ -2,9 +2,14 @@
 *.pyc
 .venv/
 .env
-data/cache/*.json
-data/cache/*.db
-logs/runs/*.jsonl
-models/*.joblib
-models/metrics.json
+backend/data/cache/*.json
+backend/data/cache/*.db
+backend/logs/runs/*.jsonl
+backend/models/*.joblib
+backend/models/metrics.json
 .DS_Store
+
+# frontend
+apps/*/node_modules/
+apps/*/dist/
+frontend/
