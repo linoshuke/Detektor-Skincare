@@ -1,0 +1,552 @@
+{
+  "n": 40,
+  "passed": 40,
+  "pass_rate": 1.0,
+  "by_category": {
+    "halal_ok": {
+      "n": 1,
+      "passed": 1
+    },
+    "halal_missing_key": {
+      "n": 1,
+      "passed": 1
+    },
+    "halal_401": {
+      "n": 2,
+      "passed": 2
+    },
+    "halal_timeout": {
+      "n": 1,
+      "passed": 1
+    },
+    "halal_mismatch": {
+      "n": 1,
+      "passed": 1
+    },
+    "halal_brand_only": {
+      "n": 1,
+      "passed": 1
+    },
+    "bpom_no_url": {
+      "n": 1,
+      "passed": 1
+    },
+    "bpom_empty": {
+      "n": 1,
+      "passed": 1
+    },
+    "bpom_401": {
+      "n": 1,
+      "passed": 1
+    },
+    "obf_timeout": {
+      "n": 2,
+      "passed": 2
+    },
+    "obf_empty": {
+      "n": 2,
+      "passed": 2
+    },
+    "obf_malformed": {
+      "n": 1,
+      "passed": 1
+    },
+    "ambiguous_pending": {
+      "n": 1,
+      "passed": 1
+    },
+    "ambiguous_resolved": {
+      "n": 1,
+      "passed": 1
+    },
+    "barcode_missing": {
+      "n": 1,
+      "passed": 1
+    },
+    "barcode_ok": {
+      "n": 1,
+      "passed": 1
+    },
+    "expiry_expired": {
+      "n": 1,
+      "passed": 1
+    },
+    "expiry_unknown": {
+      "n": 1,
+      "passed": 1
+    },
+    "expiry_needs_review": {
+      "n": 1,
+      "passed": 1
+    },
+    "user_expiry_fallback": {
+      "n": 1,
+      "passed": 1
+    },
+    "user_ingredients_fallback": {
+      "n": 1,
+      "passed": 1
+    },
+    "ingredients_unavailable": {
+      "n": 1,
+      "passed": 1
+    },
+    "product_only_scoped": {
+      "n": 1,
+      "passed": 1
+    },
+    "compare_ok": {
+      "n": 1,
+      "passed": 1
+    },
+    "compare_incomplete": {
+      "n": 2,
+      "passed": 2
+    },
+    "compare_one_ref": {
+      "n": 1,
+      "passed": 1
+    },
+    "compare_three": {
+      "n": 1,
+      "passed": 1
+    },
+    "clarify": {
+      "n": 1,
+      "passed": 1
+    },
+    "halal_label_only": {
+      "n": 1,
+      "passed": 1
+    },
+    "ingredient_flags": {
+      "n": 1,
+      "passed": 1
+    },
+    "typo_brand_clarify": {
+      "n": 2,
+      "passed": 2
+    },
+    "resolution_guard": {
+      "n": 2,
+      "passed": 2
+    },
+    "ingredient_missing": {
+      "n": 1,
+      "passed": 1
+    },
+    "bpom_timeout": {
+      "n": 1,
+      "passed": 1
+    }
+  },
+  "failure_count": 0,
+  "failures": [],
+  "scenarios": [
+    {
+      "id": "S01",
+      "category": "halal_ok",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 10
+    },
+    {
+      "id": "S02",
+      "category": "halal_missing_key",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 4
+    },
+    {
+      "id": "S03",
+      "category": "halal_401",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 4
+    },
+    {
+      "id": "S04",
+      "category": "halal_timeout",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 3
+    },
+    {
+      "id": "S05",
+      "category": "halal_mismatch",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 4
+    },
+    {
+      "id": "S06",
+      "category": "halal_brand_only",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 3
+    },
+    {
+      "id": "S07",
+      "category": "bpom_no_url",
+      "query": "cek bpom wardah uv shield",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 5
+    },
+    {
+      "id": "S08",
+      "category": "bpom_empty",
+      "query": "cek bpom wardah uv shield",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 3
+    },
+    {
+      "id": "S09",
+      "category": "bpom_401",
+      "query": "cek bpom wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 3
+    },
+    {
+      "id": "S10",
+      "category": "obf_timeout",
+      "query": "cek halal somethinc niacinamide serum",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S11",
+      "category": "obf_empty",
+      "query": "cek halal somethinc niacinamide serum",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 5
+    },
+    {
+      "id": "S12",
+      "category": "obf_malformed",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": "pending",
+      "checks": 6
+    },
+    {
+      "id": "S13",
+      "category": "ambiguous_pending",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": "pending",
+      "checks": 6
+    },
+    {
+      "id": "S14",
+      "category": "ambiguous_resolved",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S15",
+      "category": "barcode_missing",
+      "query": "cek barcode 8999999999999",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 4
+    },
+    {
+      "id": "S16",
+      "category": "barcode_ok",
+      "query": "cek halal barcode 8998866200123",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S17",
+      "category": "expiry_expired",
+      "query": "masih aman gak hanasui lip cream expired 2025",
+      "ok": true,
+      "risk": "high",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S18",
+      "category": "expiry_unknown",
+      "query": "cek expired hanasui lip cream",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 3
+    },
+    {
+      "id": "S19",
+      "category": "expiry_needs_review",
+      "query": "cek expired hanasui lip cream",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 2
+    },
+    {
+      "id": "S20",
+      "category": "user_expiry_fallback",
+      "query": "cek expired hanasui lip cream",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 5
+    },
+    {
+      "id": "S21",
+      "category": "user_ingredients_fallback",
+      "query": "cek kandungan hanasui lip cream",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 5
+    },
+    {
+      "id": "S22",
+      "category": "ingredients_unavailable",
+      "query": "cek kandungan hanasui lip cream",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 4
+    },
+    {
+      "id": "S23",
+      "category": "product_only_scoped",
+      "query": "cek wardah uv shield",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 10
+    },
+    {
+      "id": "S24",
+      "category": "compare_ok",
+      "query": "bandingkan wardah uv shield dan emina bright stuff serum",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S25",
+      "category": "compare_incomplete",
+      "query": "bandingkan wardah uv shield dan serum ajaib premium",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": "pending",
+      "checks": 6
+    },
+    {
+      "id": "S26",
+      "category": "compare_one_ref",
+      "query": "bandingkan brand yang bagus",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 6
+    },
+    {
+      "id": "S27",
+      "category": "compare_three",
+      "query": "bandingkan wardah uv shield, azarine hydrasoothe, dan carasun solar smart",
+      "ok": true,
+      "risk": "mixed",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 5
+    },
+    {
+      "id": "S28",
+      "category": "clarify",
+      "query": "cek",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 6
+    },
+    {
+      "id": "S29",
+      "category": "halal_label_only",
+      "query": "cek halal emina bright stuff serum",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 5
+    },
+    {
+      "id": "S30",
+      "category": "ingredient_flags",
+      "query": "cek kandungan emina bright stuff serum",
+      "ok": true,
+      "risk": "medium",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 4
+    },
+    {
+      "id": "S31",
+      "category": "typo_brand_clarify",
+      "query": "cek halal warda uv shield",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 10
+    },
+    {
+      "id": "S32",
+      "category": "typo_brand_clarify",
+      "query": "bpom skintifik 5x ceramide aman?",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 8
+    },
+    {
+      "id": "S33",
+      "category": "resolution_guard",
+      "query": "cek halal wardah serum",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": "pending",
+      "checks": 9
+    },
+    {
+      "id": "S34",
+      "category": "resolution_guard",
+      "query": "cek kandungan hanasui lip cream",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S35",
+      "category": "ingredient_missing",
+      "query": "cek kandungan barcode 8998866200123",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S36",
+      "category": "obf_empty",
+      "query": "cek bpom wardah uv shield aqua fresh essence",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S37",
+      "category": "obf_timeout",
+      "query": "cek bpom somethinc niacinamide serum",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S38",
+      "category": "bpom_timeout",
+      "query": "cek bpom wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S39",
+      "category": "halal_401",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S40",
+      "category": "compare_incomplete",
+      "query": "bandingkan wardah uv shield dan produk gaib xyz",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 7
+    }
+  ],
+  "notes": [
+    "Offline fakes; no network and no LLM.",
+    "Failure modes injected: timeout, 401, empty, malformed, mismatch, missing barcode, expired, ambiguous.",
+    "A scenario passes only when every expected invariant holds."
+  ]
+}

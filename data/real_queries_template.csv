@@ -1,0 +1,3 @@
+query,expected_intents,expected_brand,expected_product,expected_behavior,notes,labeler,split
+cek wardah uv shield aqua fresh,check_product,wardah,wardah uv shield aqua fresh,resolve,contoh baris; hapus sebelum freeze,A,dev
+apakah hanasui lip cream ini halal,check_halal|check_product,hanasui,hanasui lip cream,resolve,contoh baris; hapus sebelum freeze,A,test

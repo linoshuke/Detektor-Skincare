@@ -1,0 +1,144 @@
+from __future__ import annotations
+
+import json
+
+import httpx
+
+from agent.llm.client import GeminiClient
+from agent.llm.config import GeminiConfig
+from agent.llm.quota import QuotaStore
+
+
+def _cfg(tmp_path, **overrides):
+    base = dict(
+        enabled=True,
+        api_key="test-key",
+        model="gemini-3.5-flash-lite",
+        base_url="https://gemini.test/v1beta",
+        rpm=10,
+        tpm=100000,
+        rpd=100,
+        tpd=1000000,
+        max_output_tokens=64,
+        temperature=0.0,
+        timeout_s=5.0,
+        max_retries=0,
+        usage_db=str(tmp_path / "usage.db"),
+    )
+    base.update(overrides)
+    return GeminiConfig(**base)
+
+
+def test_generate_success_records_usage(tmp_path):
+    def handler(request: httpx.Request):
+        assert request.headers.get("x-goog-api-key") == "test-key"
+        assert request.url.path.endswith("/models/gemini-3.5-flash-lite:generateContent")
+        body = json.loads(request.content.decode("utf-8"))
+        assert body["contents"][0]["parts"][0]["text"] == "hello"
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [{"content": {"parts": [{"text": "OK"}]}}],
+                "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 1, "totalTokenCount": 4},
+            },
+        )
+
+    client = GeminiClient(config=_cfg(tmp_path), transport=httpx.MockTransport(handler))
+    res = client.generate("hello")
+    assert res.ok is True
+    assert res.text == "OK"
+    assert res.total_tokens == 4
+    snap = QuotaStore(tmp_path / "usage.db").snapshot(rpm=10, tpm=100000, rpd=100, tpd=1000000)
+    assert snap.day_requests == 1
+    assert snap.day_tokens == 4
+
+
+def test_disabled_does_not_call_network(tmp_path):
+    called = {"n": 0}
+
+    def handler(request: httpx.Request):
+        called["n"] += 1
+        return httpx.Response(200, json={})
+
+    client = GeminiClient(config=_cfg(tmp_path, enabled=False), transport=httpx.MockTransport(handler))
+    res = client.ping()
+    assert res.ok is False
+    assert res.status == "disabled"
+    assert called["n"] == 0
+
+
+def test_missing_key_does_not_call_network(tmp_path):
+    called = {"n": 0}
+
+    def handler(request: httpx.Request):
+        called["n"] += 1
+        return httpx.Response(200, json={})
+
+    client = GeminiClient(config=_cfg(tmp_path, api_key=""), transport=httpx.MockTransport(handler))
+    res = client.generate("hello")
+    assert res.ok is False
+    assert res.status == "no_key"
+    assert called["n"] == 0
+
+
+def test_unauthorized_returns_safe_error(tmp_path):
+    secret = "top-secret-key"
+
+    def handler(request: httpx.Request):
+        return httpx.Response(401, json={"error": {"status": "UNAUTHENTICATED", "message": "API key invalid"}})
+
+    client = GeminiClient(config=_cfg(tmp_path, api_key=secret), transport=httpx.MockTransport(handler))
+    res = client.generate("hello")
+    assert res.ok is False
+    assert res.status == "unauthorized"
+    assert secret not in (res.error or "")
+    assert "invalid" in (res.error or "").lower()
+
+
+def test_rate_limited_parses_retry_after(tmp_path):
+    def handler(request: httpx.Request):
+        return httpx.Response(
+            429,
+            headers={"retry-after": "7"},
+            json={
+                "error": {
+                    "status": "RESOURCE_EXHAUSTED",
+                    "message": "Quota exceeded",
+                    "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "7s"}],
+                }
+            },
+        )
+
+    client = GeminiClient(config=_cfg(tmp_path), transport=httpx.MockTransport(handler))
+    res = client.generate("hello")
+    assert res.ok is False
+    assert res.status == "rate_limited"
+    assert res.retry_after_s == 7
+
+
+def test_malformed_json_is_handled(tmp_path):
+    def handler(request: httpx.Request):
+        return httpx.Response(200, content=b"not-json")
+
+    client = GeminiClient(config=_cfg(tmp_path), transport=httpx.MockTransport(handler))
+    res = client.generate("hello")
+    assert res.ok is False
+    assert res.status == "malformed_response"
+
+
+def test_quota_block_prevents_call(tmp_path):
+    called = {"n": 0}
+
+    def handler(request: httpx.Request):
+        called["n"] += 1
+        return httpx.Response(200, json={})
+
+    cfg = _cfg(tmp_path, rpd=1)
+    store = QuotaStore(cfg.usage_db)
+    store.record(model=cfg.model, kind="generate", status="ok", total_tokens=10)
+    client = GeminiClient(config=cfg, quota=store, transport=httpx.MockTransport(handler))
+    res = client.generate("hello")
+    assert res.ok is False
+    assert res.status == "quota_blocked"
+    assert res.error == "rpd_exceeded"
+    assert called["n"] == 0

@@ -1,0 +1,249 @@
+{
+  "query": "apakah azarine sunscreen halal dan aman bahannya?",
+  "intents": [
+    "check_product",
+    "check_halal",
+    "check_ingredients"
+  ],
+  "entities": {
+    "product_name": "azarine sunscreen bahannya",
+    "brand": "azarine"
+  },
+  "candidates": [
+    {
+      "barcode": "8997208072361",
+      "name": "Hydrasoothe Sunscreen Gel SPF 45 PA ++++",
+      "brand": "Azarine",
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8997208072361/hydrasoothe-sunscreen-gel-spf-45-pa-azarine",
+      "raw": {
+        "brands": "Azarine",
+        "code": "8997208072361",
+        "product_name": "Hydrasoothe Sunscreen Gel SPF 45 PA ++++"
+      }
+    },
+    {
+      "barcode": "8997208072590",
+      "name": "Azarine Calm My Acne Sunscreen SPF 35 PA+++",
+      "brand": null,
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8997208072590/azarine-calm-my-acne-sunscreen-spf-35-pa",
+      "raw": {
+        "code": "8997208072590",
+        "product_name": "Azarine Calm My Acne Sunscreen SPF 35 PA+++"
+      }
+    },
+    {
+      "barcode": "8997208072194",
+      "name": "Sunscreen Azarine Hydra max SPF 40+ 40ml",
+      "brand": null,
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8997208072194/sunscreen-azarine-hydra-max-spf-40-40ml",
+      "raw": {
+        "code": "8997208072194",
+        "product_name": "Sunscreen Azarine Hydra max SPF 40+ 40ml"
+      }
+    },
+    {
+      "barcode": "8997208072507",
+      "name": "Cream azarine malam",
+      "brand": null,
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8997208072507/cream-azarine-malam",
+      "raw": {
+        "code": "8997208072507",
+        "product_name": "Cream azarine malam"
+      }
+    },
+    {
+      "barcode": "5995049036491",
+      "name": "Cream azarine SPF 25+ 20gram",
+      "brand": null,
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/5995049036491/cream-azarine-spf-25-20gram",
+      "raw": {
+        "code": "5995049036491",
+        "product_name": "Cream azarine SPF 25+ 20gram"
+      }
+    }
+  ],
+  "product": {
+    "barcode": "8997208072361",
+    "name": "Hydrasoothe Sunscreen Gel SPF 45 PA ++++",
+    "brand": "Azarine",
+    "ingredients_text": null,
+    "labels": [],
+    "categories": [],
+    "expiration_date": null,
+    "period_after_opening": null,
+    "image_ingredients_url": null,
+    "source_url": "https://world.openbeautyfacts.org/product/8997208072361/hydrasoothe-sunscreen-gel-spf-45-pa-azarine",
+    "raw": {
+      "brands": "Azarine",
+      "code": "8997208072361",
+      "product_name": "Hydrasoothe Sunscreen Gel SPF 45 PA ++++"
+    }
+  },
+  "halal": {
+    "status": "needs_review",
+    "product_name": null,
+    "brand": null,
+    "certificate_no": null,
+    "issuer": null,
+    "valid_until": null,
+    "source": "ahmadsanusi-halal-api",
+    "evidence_url": null,
+    "note": "HALAL_API_KEY belum diisi; cek sertifikat halal dilewati (fallback ke label OBF).",
+    "raw": {}
+  },
+  "bpom": {
+    "status": "needs_review",
+    "notification_no": null,
+    "product_name": null,
+    "brand": null,
+    "registrant": null,
+    "valid_until": null,
+    "source": "bpom-api",
+    "note": "HALAL_API_KEY belum diisi; cek BPOM API dilewati.",
+    "raw": {}
+  },
+  "expiry": {
+    "status": "unknown",
+    "expiration_date": null,
+    "period_after_opening": null,
+    "note": "Tanggal expired tidak ditemukan di data produk. Cek kemasan fisik (EXP/PAO)."
+  },
+  "ingredients": [],
+  "verdict": {
+    "overall_risk": "medium",
+    "halal": "needs_review",
+    "bpom": "needs_review",
+    "expiry": "unknown",
+    "ingredient_flags": [],
+    "reasons": [
+      "status halal belum terverifikasi",
+      "status BPOM belum terverifikasi"
+    ],
+    "confidence": "medium",
+    "note": "Verdict berbasis data yang tersedia. Bukan klaim medis/hukum; verifikasi ke kemasan & sumber resmi (BPOM/BPJPH)."
+  },
+  "missing_data": [
+    "komposisi_tidak_tersedia",
+    "tanggal_expired_tidak_tersedia"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_products",
+      "args": {
+        "query": "azarine sunscreen bahannya",
+        "limit": 5
+      },
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.953966Z",
+      "duration_ms": 1971,
+      "result_preview": "[Product(barcode='8997208072361', name='Hydrasoothe Sunscreen Gel SPF 45 PA ++++', brand='Azarine', ingredients_text=None, labels=[], categories=[], expiration_date=None, period_after_opening=None, image_ingredients_url=...",
+      "source": "openbeautyfacts"
+    },
+    {
+      "step": 2,
+      "tool": "resolve_product",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.956358Z",
+      "duration_ms": 2,
+      "result_preview": "{\"selected\": \"Hydrasoothe Sunscreen Gel SPF 45 PA ++++\", \"barcode\": \"8997208072361\", \"brand\": \"Azarine\", \"candidates\": 5}",
+      "source": "local-selection"
+    },
+    {
+      "step": 3,
+      "tool": "get_halal_status",
+      "args": {
+        "query": "azarine sunscreen bahannya"
+      },
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.956358Z",
+      "duration_ms": 0,
+      "result_preview": "{\"status\": \"needs_review\", \"product_name\": null, \"brand\": null, \"certificate_no\": null, \"issuer\": null, \"valid_until\": null, \"source\": \"ahmadsanusi-halal-api\", \"evidence_url\": null, \"note\": \"HALAL_API_KEY belum diisi; ce...",
+      "source": "ahmadsanusi-halal-api / obf-label-fallback"
+    },
+    {
+      "step": 4,
+      "tool": "get_bpom_status",
+      "args": {
+        "query": "azarine sunscreen bahannya"
+      },
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.956358Z",
+      "duration_ms": 0,
+      "result_preview": "{\"status\": \"needs_review\", \"notification_no\": null, \"product_name\": null, \"brand\": null, \"registrant\": null, \"valid_until\": null, \"source\": \"bpom-api\", \"note\": \"HALAL_API_KEY belum diisi; cek BPOM API dilewati.\", \"raw\": ...",
+      "source": "bpom-api"
+    },
+    {
+      "step": 5,
+      "tool": "analyze_ingredients",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.958364Z",
+      "duration_ms": 2,
+      "result_preview": "[]",
+      "source": "local-ingredient-model"
+    },
+    {
+      "step": 6,
+      "tool": "check_expiry",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.958364Z",
+      "duration_ms": 0,
+      "result_preview": "{\"status\": \"unknown\", \"expiration_date\": null, \"period_after_opening\": null, \"note\": \"Tanggal expired tidak ditemukan di data produk. Cek kemasan fisik (EXP/PAO).\"}",
+      "source": "product-data"
+    },
+    {
+      "step": 7,
+      "tool": "build_verdict",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.958364Z",
+      "duration_ms": 0,
+      "result_preview": "{\"overall_risk\": \"medium\", \"halal\": \"needs_review\", \"bpom\": \"needs_review\", \"expiry\": \"unknown\", \"ingredient_flags\": [], \"reasons\": [\"status halal belum terverifikasi\", \"status BPOM belum terverifikasi\"], \"confidence\": \"...",
+      "source": "rule-engine"
+    },
+    {
+      "step": 8,
+      "tool": "propose_save_report",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:01:59.958364Z",
+      "duration_ms": 0,
+      "result_preview": "{\"action\": \"save_report\"}",
+      "source": "local"
+    }
+  ],
+  "created_at": "2026-12-12T08:01:57.978160Z"
+}

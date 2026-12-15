@@ -1,0 +1,470 @@
+{
+  "query": "cek kandungan dan halal somethinc niacinamide",
+  "intents": [
+    "check_product",
+    "check_halal",
+    "check_ingredients"
+  ],
+  "entities": {
+    "product_name": "kandungan somethinc niacinamide",
+    "brand": "kandungan"
+  },
+  "candidates": [
+    {
+      "barcode": "3600551183992",
+      "name": "Crème niacinamide correction éclat",
+      "brand": "Mixa",
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/3600551183992/creme-niacinamide-correction-eclat-mixa",
+      "raw": {
+        "brands": "Mixa",
+        "code": "3600551183992",
+        "product_name": "Crème niacinamide correction éclat"
+      }
+    },
+    {
+      "barcode": "8809891184583",
+      "name": "Biodance Radiant Vita Niacinamide Mask",
+      "brand": null,
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [
+        "nl:Beauty",
+        "nl:Gezichtsmaskers",
+        "nl:Sheet maskers",
+        "nl:Skincare"
+      ],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8809891184583/biodance-radiant-vita-niacinamide-mask",
+      "raw": {
+        "code": "8809891184583",
+        "product_name": "Biodance Radiant Vita Niacinamide Mask"
+      }
+    },
+    {
+      "barcode": "8906118414215",
+      "name": "Plum Rice Water & Niacinamide 3% Toner",
+      "brand": "Plum",
+      "ingredients_text": "Aqua, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Rice Ferment Filtrate (Sake), Butylene Glycol, Rosa Damascena (Rose) Flower Water, Methyl Gluceth-20, Sorbitol, Cyclodextrin, Avena Sativa (Oat) Kernel Extract, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xylitylglucoside, Panthenol, Sodium Gluconate, Anhydroxylitol, Xylitol, Phenoxyethanol, Ethylhexylglycerin, PEG-40 Hydrogenated Castor Oil",
+      "labels": [],
+      "categories": [
+        "en:Skin Care"
+      ],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8906118414215/plum-rice-water-niacinamide-3-toner",
+      "raw": {
+        "brands": "Plum",
+        "code": "8906118414215",
+        "product_name": "Plum Rice Water & Niacinamide 3% Toner"
+      }
+    },
+    {
+      "barcode": "8904417314755",
+      "name": "Niacinamide Face Wash",
+      "brand": "The Derma co.",
+      "ingredients_text": "Myristic Acid, Glycerin, Aqua, Glycol Stearate, PEG/PPG-8/3 Laurate, Cocamidopropyl Betaine, Xylitol, Glucose, Lauric Acid, Glycol Distearate, Potassium Hydroxide, Propylene Glycol, Phenoxyethanol, Polyquaternium-7, Titanium Dioxide, Sodium Metabisulfite, Ethylhexylglycerin, Xylitylglucoside, Anhydroxylitol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Disodium EDTA, Glyceryl Glucoside, Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Alpha-Glucan Oligosaccharide",
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8904417314755/niacinamide-face-wash-the-derma-co",
+      "raw": {
+        "brands": "The Derma co.",
+        "code": "8904417314755",
+        "product_name": "Niacinamide Face Wash"
+      }
+    },
+    {
+      "barcode": "0810052960166",
+      "name": "Watermelon glow niacinamide dew drops",
+      "brand": "Glow recipe",
+      "ingredients_text": null,
+      "labels": [],
+      "categories": [],
+      "expiration_date": null,
+      "period_after_opening": null,
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/0810052960166/watermelon-glow-niacinamide-dew-drops-glow-recipe",
+      "raw": {
+        "brands": "Glow recipe",
+        "code": "0810052960166",
+        "product_name": "Watermelon glow niacinamide dew drops"
+      }
+    }
+  ],
+  "product": {
+    "barcode": "8906118414215",
+    "name": "Plum Rice Water & Niacinamide 3% Toner",
+    "brand": "Plum",
+    "ingredients_text": "Aqua, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Rice Ferment Filtrate (Sake), Butylene Glycol, Rosa Damascena (Rose) Flower Water, Methyl Gluceth-20, Sorbitol, Cyclodextrin, Avena Sativa (Oat) Kernel Extract, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xylitylglucoside, Panthenol, Sodium Gluconate, Anhydroxylitol, Xylitol, Phenoxyethanol, Ethylhexylglycerin, PEG-40 Hydrogenated Castor Oil",
+    "labels": [],
+    "categories": [
+      "en:Skin Care"
+    ],
+    "expiration_date": null,
+    "period_after_opening": null,
+    "image_ingredients_url": null,
+    "source_url": "https://world.openbeautyfacts.org/product/8906118414215/plum-rice-water-niacinamide-3-toner",
+    "raw": {
+      "brands": "Plum",
+      "code": "8906118414215",
+      "product_name": "Plum Rice Water & Niacinamide 3% Toner"
+    }
+  },
+  "halal": {
+    "status": "needs_review",
+    "product_name": null,
+    "brand": null,
+    "certificate_no": null,
+    "issuer": null,
+    "valid_until": null,
+    "source": "ahmadsanusi-halal-api",
+    "evidence_url": null,
+    "note": "HALAL_API_KEY belum diisi; cek sertifikat halal dilewati (fallback ke label OBF).",
+    "raw": {}
+  },
+  "bpom": {
+    "status": "needs_review",
+    "notification_no": null,
+    "product_name": null,
+    "brand": null,
+    "registrant": null,
+    "valid_until": null,
+    "source": "bpom-api",
+    "note": "HALAL_API_KEY belum diisi; cek BPOM API dilewati.",
+    "raw": {}
+  },
+  "expiry": {
+    "status": "unknown",
+    "expiration_date": null,
+    "period_after_opening": null,
+    "note": "Tanggal expired tidak ditemukan di data produk. Cek kemasan fisik (EXP/PAO)."
+  },
+  "ingredients": [
+    {
+      "name": "aqua",
+      "functions": [
+        "solvent"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "niacinamide",
+      "functions": [
+        "smoothing"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "pentylene glycol",
+      "functions": [
+        "skin_conditioning",
+        "solvent"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "oryza sativa extract",
+      "functions": [
+        "skin_conditioning",
+        "bulking",
+        "skin_protecting"
+      ],
+      "confidence": 0.698,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "rice ferment filtrate",
+      "functions": [
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "butylene glycol",
+      "functions": [
+        "humectant",
+        "masking",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "rosa damascena flower water",
+      "functions": [
+        "masking",
+        "skin_conditioning",
+        "skin_protecting"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "methyl gluceth-20",
+      "functions": [
+        "humectant",
+        "moisturising"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "sorbitol",
+      "functions": [
+        "humectant",
+        "plasticiser",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "cyclodextrin",
+      "functions": [
+        "absorbent",
+        "chelating"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "avena sativa kernel extract",
+      "functions": [
+        "abrasive",
+        "antioxidant",
+        "emollient"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "hydroxyethyl acrylate sodium acryloyldimethyl taurate copolymer",
+      "functions": [
+        "emulsion_stabilising",
+        "viscosity_controlling"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "xylitylglucoside",
+      "functions": [
+        "humectant",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "panthenol",
+      "functions": [
+        "antistatic",
+        "hair_conditioning",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "sodium gluconate",
+      "functions": [
+        "chelating",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "anhydroxylitol",
+      "functions": [
+        "humectant",
+        "antimicrobial",
+        "preservative"
+      ],
+      "confidence": 0.721,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "xylitol",
+      "functions": [
+        "humectant",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "phenoxyethanol",
+      "functions": [
+        "preservative"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "ethylhexylglycerin",
+      "functions": [
+        "deodorant",
+        "skin_conditioning"
+      ],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "obf_kb+sklearn"
+    },
+    {
+      "name": "peg-40 hydrogenated castor oil",
+      "functions": [
+        "emulsifying",
+        "surfactant",
+        "viscosity_controlling"
+      ],
+      "confidence": 0.933,
+      "flags": [
+        "peg"
+      ],
+      "source": "obf_kb+sklearn"
+    }
+  ],
+  "verdict": {
+    "overall_risk": "medium",
+    "halal": "needs_review",
+    "bpom": "needs_review",
+    "expiry": "unknown",
+    "ingredient_flags": [
+      "peg"
+    ],
+    "reasons": [
+      "status halal belum terverifikasi",
+      "status BPOM belum terverifikasi",
+      "ada bahan yang perlu diperhatikan"
+    ],
+    "confidence": "high",
+    "note": "Verdict berbasis data yang tersedia. Bukan klaim medis/hukum; verifikasi ke kemasan & sumber resmi (BPOM/BPJPH)."
+  },
+  "missing_data": [
+    "tanggal_expired_tidak_tersedia"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_products",
+      "args": {
+        "query": "kandungan somethinc niacinamide",
+        "limit": 5
+      },
+      "ok": true,
+      "started_at": "2026-12-12T08:05:00.978230Z",
+      "duration_ms": 2822,
+      "result_preview": "[Product(barcode='3600551183992', name='Crème niacinamide correction éclat', brand='Mixa', ingredients_text=None, labels=[], categories=[], expiration_date=None, period_after_opening=None, image_ingredients_url=None, sou...",
+      "source": "openbeautyfacts"
+    },
+    {
+      "step": 2,
+      "tool": "resolve_product",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:05:00.983672Z",
+      "duration_ms": 5,
+      "result_preview": "{\"selected\": \"Plum Rice Water & Niacinamide 3% Toner\", \"barcode\": \"8906118414215\", \"brand\": \"Plum\", \"candidates\": 5}",
+      "source": "local-selection"
+    },
+    {
+      "step": 3,
+      "tool": "get_halal_status",
+      "args": {
+        "query": "kandungan somethinc niacinamide"
+      },
+      "ok": true,
+      "started_at": "2026-12-12T08:05:00.984858Z",
+      "duration_ms": 1,
+      "result_preview": "{\"status\": \"needs_review\", \"product_name\": null, \"brand\": null, \"certificate_no\": null, \"issuer\": null, \"valid_until\": null, \"source\": \"ahmadsanusi-halal-api\", \"evidence_url\": null, \"note\": \"HALAL_API_KEY belum diisi; ce...",
+      "source": "ahmadsanusi-halal-api / obf-label-fallback"
+    },
+    {
+      "step": 4,
+      "tool": "get_bpom_status",
+      "args": {
+        "query": "kandungan somethinc niacinamide"
+      },
+      "ok": true,
+      "started_at": "2026-12-12T08:05:00.984858Z",
+      "duration_ms": 0,
+      "result_preview": "{\"status\": \"needs_review\", \"notification_no\": null, \"product_name\": null, \"brand\": null, \"registrant\": null, \"valid_until\": null, \"source\": \"bpom-api\", \"note\": \"HALAL_API_KEY belum diisi; cek BPOM API dilewati.\", \"raw\": ...",
+      "source": "bpom-api"
+    },
+    {
+      "step": 5,
+      "tool": "analyze_ingredients",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:05:01.001522Z",
+      "duration_ms": 16,
+      "result_preview": "[IngredientAnalysis(name='aqua', functions=['solvent'], confidence=0.99, flags=[], source='obf_kb+sklearn'), IngredientAnalysis(name='niacinamide', functions=['smoothing'], confidence=0.99, flags=[], source='obf_kb+sklea...",
+      "source": "local-ingredient-model"
+    },
+    {
+      "step": 6,
+      "tool": "check_expiry",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:05:01.001522Z",
+      "duration_ms": 0,
+      "result_preview": "{\"status\": \"unknown\", \"expiration_date\": null, \"period_after_opening\": null, \"note\": \"Tanggal expired tidak ditemukan di data produk. Cek kemasan fisik (EXP/PAO).\"}",
+      "source": "product-data"
+    },
+    {
+      "step": 7,
+      "tool": "build_verdict",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:05:01.001522Z",
+      "duration_ms": 0,
+      "result_preview": "{\"overall_risk\": \"medium\", \"halal\": \"needs_review\", \"bpom\": \"needs_review\", \"expiry\": \"unknown\", \"ingredient_flags\": [\"peg\"], \"reasons\": [\"status halal belum terverifikasi\", \"status BPOM belum terverifikasi\", \"ada bahan ...",
+      "source": "rule-engine"
+    },
+    {
+      "step": 8,
+      "tool": "propose_save_report",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-12T08:05:01.001522Z",
+      "duration_ms": 0,
+      "result_preview": "{\"action\": \"save_report\"}",
+      "source": "local"
+    }
+  ],
+  "created_at": "2026-12-12T08:04:58.146799Z"
+}

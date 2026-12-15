@@ -1,0 +1,16 @@
+{
+  "country_filter": "en:indonesia",
+  "generated_at": "2026-12-13T12:25:00.342306Z",
+  "input_file": "obf_products.jsonl.gz",
+  "licence": "ODbL-1.0 (database) / DbCL-1.0 (contents)",
+  "outputs": {
+    "data/obf_id_ingredient_corpus.csv": "f96bedb990ebbe5cfdc00b9ada68511a176a18ad1a6665877ebcd6d5e86510fd",
+    "data/obf_id_snapshot.jsonl": "d1b31bf5168cc46485d987b8a101eeac25cc5519d351fe45a8522a068bf1c7bc"
+  },
+  "products": 440,
+  "products_with_ingredients": 71,
+  "scanned": 82886,
+  "source": "Open Beauty Facts",
+  "source_url": "https://world.openbeautyfacts.org/data/openbeautyfacts-products.jsonl.gz",
+  "unique_brands": 81
+}

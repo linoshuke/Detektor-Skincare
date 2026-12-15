@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.env
+data/cache/*.json
+data/cache/*.db
+logs/runs/*.jsonl
+models/*.joblib
+models/metrics.json
+.DS_Store

@@ -1,0 +1,83 @@
+# Third-party data notices
+
+This repository redistributes **derived subsets** of public datasets so that
+evaluation is reproducible offline. Raw dumps are not committed. Every derived
+file keeps the licence of its source; the full texts are in `data/licenses/`.
+
+If you reuse the derived files, keep the attribution below and respect the
+share-alike terms of ODbL for the Open Beauty Facts derivatives.
+
+---
+
+## Open Beauty Facts (OBF)
+
+- Source: https://world.openbeautyfacts.org
+- Dump used: https://world.openbeautyfacts.org/data/openbeautyfacts-products.jsonl.gz
+- Licence: **ODbL 1.0** for the database, **DbCL 1.0** for the contents,
+  images under CC-BY-SA 3.0. Full text: `data/licenses/ODbL-1.0.html`.
+- Attribution: "Data from Open Beauty Facts, licensed under the Open Database
+  License (ODbL) 1.0."
+
+Redistributed files:
+
+| File | What it is | Changes |
+|---|---|---|
+| `data/ingredients_kb.json` | INCI taxonomy names, functions, CAS/Cosing ids | keyed and normalised to lowercase; description kept |
+| `data/obf_id_snapshot.jsonl` | products with `countries_tags=en:indonesia` | filtered, selected fields, whitespace-trimmed, sorted by barcode |
+| `data/obf_id_ingredient_corpus.csv` | subset of the snapshot that has ingredient text | same filter, flat CSV |
+| `data/ingredients_dataset.csv` | taxonomy names + functions for training | flattened to two columns |
+
+These derived databases are offered under **ODbL 1.0**. If you publicly use a
+derived database, you must attribute OBF and share alike.
+
+## behoss / "Skincare ingredients decoded"
+
+- Source: https://behoss.github.io/skincare-ingredients/
+- Repository licence: **MIT** (Copyright (c) 2026 Bez) — see
+  `data/licenses/behoss_MIT.txt`.
+- The dataset metadata inside `data/behoss_ingredients.json` declares
+  **CC-BY-4.0**. We comply with the stricter, data-specific terms:
+  attribution + indication of changes. Full text:
+  `data/licenses/CC-BY-4.0.txt`.
+- Attribution: "Skincare ingredient family data from behoss
+  (https://behoss.github.io/skincare-ingredients/), CC-BY-4.0."
+
+Redistributed files and changes:
+
+| File | Changes |
+|---|---|
+| `data/behoss_ingredients.json` | unmodified copy of the source JSON |
+| `data/ingredient_families.json` | normalised INCI keys, combined aliases, derived index (`by_ingredient`, `aliases`) |
+
+## icecream100 / comedogenic-ingredients
+
+- Source: https://github.com/icecream100/comedogenic-ingredients
+- Licence: **MIT** (Copyright (c) 2026 ClearPoreCheck) — see
+  `data/licenses/icecream100_comedogenic_MIT.txt`.
+- Attribution: "Comedogenic ratings from icecream100/comedogenic-ingredients
+  (MIT)."
+
+Redistributed files and changes:
+
+| File | Changes |
+|---|---|
+| `data/comedogenic_ingredients.csv` | unmodified copy |
+| `data/comedogenic_kb.json` | CSV converted to JSON, ratings as numbers, aliases split |
+
+## Datasets inspected but **not** redistributed
+
+These were considered during dataset selection and were not committed. They are
+listed so the audit trail is complete:
+
+| Dataset | Reason |
+|---|---|
+| beauteeru/cosmetic-ingredients-dataset (MIT) | used only as an offline cross-check; not needed at runtime |
+| yosefpaskah e-commerce products (MIT) | product titles, not ingredient data; no added value for the MVP |
+| Scanalyze (1,060 rows) | no explicit licence |
+| shobrunjb reviews (6,000 rows) | no explicit licence; reviews are not a label source |
+
+## Licence of this repository's code
+
+The code in `agent/`, `scripts/`, `tests/`, and `main.py` is the project's own
+work. The derived data files above remain under their source licences; the
+presence of this NOTICE does not relicense them.

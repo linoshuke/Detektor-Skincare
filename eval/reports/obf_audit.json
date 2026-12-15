@@ -1,0 +1,403 @@
+{
+  "source": "data/cache/http_cache.db",
+  "n_cached_queries": 16,
+  "n_unique_products": 27,
+  "n_duplicate_records": 8,
+  "zero_result_queries": 5,
+  "zero_result_rate": 0.312,
+  "field_missing": {
+    "product_name": 3,
+    "brands": 10,
+    "ingredients_text": 12,
+    "expiration_date": 26,
+    "labels_tags": 24,
+    "categories_tags": 16,
+    "url": 0
+  },
+  "field_missing_rate": {
+    "product_name": 0.111,
+    "brands": 0.37,
+    "ingredients_text": 0.444,
+    "expiration_date": 0.963,
+    "labels_tags": 0.889,
+    "categories_tags": 0.593,
+    "url": 0.0
+  },
+  "field_placeholder": {
+    "product_name": 0,
+    "brands": 0,
+    "ingredients_text": 2,
+    "expiration_date": 0,
+    "labels_tags": 0,
+    "categories_tags": 0,
+    "url": 0
+  },
+  "ingredient_quality": {
+    "placeholder": 2,
+    "missing": 12,
+    "usable": 12,
+    "no_separator": 1
+  },
+  "ingredient_usable_rate": 0.444,
+  "labels_present": 3,
+  "labels_halal_tagged": 0,
+  "queries": [
+    {
+      "query": "wardah sunscreen",
+      "returned": 0,
+      "usable": 0,
+      "zero_result": true
+    },
+    {
+      "query": "wardah",
+      "returned": 3,
+      "usable": 3,
+      "zero_result": false
+    },
+    {
+      "query": "sunscreen",
+      "returned": 3,
+      "usable": 3,
+      "zero_result": false
+    },
+    {
+      "query": "nivea sun",
+      "returned": 3,
+      "usable": 3,
+      "zero_result": false
+    },
+    {
+      "query": "azarine sunscreen",
+      "returned": 3,
+      "usable": 3,
+      "zero_result": false
+    },
+    {
+      "query": "wardah",
+      "returned": 5,
+      "usable": 5,
+      "zero_result": false
+    },
+    {
+      "query": "azarine sunscreen bahannya",
+      "returned": 0,
+      "usable": 0,
+      "zero_result": true
+    },
+    {
+      "query": "azarine",
+      "returned": 5,
+      "usable": 5,
+      "zero_result": false
+    },
+    {
+      "query": "wardah ff white secrret",
+      "returned": 1,
+      "usable": 1,
+      "zero_result": false
+    },
+    {
+      "query": "kandungan somethinc niacinamide",
+      "returned": 0,
+      "usable": 0,
+      "zero_result": true
+    },
+    {
+      "query": "kandungan",
+      "returned": 0,
+      "usable": 0,
+      "zero_result": true
+    },
+    {
+      "query": "niacinamide",
+      "returned": 5,
+      "usable": 5,
+      "zero_result": false
+    },
+    {
+      "query": "kandungan somethinc peeling",
+      "returned": 0,
+      "usable": 0,
+      "zero_result": true
+    },
+    {
+      "query": "peeling",
+      "returned": 5,
+      "usable": 5,
+      "zero_result": false
+    },
+    {
+      "query": "somethinc",
+      "returned": 1,
+      "usable": 1,
+      "zero_result": false
+    },
+    {
+      "query": "azarine hydrasoothe sunscreen",
+      "returned": 1,
+      "usable": 1,
+      "zero_result": false
+    }
+  ],
+  "products": [
+    {
+      "code": "8993137692335",
+      "name": "Wardah ff white secrret 100ml",
+      "brand": null,
+      "ingredient_quality": "placeholder",
+      "ingredient_chars": 6,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8993137699549",
+      "name": "Wardah nature daily MINERAL + clarifying clay mask",
+      "brand": "",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8993137695190",
+      "name": "Wardah ff c defense 100ml",
+      "brand": null,
+      "ingredient_quality": "placeholder",
+      "ingredient_chars": 6,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "7612076396470",
+      "name": null,
+      "brand": null,
+      "ingredient_quality": "usable",
+      "ingredient_chars": 250,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "3600551125282",
+      "name": "",
+      "brand": "Mixa",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "3600542520294",
+      "name": "",
+      "brand": "Garnier",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 639,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "4005900363756",
+      "name": "NIVEA Sun Kids Protect & Hydrate SPF50+ Zonnebrandspray",
+      "brand": "NIVEA",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 739,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "4005900363633",
+      "name": "Sun Protect & Hydrate SPF 50+",
+      "brand": "NIVEA",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 568,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "4005900363879",
+      "name": "NIVEA Sun Protect & Hydrate SPF50+ Zonnebrandlotion",
+      "brand": "NIVEA",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 60,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8997208072361",
+      "name": "Hydrasoothe Sunscreen Gel SPF 45 PA ++++",
+      "brand": "Azarine",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8997208072590",
+      "name": "Azarine Calm My Acne Sunscreen SPF 35 PA+++",
+      "brand": null,
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8997208072194",
+      "name": "Sunscreen Azarine Hydra max SPF 40+ 40ml",
+      "brand": null,
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "07469688",
+      "name": "hanimayada",
+      "brand": "wardah",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 396,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8993137681551",
+      "name": "Wardah Roll on for her",
+      "brand": "Wardah",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8997208072507",
+      "name": "Cream azarine malam",
+      "brand": null,
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "5995049036491",
+      "name": "Cream azarine SPF 25+ 20gram",
+      "brand": null,
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "3600551183992",
+      "name": "Crème niacinamide correction éclat",
+      "brand": "Mixa",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8809891184583",
+      "name": "Biodance Radiant Vita Niacinamide Mask",
+      "brand": null,
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8906118414215",
+      "name": "Plum Rice Water & Niacinamide 3% Toner",
+      "brand": "Plum",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 430,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "8904417314755",
+      "name": "Niacinamide Face Wash",
+      "brand": "The Derma co.",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 463,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "0810052960166",
+      "name": "Watermelon glow niacinamide dew drops",
+      "brand": "Glow recipe",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "4335619171947",
+      "name": "Face Peeling Exfoliating 3 in 1",
+      "brand": "Cien",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 249,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "0769915195606",
+      "name": "The Ordinary AHA 30% + BHA 2% Peeling Solution",
+      "brand": "The Ordinary",
+      "ingredient_quality": "missing",
+      "ingredient_chars": 0,
+      "expiry": null,
+      "labels": []
+    },
+    {
+      "code": "4066447215373",
+      "name": "Liquid Peeling 2% BHA",
+      "brand": "Balea",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 94,
+      "expiry": "2023-04-23",
+      "labels": [
+        "en:Rezeptur ohne Mikroplastik"
+      ]
+    },
+    {
+      "code": "4066447492545",
+      "name": "Peeling Creme",
+      "brand": "Balea",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 332,
+      "expiry": null,
+      "labels": [
+        "en:vegetarian",
+        "en:vegan",
+        "en:the-vegan-society"
+      ]
+    },
+    {
+      "code": "0769915190373",
+      "name": "Lactic Acid 10% + HA",
+      "brand": "The Ordinary",
+      "ingredient_quality": "usable",
+      "ingredient_chars": 298,
+      "expiry": null,
+      "labels": [
+        "en:green-dot",
+        "en:made-in-canada"
+      ]
+    },
+    {
+      "code": "8997209270032",
+      "name": "Somethinc Peeling",
+      "brand": "",
+      "ingredient_quality": "no_separator",
+      "ingredient_chars": 20,
+      "expiry": null,
+      "labels": []
+    }
+  ],
+  "notes": [
+    "Convenience sample of development-time queries, not a random sample of OBF.",
+    "Rates describe what the agent saw offline; they do not estimate OBF-wide completeness.",
+    "Ingredients shorter than 20 characters or without a separator are counted as unusable.",
+    "Placeholders such as 'RH 180' are real cache content and are counted separately.",
+    "Zero-result queries are retained: they show free-text Indonesian search is weak."
+  ]
+}

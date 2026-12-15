@@ -1,0 +1,402 @@
+{
+  "meta": {
+    "generated_at": "2026-12-13T12:26:02.761190Z",
+    "curated_brands": 59,
+    "obf_brands_total": 81,
+    "obf_brands_repeated": 10,
+    "note": "Curated aliases drive exact matching. OBF brand strings are kept as counts only; fuzzy matching uses them with a high cutoff and never overrides an exact alias."
+  },
+  "brands": {
+    "acnes": {
+      "aliases": [
+        "acne's",
+        "acnes"
+      ],
+      "source": "curated"
+    },
+    "avoskin": {
+      "aliases": [
+        "avoskin"
+      ],
+      "source": "curated"
+    },
+    "azarine": {
+      "aliases": [
+        "azarine"
+      ],
+      "source": "curated"
+    },
+    "banana boat": {
+      "aliases": [
+        "banana boat"
+      ],
+      "source": "curated"
+    },
+    "barenbliss": {
+      "aliases": [
+        "barenbliss",
+        "bnb"
+      ],
+      "source": "curated"
+    },
+    "bio beauty lab": {
+      "aliases": [
+        "bbl",
+        "bio beauty lab"
+      ],
+      "source": "curated"
+    },
+    "biore": {
+      "aliases": [
+        "biore",
+        "bioré"
+      ],
+      "source": "curated"
+    },
+    "breylee": {
+      "aliases": [
+        "breylee"
+      ],
+      "source": "curated"
+    },
+    "carasun": {
+      "aliases": [
+        "carasun"
+      ],
+      "source": "curated"
+    },
+    "cetaphil": {
+      "aliases": [
+        "cetaphil"
+      ],
+      "source": "curated"
+    },
+    "citra": {
+      "aliases": [
+        "citra"
+      ],
+      "source": "curated"
+    },
+    "cosrx": {
+      "aliases": [
+        "cosrx"
+      ],
+      "source": "curated"
+    },
+    "dear me beauty": {
+      "aliases": [
+        "dear me beauty",
+        "dearmebeauty"
+      ],
+      "source": "curated"
+    },
+    "dorskin": {
+      "aliases": [
+        "dorskin"
+      ],
+      "source": "curated"
+    },
+    "elsheskin": {
+      "aliases": [
+        "elsheskin"
+      ],
+      "source": "curated"
+    },
+    "emina": {
+      "aliases": [
+        "emina"
+      ],
+      "source": "curated"
+    },
+    "erha": {
+      "aliases": [
+        "erha"
+      ],
+      "source": "curated"
+    },
+    "facetology": {
+      "aliases": [
+        "facetology"
+      ],
+      "source": "curated"
+    },
+    "fanbo": {
+      "aliases": [
+        "fanbo"
+      ],
+      "source": "curated"
+    },
+    "garnier": {
+      "aliases": [
+        "garnier"
+      ],
+      "source": "curated"
+    },
+    "glad2glow": {
+      "aliases": [
+        "g2g",
+        "glad 2 glow",
+        "glad2glow"
+      ],
+      "source": "curated"
+    },
+    "hadalabo": {
+      "aliases": [
+        "hada labo",
+        "hada-labo",
+        "hadalabo"
+      ],
+      "source": "curated"
+    },
+    "hanasui": {
+      "aliases": [
+        "hanasui"
+      ],
+      "source": "curated"
+    },
+    "harlette": {
+      "aliases": [
+        "harlette"
+      ],
+      "source": "curated"
+    },
+    "implora": {
+      "aliases": [
+        "implemor",
+        "implora"
+      ],
+      "source": "curated"
+    },
+    "innisfree": {
+      "aliases": [
+        "innisfree"
+      ],
+      "source": "curated"
+    },
+    "kahf": {
+      "aliases": [
+        "kahf"
+      ],
+      "source": "curated"
+    },
+    "la roche posay": {
+      "aliases": [
+        "la roche posay",
+        "laroche posay",
+        "lroche"
+      ],
+      "source": "curated"
+    },
+    "labore": {
+      "aliases": [
+        "labore"
+      ],
+      "source": "curated"
+    },
+    "laneige": {
+      "aliases": [
+        "laneige"
+      ],
+      "source": "curated"
+    },
+    "loreal": {
+      "aliases": [
+        "l'oreal",
+        "loreal",
+        "loreal paris"
+      ],
+      "source": "curated"
+    },
+    "luxcrime": {
+      "aliases": [
+        "luxcrime"
+      ],
+      "source": "curated"
+    },
+    "make over": {
+      "aliases": [
+        "make over",
+        "makeover"
+      ],
+      "source": "curated"
+    },
+    "marina": {
+      "aliases": [
+        "marina"
+      ],
+      "source": "curated"
+    },
+    "mother of pearl": {
+      "aliases": [
+        "mop",
+        "mother of pearl"
+      ],
+      "source": "curated"
+    },
+    "ms glow": {
+      "aliases": [
+        "ms glow",
+        "msglow"
+      ],
+      "source": "curated"
+    },
+    "nivea": {
+      "aliases": [
+        "nivea"
+      ],
+      "source": "curated"
+    },
+    "npure": {
+      "aliases": [
+        "n'pure",
+        "npure"
+      ],
+      "source": "curated"
+    },
+    "olay": {
+      "aliases": [
+        "olay"
+      ],
+      "source": "curated"
+    },
+    "oxy": {
+      "aliases": [
+        "oxy"
+      ],
+      "source": "curated"
+    },
+    "pixy": {
+      "aliases": [
+        "pixy"
+      ],
+      "source": "curated"
+    },
+    "ponds": {
+      "aliases": [
+        "pond's",
+        "ponds"
+      ],
+      "source": "curated"
+    },
+    "purbasari": {
+      "aliases": [
+        "purbasari"
+      ],
+      "source": "curated"
+    },
+    "pyunkang yul": {
+      "aliases": [
+        "pyunkang yul"
+      ],
+      "source": "curated"
+    },
+    "rivera": {
+      "aliases": [
+        "rivera"
+      ],
+      "source": "curated"
+    },
+    "safi": {
+      "aliases": [
+        "safi"
+      ],
+      "source": "curated"
+    },
+    "scarlett": {
+      "aliases": [
+        "scarlet",
+        "scarlett",
+        "scarlett whitening"
+      ],
+      "source": "curated"
+    },
+    "simple": {
+      "aliases": [
+        "simple"
+      ],
+      "source": "curated"
+    },
+    "skin aqua": {
+      "aliases": [
+        "skin aqua"
+      ],
+      "source": "curated"
+    },
+    "skin1004": {
+      "aliases": [
+        "skin1004"
+      ],
+      "source": "curated"
+    },
+    "skintific": {
+      "aliases": [
+        "skintific"
+      ],
+      "source": "curated"
+    },
+    "some by mi": {
+      "aliases": [
+        "some by mi",
+        "somebymi"
+      ],
+      "source": "curated"
+    },
+    "somethinc": {
+      "aliases": [
+        "somethinc",
+        "something"
+      ],
+      "source": "curated"
+    },
+    "the originote": {
+      "aliases": [
+        "originote",
+        "the originote"
+      ],
+      "source": "curated"
+    },
+    "true to skin": {
+      "aliases": [
+        "true to skin"
+      ],
+      "source": "curated"
+    },
+    "vaseline": {
+      "aliases": [
+        "vaseline"
+      ],
+      "source": "curated"
+    },
+    "viva": {
+      "aliases": [
+        "viva"
+      ],
+      "source": "curated"
+    },
+    "wardah": {
+      "aliases": [
+        "wardah"
+      ],
+      "source": "curated"
+    },
+    "whitelab": {
+      "aliases": [
+        "white lab",
+        "whitelab"
+      ],
+      "source": "curated"
+    }
+  },
+  "obf_brands": {
+    "colgate": 3,
+    "l or al": 2,
+    "lifebuoy": 2,
+    "love beauty and planet": 7,
+    "paws n tails": 14,
+    "posh": 2,
+    "shinzu i": 2,
+    "squid fur ology": 4,
+    "trick or treat": 7,
+    "unilever": 4
+  }
+}

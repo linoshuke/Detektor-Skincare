@@ -1,0 +1,209 @@
+text,labels,source
+bio oil skincare oil ingredients safe?,check_product|check_ingredients,manual
+apa saja bahan moisturizer ini,clarify,manual
+mother of pearl sunscreen expired 2026 masih bisa?,check_product|check_expiry,manual
+purbasari lulur mandi ada izin edar bpom kah,check_product|check_bpom,manual
+tolong bandingin emina bright stuff sama glad2glow peach,compare,manual
+kapan skincare harus dibuang setelah dibuka,check_expiry,manual
+hadalabo shirojyun premium whitening lotion bpom nomor berapa,check_product|check_bpom,manual
+kalau expired date nya 2024-05-01 masih boleh dipakai?,check_expiry,manual
+rekomendasi cek dulu: the bath box goats dont lie original,check_product,manual
+rivera facial wash bpom,check_product|check_bpom,manual
+innisfree green tea seed serum ingredients,check_product|check_ingredients,manual
+apakah facial wash mengandung SLS itu bahaya,check_ingredients,manual
+facial wash kahf ada bpom nya tidak,check_product|check_bpom,manual
+bpom?,clarify,manual
+dorskin matcha glow sleeping mask bpom,check_product|check_bpom,manual
+ada parfum atau alkohol di Hanasui micellar water?,check_product|check_ingredients,paraphrase
+ini aman?,clarify,manual
+produk lokal yang sudah halal dan bpom: cek avoskin miraculous refining toner,check_product|check_halal|check_bpom,manual
+Kahf micellar water sudah bersertifikat halal belum ya,check_product|check_halal,paraphrase
+Azarine sunscreen sudah bersertifikat halal belum ya,check_product|check_halal,paraphrase
+"bandingin 3 sunscreen: azarine, carasun, skin aqua",compare,manual
+g2g pomegranate brightening serum komedo ga kandungannya,check_product|check_ingredients,manual
+sertifikat halal kahf face wash cek dong,check_product|check_halal,manual
+apakah azarine hydrasoothe sunscreen gel sudah bpom,check_product|check_bpom,manual
+halal kah,clarify,manual
+cek halal Wardah sunscreen,check_product|check_halal,paraphrase
+benton snail bee high content essence exp,check_product|check_expiry,manual
+tolong cek apakah la roche posay anthelios uvmune 400 aman bahannya,check_product|check_ingredients,manual
+oxy acne wash kadaluarsa,check_product|check_expiry,manual
+8993137701341,check_product,manual
+Labore lip cream expired nya berapa lama setelah dibuka,check_product|check_expiry,paraphrase
+wardah perfect bright toner ada kandungan apa aja,check_product|check_ingredients,manual
+apakah benar produk ini mengandung merkuri,check_product|check_ingredients,manual
+kandungan niacinamide moisturizer skintific apa aja,check_product|check_ingredients,manual
+skin1004 centella ampoule exp nya dimana,check_product|check_expiry,manual
+viva milk cleanser bengkuang bpom ada,check_product|check_bpom,manual
+ada parfum atau alkohol di The Originote moisturizer?,check_product|check_ingredients,paraphrase
+Carasun serum niacinamide expired nya berapa lama setelah dibuka,check_product|check_expiry,paraphrase
+bandingkan Skintific serum niacinamide dengan Npure serum niacinamide,compare,paraphrase
+citra hazeline pearly white uv lotion bpom,check_product|check_bpom,manual
+bandingkan Azarine clay mask dengan Glad2Glow clay mask,compare,paraphrase
+cosrx bha blackhead power liquid ingredients,check_product|check_ingredients,manual
+cek halal Skintific micellar water,check_product|check_halal,paraphrase
+cari produk dengan barcode 8999908000101,check_product,manual
+cosrx low ph good morning gel cleanser ingredients halal bpom,check_product|check_ingredients|check_halal|check_bpom,manual
+wardah crystal secret body serum halal,check_product|check_halal,manual
+produk ponds age miracle komposisinya gimana,check_product|check_ingredients,manual
+izin edar bpom Avoskin lip cream cek,check_product|check_bpom,paraphrase
+cek halal wardah lightening serum,check_product|check_halal,manual
+bedanya niacinamide sama alpha arbutin di serum scarlett apa,compare|check_ingredients,manual
+cek,clarify,manual
+berapa bulan setelah buka boleh pakai clay mask,check_expiry,manual
+minyak zaitun mustika ratu ada sertifikat halal,check_product|check_halal,manual
+pyunkang yul essence toner halal certified,check_product|check_halal,manual
+temulawak new cell cream terdaftar bpom ga,check_product|check_bpom,manual
+fanbo precious white moisturizer bpom halal,check_product|check_bpom|check_halal,manual
+cek halal Azarine day cream,check_product|check_halal,paraphrase
+cek halal Emina moisturizer,check_product|check_halal,paraphrase
+The Originote clay mask expired nya berapa lama setelah dibuka,check_product|check_expiry,paraphrase
+azarine vs carasun sunscreen mana yang halal,compare|check_halal,manual
+Avoskin moisturizer sudah bersertifikat halal belum ya,check_product|check_halal,paraphrase
+tolong cek Carasun day cream halal bpom sama bahannya,check_product|check_halal|check_bpom|check_ingredients,paraphrase
+di kemasan tulis exp 10/2025 itu masih aman sekarang?,check_expiry,manual
+cari tau produk ini: Hanasui Mattedorable Lip Cream,check_product,manual
+compare ms glow day cream vs scarlett day cream,compare,manual
+Somethinc micellar water sudah bersertifikat halal belum ya,check_product|check_halal,paraphrase
+bio beauty lab luxurious facial oil sudah halal belum,check_product|check_halal,manual
+emina sun protection spf 30 pa+++ ada bpom?,check_product|check_bpom,manual
+marina uv white extra spf 30 pa++ ingredients,check_product|check_ingredients,manual
+barenbliss cushion halal gak,check_product|check_halal,manual
+g2g sunscreen pink vs biru mana lebih ringan komposisinya,compare|check_ingredients,manual
+my baby minyak telon expired ga boleh dipakai,check_product|check_expiry,manual
+apakah Avoskin clay mask sudah punya izin bpom,check_product|check_bpom,paraphrase
+wardah sunscreen apa sudah halal bpjph,check_product|check_halal,manual
+tolong cek Emina toner exfoliating halal bpom sama bahannya,check_product|check_halal|check_bpom|check_ingredients,paraphrase
+apakah produk MS GLOW aman? kata orang ada mercury,check_product|check_ingredients,manual
+cek halal Somethinc toner exfoliating,check_product|check_halal,paraphrase
+cek dong,clarify,manual
+lervia milk cleanser expired?,check_product|check_expiry,manual
+bandingkan Emina eye cream dengan Scarlett eye cream,compare,paraphrase
+izin edar bpom Scarlett eye cream cek,check_product|check_bpom,paraphrase
+apakah Scarlett lip cream sudah punya izin bpom,check_product|check_bpom,paraphrase
+mau cek status halal produk sunscreen,check_halal,manual
+apakah mungkin produk skincare mengandung babi,check_ingredients|check_halal,manual
+apakah produk ini sudah terdaftar di bpom? 8999909091234,check_product|check_bpom,manual
+ini sunscreen somethinc masih aman ga ya udah kebuka 8 bulan,check_product|check_expiry,manual
+celeteque hydration moisturizer kandungan,check_product|check_ingredients,manual
+sunscreen carasun solar smart uv protector halal,check_product|check_halal,manual
+daftar bahan yang bikin jerawatan,check_ingredients,manual
+kandungan Kahf toner exfoliating aman gak buat kulit sensitif,check_product|check_ingredients,paraphrase
+tolong cek Wardah moisturizer halal bpom sama bahannya,check_product|check_halal|check_bpom|check_ingredients,paraphrase
+Whitelab facial wash expired nya berapa lama setelah dibuka,check_product|check_expiry,paraphrase
+thank you farmer sun project water sun cream halal?,check_product|check_halal,manual
+ada parfum atau alkohol di Whitelab day cream?,check_product|check_ingredients,paraphrase
+is this product halal certified wardah renew you,check_product|check_halal,manual
+apakah produk ini palsu? cek bpom nya 8999999,check_product|check_bpom,manual
+izin edar bpom Npure serum niacinamide cek,check_product|check_bpom,paraphrase
+pao 12m artinya gimana buat toner avoskin,check_product|check_expiry,manual
+avoskin ysb serum niacinamide 12% + centella asiatica aman kandungannya,check_product|check_ingredients,manual
+kelly pearl cream komposisi,check_product|check_ingredients,manual
+vivelle hand body lotion halal ga,check_product|check_halal,manual
+cek masa berlaku sunscreen ini dari foto kemasan 12M,check_expiry,manual
+kandungan The Originote sunscreen aman gak buat kulit sensitif,check_product|check_ingredients,paraphrase
+Glad2Glow serum niacinamide expired nya berapa lama setelah dibuka,check_product|check_expiry,paraphrase
+scarlett whitening body lotion terdaftar bpom ga,check_product|check_bpom,manual
+bahan berbahaya dalam cream hn itu apa,check_product|check_ingredients,manual
+glad2glow blueberry ceramide moisturizer bagus gak aman ga,check_product|check_ingredients,manual
+kandungan Glad2Glow day cream aman gak buat kulit sensitif,check_product|check_ingredients,paraphrase
+bandingkan Somethinc facial wash dengan Kahf facial wash,compare,paraphrase
+izin edar bpom The Originote lip cream cek,check_product|check_bpom,paraphrase
+implora lip tint bpom aman ga,check_product|check_bpom,manual
+implemor matte lipcream shade 01 bpom,check_product|check_bpom,manual
+cek produk erha acneact bha scrub,check_product,manual
+berapa lama sunscreen boleh dipakai setelah dibuka,check_expiry,manual
+some by mi yuja niacin serum ingredients list,check_product|check_ingredients,manual
+elsheskin radiant supple serum exp 2027,check_product|check_expiry,manual
+Hanasui eye cream expired nya berapa lama setelah dibuka,check_product|check_expiry,paraphrase
+banobagi milk thistle repair serum halal bpom ingredients,check_product|check_halal|check_bpom|check_ingredients,manual
+tolong cek produk ini dong,clarify,manual
+make up remover garnier micellar oil infused kandungan aman,check_product|check_ingredients,manual
+Scarlett toner exfoliating sudah bersertifikat halal belum ya,check_product|check_halal,paraphrase
+somethinc copy paste breathable cushion bpom,check_product|check_bpom,manual
+wardah uv shield ingredients nya ada alkohol ga,check_product|check_ingredients,manual
+produk skintific 5x ceramide barrier moisturizer aman buat bumil ga,check_product|check_ingredients,manual
+apakah sunscreen mengandung alkohol berbahaya?,check_ingredients,manual
+"product_name: azarine, mau cek semuanya",check_product|check_halal|check_bpom|check_ingredients|check_expiry,manual
+somethinc aha bha pha peeling solution kadaluarsa belum kalau beli 2023,check_product|check_expiry,manual
+cek halal Avoskin sunscreen,check_product|check_halal,paraphrase
+serum vitamin c lokal yang bahannya aman,check_ingredients,manual
+kandungan Npure micellar water aman gak buat kulit sensitif,check_product|check_ingredients,paraphrase
+apakah Npure facial wash sudah punya izin bpom,check_product|check_bpom,paraphrase
+ada parfum atau alkohol di Npure day cream?,check_product|check_ingredients,paraphrase
+cek scarlet whitening,check_product,manual
+whitelab brightening face serum aman buat remaja kandungan,check_product|check_ingredients,manual
+cek halal dan bpom,clarify,manual
+scarlett acne serum vs emina ms pimple,compare,manual
+kahf soothing and calming face toner exp date,check_product|check_expiry,manual
+kandungan Labore moisturizer aman gak buat kulit sensitif,check_product|check_ingredients,paraphrase
+apakah cetaphil gentle skin cleanser non comedogenic,check_product|check_ingredients,manual
+ingredients true to skin mugwort triacne essence,check_product|check_ingredients,manual
+tolong cek Facetology sunscreen halal bpom sama bahannya,check_product|check_halal|check_bpom|check_ingredients,paraphrase
+azarine calm my acne sunscreen bisa buat kulit sensitif? lihat kandungan,check_product|check_ingredients,manual
+safi age defy cream aman gak kandungannya,check_product|check_ingredients,manual
+loreal paris revitalift serum ada pewangi ga,check_product|check_ingredients,manual
+breylee acne patch ada bpom,check_product|check_bpom,manual
+kalo PAO 24M dibuka januari 2025 berarti sampai kapan,check_expiry,manual
+biore uv aqua rich watery essence halal?,check_product|check_halal,manual
+erha truwhite brightening facial wash bpom dan kadaluarsa,check_product|check_bpom|check_expiry,manual
+pixy uv whitening sunscreen halal,check_product|check_halal,manual
+gak ngerti ini produk apa,clarify,manual
+sunscreen azarine kuning kandungannya apa aja ya,check_product|check_ingredients,manual
+tolong cek Hanasui toner exfoliating halal bpom sama bahannya,check_product|check_halal|check_bpom|check_ingredients,paraphrase
+bandingkan Facetology clay mask dengan Azarine clay mask,compare,paraphrase
+produk ini halal gak ya scarlett,check_product|check_halal,manual
+cream malam yang mengandung merkuri gimana cirinya,check_ingredients,manual
+izin edar bpom Glad2Glow clay mask cek,check_product|check_bpom,paraphrase
+control acne serum scarlett vs skintific 2% salicylic acid,compare|check_ingredients,manual
+laneige water sleeping mask halal ga,check_product|check_halal,manual
+apakah Kahf eye cream sudah punya izin bpom,check_product|check_bpom,paraphrase
+klairs supple preparation toner halal ga sih,check_product|check_halal,manual
+ini produk aman ga,clarify,manual
+kojie san soap kandungannya apa,check_product|check_ingredients,manual
+masa simpan serum vitamin c setelah dibuka,check_expiry,manual
+apakah olay total effects mengandung paraben,check_product|check_ingredients,manual
+tolong cek label halal di kemasan somethinc,check_product|check_halal,manual
+skintific mugwort clay stick bpom nya berapa,check_product|check_bpom,manual
+"wardah, emina, make over mana yg paling aman bahan",compare|check_ingredients,manual
+cek bpom acnes creamy wash,check_product|check_bpom,manual
+Skintific day cream sudah bersertifikat halal belum ya,check_product|check_halal,paraphrase
+wardah lightening gentle wash kandungan dan halal,check_product|check_ingredients|check_halal,manual
+hadalab gokujyun toner ada alkohol denat ga,check_product|check_ingredients,manual
+sertifikasi halal kosmetik itu wajib ga,check_halal,manual
+ms glow red jelly aman gak sih,check_product,manual
+tolong cek kehalalan produk make over powerstay foundation,check_product|check_halal,manual
+ada parfum atau alkohol di Glad2Glow sunscreen?,check_product|check_ingredients,paraphrase
+ada parfum atau alkohol di Labore toner exfoliating?,check_product|check_ingredients,paraphrase
+tolong cek Whitelab micellar water halal bpom sama bahannya,check_product|check_halal|check_bpom|check_ingredients,paraphrase
+foto komposisi ini ada bahan yang harus dihindari ga,check_ingredients,manual
+bandingkan Wardah lip cream dengan Avoskin lip cream,compare,paraphrase
+izin edar bpom Kahf facial wash cek,check_product|check_bpom,paraphrase
+apakah Skintific facial wash sudah punya izin bpom,check_product|check_bpom,paraphrase
+apakah Azarine serum niacinamide sudah punya izin bpom,check_product|check_bpom,paraphrase
+bpom luxcrime blur & cover two way cake,check_product|check_bpom,manual
+garnier micellar pink water halal tidak,check_product|check_halal,manual
+ini kandungannya fragrance ga ya produk saya,clarify,manual
+cek barcode 8997209270032,check_product,manual
+ms glow for men bahannya apa aja,check_product|check_ingredients,manual
+status bpom skincare lokal gimana cara ceknya,check_bpom,manual
+apa beda pao sama expired date,check_expiry,manual
+halal ga nih dear me beauty skin barrier sunscreen,check_product|check_halal,manual
+bpom dan halal kahf oil control face wash,check_product|check_bpom|check_halal,manual
+ponds men lightning oil clear halal,check_product|check_halal,manual
+simple refreshing facial wash halal ga,check_product|check_halal,manual
+review ingredients emina sun battle spf 45,check_product|check_ingredients,manual
+aku mau tau cosrx snail mucin aman buat sensitive ga bahannya,check_product|check_ingredients,manual
+somethinc niacinamide + moisture beet serum udah expired belum kalau PAO 6M,check_product|check_expiry,manual
+aman gak,clarify,manual
+apakah the originote hyalucera moisturizer ada parfum,check_product|check_ingredients,manual
+heimish all clean balm bpom,check_product|check_bpom,manual
+npure cica face toner bpom dan halal,check_product|check_bpom|check_halal,manual
+nivea micellar water terdaftar ga di bpom,check_product|check_bpom,manual
+tulus essential oil kandungan,check_product|check_ingredients,manual
+komposisi sunscreen azarine ada oxybenzone?,check_product|check_ingredients,manual
+cariin nomor notifikasi bpom produk harlette oatmilk day cream,check_product|check_bpom,manual
+kandungan Scarlett moisturizer aman gak buat kulit sensitif,check_product|check_ingredients,paraphrase
+skin aqua uv moisture milk spf 50 komposisi lengkap,check_product|check_ingredients,manual
+bandingkan bahan azarine hydrasoothe vs skintific all day light sunscreen,compare|check_ingredients,manual
+skintific serum niacinamide ada kandungan alkohol?,check_product|check_ingredients,manual

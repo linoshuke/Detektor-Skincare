@@ -1,0 +1,2105 @@
+{
+  "meta": {
+    "generated_at": "2026-12-13T12:26:02.594842Z",
+    "count": 261,
+    "source": "icecream100/comedogenic-ingredients",
+    "licence": "MIT",
+    "scale": "0-5 (higher = more comedogenic)"
+  },
+  "ingredients": [
+    {
+      "inci": "1 2-hexanediol",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "hexanediol"
+      ],
+      "note": "Modern gentle solvent and preservative booster (0/5); safe for acne and fungal acne."
+    },
+    {
+      "inci": "acetylated lanolin",
+      "rating": 4.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "acetylated lanolin alcohol"
+      ],
+      "note": "Modified sheep wool wax; much more comedogenic than plain lanolin."
+    },
+    {
+      "inci": "acetylated lanolin alcohol",
+      "rating": 4.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [],
+      "note": "Acetylated wool alcohol; strongly comedogenic in rich balms and lip/cheek sticks (4/5)."
+    },
+    {
+      "inci": "acrylates c10-30 alkyl acrylate crosspolymer",
+      "rating": 0.0,
+      "category": "Polymers",
+      "aliases": [
+        "carbomer"
+      ],
+      "note": "Gel thickener (0/5); completely pore-safe."
+    },
+    {
+      "inci": "adapalene",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Third-generation retinoid for clearing comedones (0/5)."
+    },
+    {
+      "inci": "algae",
+      "rating": 5.0,
+      "category": "Algae & Marine",
+      "aliases": [
+        "marine algae sea kelp bladderwrack"
+      ],
+      "note": "High-iodide marine extract frequently flagged in acne-prone formulas (5/5)."
+    },
+    {
+      "inci": "algae extract",
+      "rating": 5.0,
+      "category": "Algae & Marine",
+      "aliases": [
+        "algin ascophyllum nodosum extract carrageenan chondrus crispus chondrus crispus extract fucus vesiculosus extract kelp extract laminaria digitata extract laminaria saccharina extract red algae seaweed extract spirulina maxima extract ulva lactuca extract irish moss"
+      ],
+      "note": "Marine algae and carrageenan extracts contain iodides and mucopolysaccharides that frequently trigger breakouts in acne-prone skin."
+    },
+    {
+      "inci": "allantoin",
+      "rating": 0.0,
+      "category": "Soothing Botanicals",
+      "aliases": [],
+      "note": "Gentle skin protectant (0/5)."
+    },
+    {
+      "inci": "arachis hypogaea oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "peanut oil"
+      ],
+      "note": "Carrier oil scoring 2/5."
+    },
+    {
+      "inci": "argania spinosa kernel oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "argan oil argania spinosa argan kernel oil"
+      ],
+      "note": "Low comedogenic rating (0-1/5) for standard acne, though avoid if you have fungal acne."
+    },
+    {
+      "inci": "ascorbyl palmitate",
+      "rating": 2.0,
+      "category": "Antioxidants",
+      "aliases": [],
+      "note": "Fat-soluble Vitamin C ester (2/5); low risk below 1%, avoid for fungal acne."
+    },
+    {
+      "inci": "avobenzone",
+      "rating": 0.0,
+      "category": "UV Filters",
+      "aliases": [
+        "butyl methoxydibenzoylmethane"
+      ],
+      "note": "Chemical UVA filter (0/5 for pores, though watch sensitivity around eyes)."
+    },
+    {
+      "inci": "azelaic acid",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Acne-fighting and redness-calming acid (0/5); also pregnancy-safe."
+    },
+    {
+      "inci": "bakuchiol",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Plant-derived retinol alternative; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "beeswax",
+      "rating": 2.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "cera alba white beeswax"
+      ],
+      "note": "Protective occlusive wax (0-2/5); rarely clogs alone unless sealing sweat/oils underneath."
+    },
+    {
+      "inci": "behentrimonium methosulfate",
+      "rating": 2.0,
+      "category": "Conditioners",
+      "aliases": [],
+      "note": "Hair conditioning agent; monitor if you break out along the hairline or back."
+    },
+    {
+      "inci": "behenyl alcohol",
+      "rating": 1.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "docosanol"
+      ],
+      "note": "Very mild fatty alcohol thickener (0-1/5)."
+    },
+    {
+      "inci": "bentonite",
+      "rating": 0.0,
+      "category": "Minerals",
+      "aliases": [
+        "bentonite clay"
+      ],
+      "note": "Absorbent clay thickener; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "benzoyl peroxide",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Antibacterial acne treatment (0/5)."
+    },
+    {
+      "inci": "beta-glucan",
+      "rating": 0.0,
+      "category": "Soothing Botanicals",
+      "aliases": [
+        "oat beta-glucan"
+      ],
+      "note": "Calming humectant polysaccharide (0/5)."
+    },
+    {
+      "inci": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+      "rating": 0.0,
+      "category": "UV Filters",
+      "aliases": [
+        "bemotrizinol tinosorb s"
+      ],
+      "note": "Modern broad-spectrum photostable UV filter; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "bisabolol",
+      "rating": 0.0,
+      "category": "Soothing Botanicals",
+      "aliases": [],
+      "note": "Chamomile-derived soothing molecule (0/5)."
+    },
+    {
+      "inci": "bismuth oxychloride",
+      "rating": 2.0,
+      "category": "Minerals",
+      "aliases": [
+        "ci 77163"
+      ],
+      "note": "Pearly mineral makeup pigment that can itch and trigger cystic bumps in sensitive acne-prone skin."
+    },
+    {
+      "inci": "brassica campestris seed oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "rapeseed oil canola oil"
+      ],
+      "note": "Moderately comedogenic plant oil (3/5)."
+    },
+    {
+      "inci": "butyl myristate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Myristic acid ester with moderate-to-high pore-clogging potential (3/5)."
+    },
+    {
+      "inci": "butyl stearate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Emollient ester commonly used in lip products and creamy concealers."
+    },
+    {
+      "inci": "butylene glycol",
+      "rating": 1.0,
+      "category": "Solvents",
+      "aliases": [
+        "1",
+        "3-butylene glycol"
+      ],
+      "note": "Ubiquitous lightweight solvent (1/5); safe for virtually all skin types."
+    },
+    {
+      "inci": "butyloctyl salicylate",
+      "rating": 2.0,
+      "category": "UV Boosters",
+      "aliases": [],
+      "note": "Common SPF booster in mineral sunscreens; mild comedogenic potential (2/5) and salicylate derivative."
+    },
+    {
+      "inci": "butyrospermum parkii butter",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "shea butter butyrospermum parkii shea butter"
+      ],
+      "note": "Clinically rated 0-2 depending on refinement; rich heavy shea butter can feel occlusive and congest oily or clog-prone skin at higher concentrations."
+    },
+    {
+      "inci": "c12-15 alkyl benzoate",
+      "rating": 1.0,
+      "category": "Emollients",
+      "aliases": [],
+      "note": "Lightweight sunscreen solvent; very low comedogenicity (0-1/5)."
+    },
+    {
+      "inci": "camellia japonica seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "tsubaki oil camellia oleifera seed oil"
+      ],
+      "note": "Lightweight botanical oil (1/5) for regular acne; oleic-rich so watch for fungal acne."
+    },
+    {
+      "inci": "cannabis sativa seed oil",
+      "rating": 0.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "hemp seed oil"
+      ],
+      "note": "High linoleic oil scoring 0/5 for regular acne (avoid only if fungal acne prone)."
+    },
+    {
+      "inci": "caprylic capric triglyceride",
+      "rating": 1.0,
+      "category": "Emollients",
+      "aliases": [
+        "mct oil caprylic capric triglyceride"
+      ],
+      "note": "Very common lightweight emollient (1/5). Tolerated by most people; only extreme acne-prone individuals avoid it."
+    },
+    {
+      "inci": "caprylyl glycol",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [],
+      "note": "Humectant and antimicrobial booster (0/5)."
+    },
+    {
+      "inci": "caprylyl methicone",
+      "rating": 0.0,
+      "category": "Silicones",
+      "aliases": [],
+      "note": "Silky lightweight silicone (0/5)."
+    },
+    {
+      "inci": "carthamus tinctorius seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "safflower seed oil safflower oil"
+      ],
+      "note": "High linoleic acid oil with very low pore-clogging risk (0-1/5)."
+    },
+    {
+      "inci": "centella asiatica extract",
+      "rating": 0.0,
+      "category": "Soothing Botanicals",
+      "aliases": [
+        "cica madecassoside asiaticoside asiatic acid madecassic acid"
+      ],
+      "note": "Calming anti-inflammatory botanical (0/5)."
+    },
+    {
+      "inci": "cera microcristallina",
+      "rating": 1.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "microcrystalline wax"
+      ],
+      "note": "Mineral wax thickener; low pore-clogging risk (0-1/5)."
+    },
+    {
+      "inci": "ceramide np",
+      "rating": 0.0,
+      "category": "Barrier Lipids",
+      "aliases": [
+        "ceramide 3 ceramide ap ceramide eop ceramide ns ceramide ng"
+      ],
+      "note": "Skin-identical barrier lipid (0/5); excellent for acne-prone skin."
+    },
+    {
+      "inci": "ceteareth-20",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Rated 2/5 alone, though historically flagged when combined with Cetearyl Alcohol in rich creams (still tolerated by many in modern CeraVe-style emulsions)."
+    },
+    {
+      "inci": "cetearyl alcohol",
+      "rating": 2.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "cetostearyl alcohol"
+      ],
+      "note": "Gentle barrier-supporting blend of cetyl and stearyl alcohols (2/5). Well tolerated by most skin types; only severely clog-prone users need to monitor high concentrations."
+    },
+    {
+      "inci": "cetearyl olivate",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Olive-derived liquid-crystal emulsifier (0-1/5 for standard acne; note it triggers fungal acne)."
+    },
+    {
+      "inci": "cetrimonium chloride",
+      "rating": 2.0,
+      "category": "Conditioners",
+      "aliases": [],
+      "note": "Cationic conditioner; watch for scalp/back breakouts."
+    },
+    {
+      "inci": "cetyl acetate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Acetylated fatty alcohol ester rated 4/5."
+    },
+    {
+      "inci": "cetyl alcohol",
+      "rating": 2.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "hexadecanol palmityl alcohol"
+      ],
+      "note": "Gentle, non-drying fatty alcohol used for barrier support (2/5). Flagged by strict brand blacklists, yet well-tolerated by most acne-prone skin unless heavily layered."
+    },
+    {
+      "inci": "cetyl ethylhexanoate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [
+        "cetyl octanoate"
+      ],
+      "note": "Lightweight synthetic ester common in cleansing balms and lotions (1-2/5); generally mild at lower concentrations."
+    },
+    {
+      "inci": "cetyl myristate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Myristate ester scoring 4/5 on comedogenicity."
+    },
+    {
+      "inci": "cetyl palmitate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Waxy emollient ester (2/5) used to thicken creams; heavier on oily skin when concentrated."
+    },
+    {
+      "inci": "cetyl stearate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Heavy emollient ester used in thick creams and foundation sticks (3/5)."
+    },
+    {
+      "inci": "chlorella vulgaris extract",
+      "rating": 3.0,
+      "category": "Algae & Marine",
+      "aliases": [
+        "chlorella"
+      ],
+      "note": "Microalgae extract; monitor if sensitive to marine ingredients."
+    },
+    {
+      "inci": "cholesterol",
+      "rating": 0.0,
+      "category": "Barrier Lipids",
+      "aliases": [],
+      "note": "Essential stratum corneum barrier lipid (0/5)."
+    },
+    {
+      "inci": "chondrus crispus extract",
+      "rating": 5.0,
+      "category": "Algae & Marine",
+      "aliases": [
+        "carrageenan extract red seaweed extract"
+      ],
+      "note": "Red algae thickener widely flagged at 5/5 for triggering breakouts."
+    },
+    {
+      "inci": "cocamidopropyl betaine",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Gentle secondary cleanser surfactant (0-1/5); fine in rinse-off washes."
+    },
+    {
+      "inci": "coco-glucoside",
+      "rating": 0.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "decyl glucoside lauryl glucoside"
+      ],
+      "note": "Very mild sugar-derived surfactant (0/5)."
+    },
+    {
+      "inci": "coconut alkanes",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "coco-caprylate caprate"
+      ],
+      "note": "Coconut-derived silicone alternative; acne-prone estheticians often flag it as a sneaky clogger."
+    },
+    {
+      "inci": "cocos nucifera oil",
+      "rating": 4.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "coconut oil cocos nucifera coconut oil hydrogenated coconut oil coconut butter"
+      ],
+      "note": "Rich in lauric acid; heavily occlusive and notorious for triggering closed comedones on facial skin."
+    },
+    {
+      "inci": "copernicia cerifera wax",
+      "rating": 1.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "carnauba wax copernicia cerifera carnauba wax"
+      ],
+      "note": "Hard plant wax (1/5); rarely clogs pores."
+    },
+    {
+      "inci": "corylus avellana seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "hazelnut oil"
+      ],
+      "note": "Lightweight astringent oil (1/5)."
+    },
+    {
+      "inci": "cyclopentasiloxane",
+      "rating": 0.0,
+      "category": "Silicones",
+      "aliases": [
+        "cyclomethicone"
+      ],
+      "note": "Volatile silicone that evaporates cleanly; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "d c red 3",
+      "rating": 3.0,
+      "category": "Colorants",
+      "aliases": [
+        "red 3 ci 45430"
+      ],
+      "note": "Coal-tar derived cosmetic pigment associated with comedogenicity in cheek products."
+    },
+    {
+      "inci": "d c red 30",
+      "rating": 3.0,
+      "category": "Colorants",
+      "aliases": [
+        "red 30 red 30 lake ci 73360"
+      ],
+      "note": "Pigment occasionally linked to blush-area breakouts."
+    },
+    {
+      "inci": "d c red 36",
+      "rating": 3.0,
+      "category": "Colorants",
+      "aliases": [
+        "red 36 ci 12085"
+      ],
+      "note": "Synthetic red pigment scoring 3/5."
+    },
+    {
+      "inci": "d c red 40",
+      "rating": 2.0,
+      "category": "Colorants",
+      "aliases": [
+        "red 40 red 40 lake ci 16035"
+      ],
+      "note": "Pigment rated 2/5; worth checking if you break out along blush placement."
+    },
+    {
+      "inci": "decyl oleate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Oleic acid ester with moderate-to-high pore-clogging risk."
+    },
+    {
+      "inci": "dicaprylyl carbonate",
+      "rating": 1.0,
+      "category": "Emollients",
+      "aliases": [],
+      "note": "Dry-touch lightweight emollient; generally acne-safe (1/5)."
+    },
+    {
+      "inci": "diethylamino hydroxybenzoyl hexyl benzoate",
+      "rating": 0.0,
+      "category": "UV Filters",
+      "aliases": [
+        "uvinul a plus dhhb"
+      ],
+      "note": "Modern photostable UVA filter common in Asian and European sunscreens; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "diethylhexyl adipate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [
+        "dioctyl adipate"
+      ],
+      "note": "Plasticizer/emollient ester (3/5)."
+    },
+    {
+      "inci": "diisopropyl adipate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Penetrating emollient ester often found in sunscreens and serums (3/5)."
+    },
+    {
+      "inci": "diisopropyl sebacate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Lightweight sunscreen and serum solvent ester (1-2/5); generally mild unless heavily layered."
+    },
+    {
+      "inci": "diisostearyl malate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Thick cushiony ester common in lip oils and cream blushes."
+    },
+    {
+      "inci": "dimethicone",
+      "rating": 1.0,
+      "category": "Silicones",
+      "aliases": [
+        "polydimethylsiloxane"
+      ],
+      "note": "Breathable silicone (1/5). Despite internet myths, clinical tests show dimethicone is largely non-comedogenic for most skin types."
+    },
+    {
+      "inci": "dimethiconol",
+      "rating": 1.0,
+      "category": "Silicones",
+      "aliases": [],
+      "note": "High-molecular-weight silicone polymer; low pore-clogging risk (0-1/5)."
+    },
+    {
+      "inci": "disodium edta",
+      "rating": 0.0,
+      "category": "Chelators",
+      "aliases": [
+        "tetrasodium edta"
+      ],
+      "note": "Formula stabilizer used in trace amounts (<0.2%, 0/5)."
+    },
+    {
+      "inci": "ectoin",
+      "rating": 0.0,
+      "category": "Soothing Botanicals",
+      "aliases": [],
+      "note": "Barrier-protecting extremolyte molecule (0/5)."
+    },
+    {
+      "inci": "elais guineensis oil",
+      "rating": 4.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "palm oil elaeis guineensis palm oil elaeis guineensis oil"
+      ],
+      "note": "Rich palmitic-acid oil prone to congesting acne-prone pores."
+    },
+    {
+      "inci": "ethoxylated lanolin",
+      "rating": 3.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [],
+      "note": "Modified lanolin emulsifier scoring 3/5."
+    },
+    {
+      "inci": "ethylhexyl hydroxystearate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [
+        "octyl hydroxystearate"
+      ],
+      "note": "Common pressed-powder and blush binder with moderate comedogenic risk (3/5)."
+    },
+    {
+      "inci": "ethylhexyl palmitate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [
+        "octyl palmitate 2-ethylhexyl palmitate"
+      ],
+      "note": "Very common lightweight ester in cleansers, blushes, and sunscreens; frequent hidden cause of clogged pores."
+    },
+    {
+      "inci": "ethylhexyl pelargonate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [
+        "octyl pelargonate"
+      ],
+      "note": "Lightweight ester rated 2/5."
+    },
+    {
+      "inci": "ethylhexyl salicylate",
+      "rating": 1.0,
+      "category": "UV Filters",
+      "aliases": [
+        "octisalate"
+      ],
+      "note": "Chemical UVB filter; low pore-clogging risk (0-1/5)."
+    },
+    {
+      "inci": "ethylhexyl triazone",
+      "rating": 0.0,
+      "category": "UV Filters",
+      "aliases": [
+        "uvinul t 150"
+      ],
+      "note": "High-efficiency modern UVB filter; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "ethylhexylglycerin",
+      "rating": 0.0,
+      "category": "Preservatives",
+      "aliases": [],
+      "note": "Mild skin-conditioning preservative booster (0/5)."
+    },
+    {
+      "inci": "euphorbia cerifera wax",
+      "rating": 1.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "candelilla wax candelilla cera"
+      ],
+      "note": "Vegan plant wax (1/5)."
+    },
+    {
+      "inci": "ferulic acid",
+      "rating": 0.0,
+      "category": "Antioxidants",
+      "aliases": [],
+      "note": "Plant antioxidant that stabilizes Vitamin C (0/5)."
+    },
+    {
+      "inci": "glycerin",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "glycerine glycerol"
+      ],
+      "note": "Gold-standard humectant (0/5); completely non-comedogenic."
+    },
+    {
+      "inci": "glyceryl laurate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "monolaurin"
+      ],
+      "note": "Lauric-acid emulsifier; watch for regular acne and fungal acne (3/5)."
+    },
+    {
+      "inci": "glyceryl oleate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Oleic monoglyceride; moderate comedogenic risk (3/5) and fungal acne trigger."
+    },
+    {
+      "inci": "glyceryl stearate",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "glyceryl monostearate"
+      ],
+      "note": "Mild non-ionic cream emulsifier (1-2/5); generally well tolerated unless combined with heavy occlusive oils."
+    },
+    {
+      "inci": "glyceryl stearate se",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "glyceryl stearate self emulsifying"
+      ],
+      "note": "Self-emulsifying form containing potassium or sodium stearate; notably more comedogenic than plain Glyceryl Stearate."
+    },
+    {
+      "inci": "glyceryl-3-diisostearate",
+      "rating": 4.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "polyglyceryl-3 diisostearate polyglyceryl-3-diisostearate"
+      ],
+      "note": "Common makeup emulsifier with high pore-clogging rating (4/5)."
+    },
+    {
+      "inci": "glycine soja oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "soybean oil glycine soja soybean oil"
+      ],
+      "note": "Common carrier oil in cleansing oils and creams; moderately comedogenic."
+    },
+    {
+      "inci": "glycolic acid",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [
+        "aha"
+      ],
+      "note": "Exfoliating alpha hydroxy acid (0/5)."
+    },
+    {
+      "inci": "gossypium herbaceum seed oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "cottonseed oil gossypium herbaceum cotton seed oil"
+      ],
+      "note": "Moderately pore-clogging botanical oil."
+    },
+    {
+      "inci": "helianthus annuus seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "sunflower seed oil sunflower oil helianthus annuus sunflower seed oil"
+      ],
+      "note": "Very low comedogenicity (0-1/5); widely used in acne-safe moisturizers."
+    },
+    {
+      "inci": "hexadecyl alcohol",
+      "rating": 5.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "isocetyl alcohol"
+      ],
+      "note": "Branched fatty alcohol that behaves very differently from mild cetyl alcohol; highly comedogenic."
+    },
+    {
+      "inci": "hexylene glycol",
+      "rating": 2.0,
+      "category": "Solvents",
+      "aliases": [],
+      "note": "Solvent rated 2/5; usually fine near the bottom of cleansers, monitor in leave-ons."
+    },
+    {
+      "inci": "homosalate",
+      "rating": 1.0,
+      "category": "UV Filters",
+      "aliases": [],
+      "note": "Oil-soluble chemical UVB filter; low direct comedogenicity (1/5)."
+    },
+    {
+      "inci": "hyaluronic acid",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "sodium hyaluronate hydrolyzed hyaluronic acid"
+      ],
+      "note": "Water-binding humectant (0/5); completely pore-safe."
+    },
+    {
+      "inci": "hydrogenated castor oil",
+      "rating": 1.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "castor wax"
+      ],
+      "note": "Waxy thickener with low regular comedogenicity (1/5), though avoid for fungal acne."
+    },
+    {
+      "inci": "hydrogenated cottonseed oil",
+      "rating": 4.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [],
+      "note": "Solidified cottonseed oil with high pore-clogging risk (4/5)."
+    },
+    {
+      "inci": "hydrogenated palm kernel oil",
+      "rating": 4.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [],
+      "note": "Saturated palm kernel fat (4/5)."
+    },
+    {
+      "inci": "hydrogenated polydecene",
+      "rating": 0.0,
+      "category": "Safe Emollients",
+      "aliases": [],
+      "note": "Lightweight non-comedogenic hydrocarbon emollient (0/5)."
+    },
+    {
+      "inci": "hydrogenated polyisobutene",
+      "rating": 1.0,
+      "category": "Emollients",
+      "aliases": [],
+      "note": "Synthetic mineral oil alternative; low comedogenic risk (1/5)."
+    },
+    {
+      "inci": "hydrogenated vegetable oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "hydrogenated palm oil hydrogenated soybean oil"
+      ],
+      "note": "Solidified plant fat that creates a heavy film on acne-prone skin."
+    },
+    {
+      "inci": "isoamyl laurate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Natural silicone alternative derived from lauric acid; watch for breakouts."
+    },
+    {
+      "inci": "isocetyl palmitate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Heavy branched palmitate ester scoring 4/5."
+    },
+    {
+      "inci": "isocetyl stearate",
+      "rating": 5.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Heavy emollient ester often found in foundations and pressed powders."
+    },
+    {
+      "inci": "isodecyl neopentanoate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Silky makeup emollient (2/5); low risk unless high in formula."
+    },
+    {
+      "inci": "isodecyl oleate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Oleic ester frequently flagged at 4/5."
+    },
+    {
+      "inci": "isododecane",
+      "rating": 0.0,
+      "category": "Solvents",
+      "aliases": [],
+      "note": "Evaporating makeup solvent; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "isohexadecane",
+      "rating": 1.0,
+      "category": "Emollients",
+      "aliases": [],
+      "note": "Lightweight hydrocarbon emollient; generally acne-safe (0-1/5)."
+    },
+    {
+      "inci": "isopropyl isostearate",
+      "rating": 5.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Heavy synthetic ester frequently linked to closed comedones in rich creams and foundations."
+    },
+    {
+      "inci": "isopropyl lanolate",
+      "rating": 4.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [],
+      "note": "Lanolin-derived ester with high comedogenic potential (4/5)."
+    },
+    {
+      "inci": "isopropyl linoleate",
+      "rating": 5.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Strong pore-clogging ester (5/5)."
+    },
+    {
+      "inci": "isopropyl myristate",
+      "rating": 5.0,
+      "category": "Esters",
+      "aliases": [
+        "ipm"
+      ],
+      "note": "Penetrating emollient ester rated 5/5 in classic Fulton comedogenicity testing; strong breakout potential at meaningful concentrations."
+    },
+    {
+      "inci": "isopropyl neopentanoate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Light synthetic ester with moderate pore-clogging potential (3/5)."
+    },
+    {
+      "inci": "isopropyl palmitate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [
+        "ipp"
+      ],
+      "note": "Widely used slip-enhancing emollient ester with strong pore-clogging potential."
+    },
+    {
+      "inci": "isopropyl stearate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Strongly comedogenic isopropyl ester (4/5)."
+    },
+    {
+      "inci": "isostearyl alcohol",
+      "rating": 4.0,
+      "category": "Fatty Alcohols",
+      "aliases": [],
+      "note": "Branched liquid fatty alcohol; notably more comedogenic than cetyl/stearyl alcohol (4/5)."
+    },
+    {
+      "inci": "isostearyl isostearate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Rich skin-conditioning ester that frequently congests oily/acne-prone skin."
+    },
+    {
+      "inci": "isostearyl linoleate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Rich emollient ester rated 4/5."
+    },
+    {
+      "inci": "isostearyl neopentanoate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Common foundation and cream ester; moderate pore-clogging risk (3/5)."
+    },
+    {
+      "inci": "isostearyl palmitate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Heavy palmitate ester scoring 4/5."
+    },
+    {
+      "inci": "kaolin",
+      "rating": 0.0,
+      "category": "Minerals",
+      "aliases": [
+        "china clay white clay"
+      ],
+      "note": "Gentle oil-absorbing clay; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "lactic acid",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Gentle hydrating AHA (0/5)."
+    },
+    {
+      "inci": "lanolin",
+      "rating": 2.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "lanolin oil lanolin alcohol peg-75 lanolin"
+      ],
+      "note": "Natural wool wax; plain lanolin is moderate (1-2/5), while acetylated or ethoxylated lanolin is much heavier."
+    },
+    {
+      "inci": "lanolin wax",
+      "rating": 2.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [],
+      "note": "Heavy protective wax (1-2/5); can trap sweat in humid climates."
+    },
+    {
+      "inci": "laureth-2",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Lauryl ethoxylate surfactant with moderate comedogenicity (3/5)."
+    },
+    {
+      "inci": "laureth-23",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Lauryl alcohol ethoxylate with moderate comedogenic score."
+    },
+    {
+      "inci": "laureth-4",
+      "rating": 5.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "peg-4 lauryl ether"
+      ],
+      "note": "Ethoxylated lauryl surfactant with high comedogenic and irritation potential."
+    },
+    {
+      "inci": "laureth-7",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Common polyacrylamide gel emulsifier (2/5); usually under 1%."
+    },
+    {
+      "inci": "lauric acid",
+      "rating": 4.0,
+      "category": "Fatty Acids",
+      "aliases": [
+        "dodecanoic acid"
+      ],
+      "note": "Saturated fatty acid with high comedogenic score (4/5); major trigger in coconut-derived cleansers and creams."
+    },
+    {
+      "inci": "lauryl alcohol",
+      "rating": 3.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "dodecanol"
+      ],
+      "note": "Short-chain fatty alcohol scoring 3/5."
+    },
+    {
+      "inci": "lauryl laurate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Lauric ester with high comedogenic potential (4/5)."
+    },
+    {
+      "inci": "limnanthes alba seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "meadowfoam seed oil"
+      ],
+      "note": "Stable emollient oil (1/5)."
+    },
+    {
+      "inci": "linum usitatissimum seed oil",
+      "rating": 4.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "linseed oil flaxseed oil linum usitatissimum linseed seed oil"
+      ],
+      "note": "Heavy plant oil rated 4/5 for comedogenicity."
+    },
+    {
+      "inci": "macadamia integrifolia seed oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "macadamia nut oil macadamia ternifolia seed oil"
+      ],
+      "note": "Rich in palmitoleic and oleic acid (2-3/5)."
+    },
+    {
+      "inci": "mandelic acid",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Large-molecule gentle AHA ideal for acne-prone sensitive skin (0/5)."
+    },
+    {
+      "inci": "mangifera indica seed butter",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "mango seed butter mango butter"
+      ],
+      "note": "Plant butter lighter than cocoa butter (2/5); can feel rich on oily or acne-prone skin at higher levels."
+    },
+    {
+      "inci": "methyl glucose sesquistearate",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Mild plant-derived emulsifier (1-2/5)."
+    },
+    {
+      "inci": "mica",
+      "rating": 0.0,
+      "category": "Minerals",
+      "aliases": [
+        "ci 77019"
+      ],
+      "note": "Shimmer mineral pigment; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "mineral oil",
+      "rating": 0.0,
+      "category": "Occlusives",
+      "aliases": [
+        "paraffinum liquidum"
+      ],
+      "note": "Cosmetic-grade purified mineral oil is clinically non-comedogenic (0/5)."
+    },
+    {
+      "inci": "mink oil",
+      "rating": 3.0,
+      "category": "Animal Oils",
+      "aliases": [
+        "mustela oil"
+      ],
+      "note": "Heavy occlusive animal oil (3/5)."
+    },
+    {
+      "inci": "moringa oleifera seed oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "moringa oil moringa pterygosperma seed oil"
+      ],
+      "note": "High oleic acid oil that can feel heavy and clog acne-prone pores."
+    },
+    {
+      "inci": "myristic acid",
+      "rating": 3.0,
+      "category": "Fatty Acids",
+      "aliases": [
+        "tetradecanoic acid"
+      ],
+      "note": "Common foaming soap fatty acid; rated 3/5 and can leave pore-clogging residue."
+    },
+    {
+      "inci": "myristyl alcohol",
+      "rating": 3.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "tetradecanol"
+      ],
+      "note": "C14 fatty alcohol; more congesting than cetyl/stearyl alcohol."
+    },
+    {
+      "inci": "myristyl lactate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Conditioning ester rated 4/5 for comedogenicity."
+    },
+    {
+      "inci": "myristyl myristate",
+      "rating": 5.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Waxy emollient ester that gives creams a velvety feel but scores 5/5 on comedogenicity."
+    },
+    {
+      "inci": "myristyl propionate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "High-risk emollient ester."
+    },
+    {
+      "inci": "myristyl stearate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Waxy emollient ester (4/5)."
+    },
+    {
+      "inci": "neopentyl glycol diheptanoate",
+      "rating": 1.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Silky, fast-absorbing lightweight ester emollient (1/5)."
+    },
+    {
+      "inci": "niacinamide",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [
+        "vitamin b3 nicotinamide"
+      ],
+      "note": "Non-comedogenic (0/5); helps regulate sebum and calm acne-prone skin."
+    },
+    {
+      "inci": "octocrylene",
+      "rating": 1.0,
+      "category": "UV Filters",
+      "aliases": [],
+      "note": "Chemical UVB filter; low pore risk (1/5)."
+    },
+    {
+      "inci": "octyl stearate",
+      "rating": 5.0,
+      "category": "Esters",
+      "aliases": [
+        "ethylhexyl stearate"
+      ],
+      "note": "High-risk emollient ester (5/5) found in thick creams and sunscreens."
+    },
+    {
+      "inci": "octyldodecanol",
+      "rating": 2.0,
+      "category": "Fatty Alcohols",
+      "aliases": [],
+      "note": "Long-chain fatty alcohol emollient (1-2/5); mild unless high in the formula."
+    },
+    {
+      "inci": "octyldodecyl myristate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Myristic ester with strong pore-clogging potential (4/5)."
+    },
+    {
+      "inci": "octyldodecyl neopentanoate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Mild-to-moderate sunscreen emollient (2/5)."
+    },
+    {
+      "inci": "octyldodecyl stearoyl stearate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Frequent binder in pressed powders, bronzers, and blushes."
+    },
+    {
+      "inci": "oenothera biennis oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "evening primrose oil"
+      ],
+      "note": "Linoleic-rich botanical oil (2/5)."
+    },
+    {
+      "inci": "olea europaea fruit oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "olive oil olea europaea olive fruit oil hydrogenated olive oil"
+      ],
+      "note": "High in oleic acid; rated 2/5 and can disrupt the lipid barrier or congest oily skin."
+    },
+    {
+      "inci": "oleic acid",
+      "rating": 2.0,
+      "category": "Fatty Acids",
+      "aliases": [
+        "octadecenoic acid"
+      ],
+      "note": "Penetration enhancer fatty acid that can irritate and congest oily, acne-prone skin."
+    },
+    {
+      "inci": "oleth-10",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Emulsifier rated 2/5."
+    },
+    {
+      "inci": "oleth-3",
+      "rating": 5.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "peg-3 oleyl ether"
+      ],
+      "note": "Oil-soluble emulsifier that can strongly congest acne-prone pores."
+    },
+    {
+      "inci": "oleth-5",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Oleic alcohol emulsifier with moderate pore-clogging risk (3/5)."
+    },
+    {
+      "inci": "oleyl alcohol",
+      "rating": 4.0,
+      "category": "Fatty Alcohols",
+      "aliases": [],
+      "note": "Unsaturated fatty alcohol with notable pore-clogging risk."
+    },
+    {
+      "inci": "oryza sativa bran oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "rice bran oil"
+      ],
+      "note": "Balanced carrier oil (2/5); common in cleansing oils."
+    },
+    {
+      "inci": "palmitic acid",
+      "rating": 2.0,
+      "category": "Fatty Acids",
+      "aliases": [
+        "hexadecanoic acid"
+      ],
+      "note": "Common thickener and emollient fatty acid (2/5); heavier in rich leave-on creams than in rinse-off cleansers."
+    },
+    {
+      "inci": "panthenol",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "pro-vitamin b5 d-panthenol"
+      ],
+      "note": "Soothing humectant (0/5); completely pore-safe."
+    },
+    {
+      "inci": "peg-100 stearate",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Mild cream emulsifier (1/5) for regular acne; avoid if fungal acne prone."
+    },
+    {
+      "inci": "peg-16 lanolin",
+      "rating": 4.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [
+        "solulan 16"
+      ],
+      "note": "Water-soluble lanolin derivative rated 4/5."
+    },
+    {
+      "inci": "peg-20 glyceryl triisostearate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Very common cleansing-oil emulsifier (3/5); rinse thoroughly with a second cleanser."
+    },
+    {
+      "inci": "peg-200 dilaurate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Lauric-based PEG emulsifier with moderate comedogenicity."
+    },
+    {
+      "inci": "peg-40 hydrogenated castor oil",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "peg-60 hydrogenated castor oil"
+      ],
+      "note": "Low regular comedogenicity (0-1/5), but a known fungal acne trigger."
+    },
+    {
+      "inci": "peg-8 stearate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Moderate comedogenic emulsifier."
+    },
+    {
+      "inci": "pentaerythrityl tetraisostearate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Heavy glossy ester used in lipsticks and creamy cheek products."
+    },
+    {
+      "inci": "pentylene glycol",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "1",
+        "2-pentanediol"
+      ],
+      "note": "Gentle humectant and preservative booster (0/5)."
+    },
+    {
+      "inci": "persea gratissima oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "avocado oil persea gratissima avocado oil"
+      ],
+      "note": "Oleic-rich plant oil; nourishing for very dry skin but moderate risk for acne-prone faces."
+    },
+    {
+      "inci": "petrolatum",
+      "rating": 0.0,
+      "category": "Occlusives",
+      "aliases": [
+        "petroleum jelly vaseline"
+      ],
+      "note": "Too large to enter pores (0/5); non-comedogenic on clean skin, though avoid trapping dirty sweat underneath."
+    },
+    {
+      "inci": "phenoxyethanol",
+      "rating": 0.0,
+      "category": "Preservatives",
+      "aliases": [],
+      "note": "Standard gentle preservative typically used at <=1% (0/5)."
+    },
+    {
+      "inci": "phenyl trimethicone",
+      "rating": 0.0,
+      "category": "Silicones",
+      "aliases": [],
+      "note": "Lightweight shine-enhancing silicone (0/5)."
+    },
+    {
+      "inci": "phytosphingosine",
+      "rating": 0.0,
+      "category": "Barrier Lipids",
+      "aliases": [],
+      "note": "Antimicrobial ceramide precursor (0/5); great for acne-prone skin."
+    },
+    {
+      "inci": "plankton extract",
+      "rating": 3.0,
+      "category": "Algae & Marine",
+      "aliases": [
+        "artemia extract"
+      ],
+      "note": "Marine extract sometimes flagged by strict acne clinics alongside algae."
+    },
+    {
+      "inci": "polyglyceryl-2 diisostearate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Common cream blush and foundation emulsifier (3/5)."
+    },
+    {
+      "inci": "polyglyceryl-2 triisostearate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Common binding ester in lip and cheek makeup (3/5)."
+    },
+    {
+      "inci": "polyglyceryl-3 disostearate",
+      "rating": 4.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Common misspelling of Polyglyceryl-3 Diisostearate; rated 4/5."
+    },
+    {
+      "inci": "polyglyceryl-4 isostearate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Water-in-oil emulsifier often seen in heavy foundations."
+    },
+    {
+      "inci": "polymethylsilsesquioxane",
+      "rating": 0.0,
+      "category": "Silicones",
+      "aliases": [],
+      "note": "Blurring silicone microsphere powder; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "polysorbate 20",
+      "rating": 0.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "tween 20"
+      ],
+      "note": "Non-comedogenic for regular acne (0/5), but a strong fungal acne trigger."
+    },
+    {
+      "inci": "polysorbate 60",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "tween 60"
+      ],
+      "note": "Low regular comedogenicity (1/5), strong fungal acne trigger."
+    },
+    {
+      "inci": "polysorbate 80",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "tween 80"
+      ],
+      "note": "Low regular comedogenicity (1/5), strong fungal acne trigger."
+    },
+    {
+      "inci": "potassium chloride",
+      "rating": 5.0,
+      "category": "Salts & Minerals",
+      "aliases": [],
+      "note": "Mineral salt thickener associated with comedogenicity in leave-on cosmetics."
+    },
+    {
+      "inci": "potassium stearate",
+      "rating": 3.0,
+      "category": "Soaps & Salts",
+      "aliases": [],
+      "note": "Soap emulsifier rated 3/5."
+    },
+    {
+      "inci": "ppg-2 myristyl propionate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [
+        "ppg-2 myristyl ether propionate"
+      ],
+      "note": "Penetrating emollient ester scoring 4/5 on comedogenicity."
+    },
+    {
+      "inci": "ppg-5-ceteth-10 phosphate",
+      "rating": 4.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Conditioning emulsifier flagged at 4/5."
+    },
+    {
+      "inci": "propanediol",
+      "rating": 0.0,
+      "category": "Solvents",
+      "aliases": [
+        "1",
+        "3-propanediol"
+      ],
+      "note": "Gentle plant-derived humectant/solvent (0/5)."
+    },
+    {
+      "inci": "propylene glycol",
+      "rating": 0.0,
+      "category": "Solvents",
+      "aliases": [],
+      "note": "Non-comedogenic (0/5), though can irritate compromised skin at high percentages."
+    },
+    {
+      "inci": "propylene glycol dipelargonate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Mild synthetic ester (2/5)."
+    },
+    {
+      "inci": "propylene glycol monostearate",
+      "rating": 4.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Emulsifier scoring 4/5 on the Fulton scale."
+    },
+    {
+      "inci": "prunus amygdalus dulcis oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "sweet almond oil prunus amygdalus dulcis sweet almond oil"
+      ],
+      "note": "Low-to-moderate comedogenic rating (2/5); usually tolerable near the bottom of a list, riskier as a primary facial oil."
+    },
+    {
+      "inci": "prunus armeniaca kernel oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "apricot kernel oil"
+      ],
+      "note": "Light-to-medium oil (2/5)."
+    },
+    {
+      "inci": "prunus persica kernel oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "peach kernel oil"
+      ],
+      "note": "Mild-to-moderate botanical oil (2/5)."
+    },
+    {
+      "inci": "punica granatum seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "pomegranate seed oil"
+      ],
+      "note": "Low comedogenicity (1/5)."
+    },
+    {
+      "inci": "retinyl palmitate",
+      "rating": 2.0,
+      "category": "Actives",
+      "aliases": [
+        "vitamin a palmitate"
+      ],
+      "note": "Mild retinoid ester (2/5); note both pregnancy caution and fungal-acne palmitate chain."
+    },
+    {
+      "inci": "ricinus communis seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "castor oil ricinus communis castor seed oil hydrogenated castor oil"
+      ],
+      "note": "Thick texture but low clinical comedogenicity (1/5)."
+    },
+    {
+      "inci": "rosa canina fruit oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "rosehip oil rosehip seed oil rosa rubiginosa seed oil"
+      ],
+      "note": "Lightweight oil rated 1/5; rarely clogs pores unless fungal acne is present."
+    },
+    {
+      "inci": "salicylic acid",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [
+        "bha"
+      ],
+      "note": "Oil-soluble pore-clearing beta hydroxy acid (0/5)."
+    },
+    {
+      "inci": "sclerocarya birrea seed oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "marula oil sclerocarya birrea marula seed oil"
+      ],
+      "note": "Popular luxury facial oil high in oleic acid; frequently triggers bumps in clog-prone skin."
+    },
+    {
+      "inci": "sesamum indicum seed oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "sesame oil sesamum indicum sesame seed oil"
+      ],
+      "note": "Rich carrier oil with moderate pore-clogging risk."
+    },
+    {
+      "inci": "shark liver oil",
+      "rating": 3.0,
+      "category": "Animal Oils",
+      "aliases": [],
+      "note": "Moderately comedogenic animal oil."
+    },
+    {
+      "inci": "shea butter ethyl esters",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Esterified shea emollient; richer penetration than pure refined shea."
+    },
+    {
+      "inci": "silica",
+      "rating": 0.0,
+      "category": "Minerals",
+      "aliases": [
+        "hydrated silica"
+      ],
+      "note": "Oil-absorbing matte mineral powder; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "simmondsia chinensis seed oil",
+      "rating": 2.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "jojoba oil simmondsia chinensis jojoba seed oil"
+      ],
+      "note": "Liquid wax ester mimicking human sebum; rated 2/5—tolerated by many, problematic for some severe acne types."
+    },
+    {
+      "inci": "snail secretion filtrate",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "snail mucin"
+      ],
+      "note": "Hydrating glycoprotein filtrate; non-comedogenic (0/5)."
+    },
+    {
+      "inci": "sodium chloride",
+      "rating": 5.0,
+      "category": "Salts & Minerals",
+      "aliases": [
+        "sea salt salt maris sal"
+      ],
+      "note": "Mineral salt thickener (5/5 in leave-on comedogenicity tests); primarily a concern in leave-on products, less concerning in brief rinse-off cleansers."
+    },
+    {
+      "inci": "sodium coco-sulfate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Coconut-derived anionic cleanser; milder than SLS but still stripping for acne-prone faces."
+    },
+    {
+      "inci": "sodium cocoate",
+      "rating": 4.0,
+      "category": "Soaps & Salts",
+      "aliases": [],
+      "note": "Coconut-oil soap salt; drying and comedogenic (4/5)."
+    },
+    {
+      "inci": "sodium laureth sulfate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "sles"
+      ],
+      "note": "Strong anionic cleanser; rated 3/5 in leave-on patch tests, though far lower impact in brief rinse-off washes."
+    },
+    {
+      "inci": "sodium lauryl sulfate",
+      "rating": 5.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "sls"
+      ],
+      "note": "Harsh surfactant that strips the skin barrier and scored 5/5 in rabbit ear comedogenicity/irritancy testing."
+    },
+    {
+      "inci": "sodium palmate",
+      "rating": 4.0,
+      "category": "Soaps & Salts",
+      "aliases": [],
+      "note": "Traditional soap salt derived from palm oil (4/5)."
+    },
+    {
+      "inci": "sodium stearate",
+      "rating": 3.0,
+      "category": "Soaps & Salts",
+      "aliases": [],
+      "note": "Bar soap salt; can leave alkaline pore-clogging film."
+    },
+    {
+      "inci": "sodium tallowate",
+      "rating": 4.0,
+      "category": "Soaps & Salts",
+      "aliases": [],
+      "note": "Animal fat soap base (4/5)."
+    },
+    {
+      "inci": "sorbitan isostearate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Common foundation and BB cream emulsifier (3/5)."
+    },
+    {
+      "inci": "sorbitan laurate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Lauric-derived emulsifier (3/5)."
+    },
+    {
+      "inci": "sorbitan oleate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Emulsifier derived from oleic acid; moderate risk (3/5) and fungal acne trigger."
+    },
+    {
+      "inci": "sorbitan olivate",
+      "rating": 1.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Olive-derived co-emulsifier paired with Cetearyl Olivate (0-1/5 for standard acne; fungal acne trigger)."
+    },
+    {
+      "inci": "sorbitan palmitate",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Moderate emulsifier (2/5); avoid for fungal acne."
+    },
+    {
+      "inci": "sorbitan sesquioleate",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Common cosmetic emulsifier with moderate pore-clogging risk."
+    },
+    {
+      "inci": "sorbitan stearate",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Mild emulsifier (1-2/5), though fungal acne prone users should avoid."
+    },
+    {
+      "inci": "squalane",
+      "rating": 0.0,
+      "category": "Safe Emollients",
+      "aliases": [
+        "olive squalane sugarcane squalane"
+      ],
+      "note": "Ultra-safe, skin-identical saturated lipid (0/5); safe for both regular acne and fungal acne."
+    },
+    {
+      "inci": "squalene",
+      "rating": 3.0,
+      "category": "Lipids",
+      "aliases": [],
+      "note": "Do not confuse with Squalane! Unsaturated squalene oxidizes on skin and can trigger comedones."
+    },
+    {
+      "inci": "stearamidopropyl dimethylamine",
+      "rating": 3.0,
+      "category": "Conditioners",
+      "aliases": [],
+      "note": "Hair conditioner emulsifier that commonly causes hairline, forehead, and back acne."
+    },
+    {
+      "inci": "steareth-10",
+      "rating": 4.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Emulsifier scoring 4/5 in Fulton comedogenicity testing."
+    },
+    {
+      "inci": "steareth-2",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Standard ethoxylated lotion emulsifier (2/5); usually mild at lower concentrations."
+    },
+    {
+      "inci": "steareth-20",
+      "rating": 2.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Mild-to-moderate emulsifier (2/5)."
+    },
+    {
+      "inci": "stearic acid",
+      "rating": 2.0,
+      "category": "Fatty Acids",
+      "aliases": [
+        "octadecanoic acid"
+      ],
+      "note": "Widely used cream stabilizer and emollient fatty acid (2/5); barrier-supportive at lower levels, heavier as a primary base lipid."
+    },
+    {
+      "inci": "stearyl alcohol",
+      "rating": 2.0,
+      "category": "Fatty Alcohols",
+      "aliases": [
+        "octadecanol"
+      ],
+      "note": "Mild emollient thickener (2/5); generally barrier-safe for most users."
+    },
+    {
+      "inci": "stearyl heptanoate",
+      "rating": 4.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Waxy emollient ester rated 4/5."
+    },
+    {
+      "inci": "stearyl stearate",
+      "rating": 3.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Waxy emollient ester (3/5)."
+    },
+    {
+      "inci": "sulfated castor oil",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [
+        "turkey red oil"
+      ],
+      "note": "Modified surfactant oil scoring 3/5."
+    },
+    {
+      "inci": "sulfated jojoba oil",
+      "rating": 3.0,
+      "category": "Emulsifiers & Surfactants",
+      "aliases": [],
+      "note": "Chemically modified jojoba surfactant (3/5)."
+    },
+    {
+      "inci": "synthetic beeswax",
+      "rating": 2.0,
+      "category": "Lanolin & Waxes",
+      "aliases": [],
+      "note": "Synthetic wax thickener (1-2/5)."
+    },
+    {
+      "inci": "talc",
+      "rating": 1.0,
+      "category": "Minerals",
+      "aliases": [],
+      "note": "Low comedogenicity (1/5); absorbs oil in powders."
+    },
+    {
+      "inci": "theobroma cacao seed butter",
+      "rating": 4.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "cocoa butter theobroma cacao cocoa seed butter"
+      ],
+      "note": "Dense saturated plant butter that easily clogs facial pores; better kept to body care."
+    },
+    {
+      "inci": "titanium dioxide",
+      "rating": 0.0,
+      "category": "UV Filters",
+      "aliases": [
+        "ci 77891"
+      ],
+      "note": "Mineral UV filter and pigment (0/5)."
+    },
+    {
+      "inci": "tocopherol",
+      "rating": 2.0,
+      "category": "Antioxidants",
+      "aliases": [
+        "vitamin e alpha-tocopherol mixed tocopherols"
+      ],
+      "note": "Antioxidant rated 2/5 at 100% purity, but almost always used below 0.5% to keep formulas fresh—rarely clogs pores at the bottom of a list."
+    },
+    {
+      "inci": "tocopheryl acetate",
+      "rating": 1.0,
+      "category": "Antioxidants",
+      "aliases": [
+        "vitamin e acetate"
+      ],
+      "note": "More stable Vitamin E ester (0-1/5); generally very safe in trace antioxidant amounts."
+    },
+    {
+      "inci": "tranexamic acid",
+      "rating": 0.0,
+      "category": "Actives",
+      "aliases": [],
+      "note": "Brightening active for post-acne marks (0/5)."
+    },
+    {
+      "inci": "triacetin",
+      "rating": 0.0,
+      "category": "Solvents",
+      "aliases": [],
+      "note": "Non-comedogenic solvent (0/5)."
+    },
+    {
+      "inci": "tribehenin",
+      "rating": 2.0,
+      "category": "Lipids",
+      "aliases": [
+        "glyceryl tribehenate"
+      ],
+      "note": "Waxy triglyceride conditioning agent (2/5) that thickens creams and lip/cheek sticks."
+    },
+    {
+      "inci": "tridecyl trimellitate",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Glossy high-viscosity ester common in lip glosses and creamy cheek tints (2/5)."
+    },
+    {
+      "inci": "triethanolamine",
+      "rating": 2.0,
+      "category": "pH Adjusters",
+      "aliases": [
+        "tea"
+      ],
+      "note": "pH adjuster rated 2/5; typically used below 1% so rarely an issue at the bottom of a list."
+    },
+    {
+      "inci": "triethylhexanoin",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Synthetic triglyceride emollient; mild-to-moderate risk in rich sunscreens."
+    },
+    {
+      "inci": "triisostearin",
+      "rating": 2.0,
+      "category": "Esters",
+      "aliases": [],
+      "note": "Emollient triglyceride ester (2/5)."
+    },
+    {
+      "inci": "triticum vulgare germ glycerides",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "wheat germ glycerides"
+      ],
+      "note": "Wheat-germ derived lipid with moderate comedogenicity (3/5)."
+    },
+    {
+      "inci": "urea",
+      "rating": 0.0,
+      "category": "Humectants",
+      "aliases": [
+        "hydroxyethyl urea"
+      ],
+      "note": "Keratolytic humectant (0/5); fungal-acne safe too."
+    },
+    {
+      "inci": "vitis vinifera seed oil",
+      "rating": 1.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "grape seed oil grapeseed oil vitis vinifera grape seed oil"
+      ],
+      "note": "Lightweight, linoleic-rich oil; generally well tolerated (1/5)."
+    },
+    {
+      "inci": "water",
+      "rating": 0.0,
+      "category": "Solvents",
+      "aliases": [
+        "aqua eau purified water"
+      ],
+      "note": "Universal solvent base (0/5); completely non-comedogenic."
+    },
+    {
+      "inci": "wheat germ oil",
+      "rating": 5.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "triticum vulgare germ oil triticum vulgare wheat germ oil"
+      ],
+      "note": "Extremely rich natural oil scoring 5/5 for comedogenicity."
+    },
+    {
+      "inci": "xanthan gum",
+      "rating": 0.0,
+      "category": "Polymers",
+      "aliases": [],
+      "note": "Plant-fermented gel thickener (0/5); completely pore-safe."
+    },
+    {
+      "inci": "zea mays oil",
+      "rating": 3.0,
+      "category": "Plant Oils & Butters",
+      "aliases": [
+        "corn oil zea mays corn oil"
+      ],
+      "note": "Plant carrier oil with moderate comedogenic potential."
+    },
+    {
+      "inci": "zinc oxide",
+      "rating": 0.0,
+      "category": "UV Filters",
+      "aliases": [],
+      "note": "Mineral sunscreen filter (0/5); soothing and non-comedogenic."
+    }
+  ]
+}

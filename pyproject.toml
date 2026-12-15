@@ -1,0 +1,23 @@
+[project]
+name = "detektor-skincare"
+version = "0.1.0"
+description = "Agentic skincare/cosmetic verification CLI (hybrid ML + rules)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "httpx>=0.28.1",
+  "pydantic>=2.11",
+  "python-dotenv>=1.1",
+  "rich>=14.0",
+  "tenacity>=9.0",
+  "scikit-learn>=1.6",
+  "joblib>=1.4",
+  "pandas>=2.2",
+  "tzdata>=2025.2; sys_platform == 'win32'",
+]
+
+[project.scripts]
+detektor-skincare = "main:main"
+
+[tool.uv]
+package = false

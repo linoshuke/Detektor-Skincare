@@ -1,0 +1,378 @@
+{
+  "version": "v2",
+  "label_spec": "docs/LABEL_SPEC.md",
+  "dev_golden_file": "eval\\golden_intents_v2.csv",
+  "test_golden_file": "eval\\golden_intents_test.csv",
+  "n": 511,
+  "split_counts": {
+    "seed": 208,
+    "holdout": 184,
+    "test": 119
+  },
+  "source_counts": {
+    "manual": 154,
+    "paraphrase": 54,
+    "analyst_holdout": 184,
+    "analyst_test": 119
+  },
+  "headline": "test",
+  "test": {
+    "n": 119,
+    "exact_match": 0.983,
+    "micro_f1": 0.995,
+    "macro_f1": 0.994,
+    "bootstrap": {
+      "exact_95ci": [
+        0.958,
+        1.0
+      ],
+      "micro_f1_95ci": [
+        0.987,
+        1.0
+      ]
+    },
+    "per_label": {
+      "check_bpom": {
+        "precision": 0.955,
+        "recall": 1.0,
+        "f1": 0.977,
+        "support": 21
+      },
+      "check_expiry": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "check_halal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21
+      },
+      "check_ingredients": {
+        "precision": 0.964,
+        "recall": 1.0,
+        "f1": 0.982,
+        "support": 27
+      },
+      "check_product": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 75
+      },
+      "clarify": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16
+      },
+      "compare": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16
+      }
+    },
+    "error_count": 2
+  },
+  "dev": {
+    "n": 392,
+    "exact_match": 1.0,
+    "micro_f1": 1.0,
+    "macro_f1": 1.0,
+    "bootstrap": {
+      "exact_95ci": [
+        1.0,
+        1.0
+      ],
+      "micro_f1_95ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "per_label": {
+      "check_bpom": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 88
+      },
+      "check_expiry": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 67
+      },
+      "check_halal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 91
+      },
+      "check_ingredients": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 105
+      },
+      "check_product": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 286
+      },
+      "clarify": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 36
+      },
+      "compare": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 34
+      }
+    },
+    "error_count": 0
+  },
+  "all": {
+    "n": 511,
+    "exact_match": 0.996,
+    "micro_f1": 0.999,
+    "macro_f1": 0.999,
+    "bootstrap": {
+      "exact_95ci": [
+        0.99,
+        1.0
+      ],
+      "micro_f1_95ci": [
+        0.997,
+        1.0
+      ]
+    },
+    "per_label": {
+      "check_bpom": {
+        "precision": 0.991,
+        "recall": 1.0,
+        "f1": 0.995,
+        "support": 109
+      },
+      "check_expiry": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 87
+      },
+      "check_halal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 112
+      },
+      "check_ingredients": {
+        "precision": 0.992,
+        "recall": 1.0,
+        "f1": 0.996,
+        "support": 132
+      },
+      "check_product": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 361
+      },
+      "clarify": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 52
+      },
+      "compare": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      }
+    },
+    "error_count": 2
+  },
+  "slices": {
+    "all": {
+      "n": 511,
+      "exact_match": 0.996,
+      "micro_f1": 0.999,
+      "macro_f1": 0.999
+    },
+    "dev": {
+      "n": 392,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "test": {
+      "n": 119,
+      "exact_match": 0.983,
+      "micro_f1": 0.995,
+      "macro_f1": 0.994
+    },
+    "clean": {
+      "n": 507,
+      "exact_match": 0.996,
+      "micro_f1": 0.999,
+      "macro_f1": 0.999
+    },
+    "split:seed": {
+      "n": 208,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "split:holdout": {
+      "n": 184,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "split:test": {
+      "n": 119,
+      "exact_match": 0.983,
+      "micro_f1": 0.995,
+      "macro_f1": 0.994
+    },
+    "source:analyst_holdout": {
+      "n": 184,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "source:analyst_test": {
+      "n": 119,
+      "exact_match": 0.983,
+      "micro_f1": 0.995,
+      "macro_f1": 0.994
+    },
+    "source:manual": {
+      "n": 154,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "source:paraphrase": {
+      "n": 54,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "tag:code_switch": {
+      "n": 25,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "tag:compare": {
+      "n": 34,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "tag:generic": {
+      "n": 71,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "tag:multi": {
+      "n": 28,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "tag:typo": {
+      "n": 12,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0
+    }
+  },
+  "leakage": {
+    "n": 4,
+    "rate": 0.008,
+    "exact": 1,
+    "near": 3,
+    "examples": [
+      {
+        "text": "cek halal Avoskin sunscreen",
+        "group": "dev",
+        "kind": "exact",
+        "ratio": 1.0,
+        "train_index": 29,
+        "train_text": "cek halal avoskin sunscreen"
+      },
+      {
+        "text": "halal avoskin toner",
+        "group": "dev",
+        "kind": "near",
+        "ratio": 0.905,
+        "train_index": 30,
+        "train_text": "cek halal avoskin toner"
+      },
+      {
+        "text": "cek tanggal kadaluarsa skintific moisturizer",
+        "group": "test",
+        "kind": "near",
+        "ratio": 0.966,
+        "train_index": 662,
+        "train_text": "cek tanggal kedaluwarsa skintific moisturizer"
+      },
+      {
+        "text": "apa itu PAO dalam skincare",
+        "group": "test",
+        "kind": "near",
+        "ratio": 0.902,
+        "train_index": 255,
+        "train_text": "apa itu pao pada skincare"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "text": "somethinc ceramide serum masih ada gak",
+      "group": "test",
+      "true": [
+        "check_product"
+      ],
+      "pred": [
+        "check_ingredients",
+        "check_product"
+      ],
+      "source": "analyst_test",
+      "split": "test",
+      "tags": ""
+    },
+    {
+      "text": "avoskin miraculous toner terdaftar gak",
+      "group": "test",
+      "true": [
+        "check_product"
+      ],
+      "pred": [
+        "check_bpom",
+        "check_product"
+      ],
+      "source": "analyst_test",
+      "split": "test",
+      "tags": ""
+    }
+  ],
+  "error_count": 2,
+  "honesty": {
+    "dev_used_for_rule_tuning": true,
+    "test_written_after_rule_work": true,
+    "test_is_blind": false,
+    "annotators": 1,
+    "note": "The development set was used to tune cue rules, so its score is a regression check. The test split was written afterwards and no rule was changed based on its results, but it is still a single-analyst set. Do not present either number as human two-annotator evidence."
+  }
+}

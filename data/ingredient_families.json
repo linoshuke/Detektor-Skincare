@@ -1,0 +1,4058 @@
+{
+  "meta": {
+    "generated_at": "2026-12-13T12:26:02.625748Z",
+    "source": "Skincare ingredients decoded",
+    "source_url": "https://behoss.github.io/skincare-ingredients/",
+    "updated": "2026-11-20",
+    "licence": "CC-BY-4.0",
+    "repo_licence": "MIT",
+    "known_ingredients": 630,
+    "flagged_ingredients": 97,
+    "note": "Family labels are sparse (98 positives across 12 families), so the runtime family layer is deterministic KB + alias + INCI-pattern matching with abstention, not a supervised multi-label model."
+  },
+  "families": [
+    {
+      "id": "fragrance",
+      "label": "Fragrance",
+      "free_from_label": "Fragrance-free",
+      "what": "Added scent, listed as Parfum, Fragrance or Aroma.",
+      "why_it_matters": "Fragrance is the most common cause of cosmetic contact allergy. Sensitive, eczema-prone and rosacea-prone skin usually does better without it."
+    },
+    {
+      "id": "essential-oils",
+      "label": "Essential oils",
+      "free_from_label": "No essential oils",
+      "what": "Scented plant oils such as lavender, citrus peel, peppermint or tea tree.",
+      "why_it_matters": "Essential oils carry the same fragrance allergens as perfume. \"Fragrance-free\" labels can still contain them."
+    },
+    {
+      "id": "eu-allergens",
+      "label": "Labelled fragrance allergens",
+      "free_from_label": "No labelled fragrance allergens",
+      "what": "The 26 scent chemicals the EU makes brands name on the label, such as linalool and limonene.",
+      "why_it_matters": "If you know you react to one of them, this is the line to check. They also show up in products scented only with essential oils."
+    },
+    {
+      "id": "drying-alcohol",
+      "label": "Drying alcohol",
+      "free_from_label": "No drying alcohol",
+      "what": "Alcohol denat., SD alcohol, ethanol or isopropyl alcohol. Fatty alcohols like cetyl alcohol are different and fine.",
+      "why_it_matters": "High on a list, simple alcohols can dry and sting dry, sensitive or eczema-prone skin."
+    },
+    {
+      "id": "sulfates",
+      "label": "Sulfates",
+      "free_from_label": "Sulfate-free",
+      "what": "Strong foaming cleansers such as sodium lauryl sulfate (SLS) and sodium laureth sulfate (SLES).",
+      "why_it_matters": "Sulfates clean hard. Dry, curly, color-treated hair and sensitive skin often feel better with gentler cleansers."
+    },
+    {
+      "id": "silicones",
+      "label": "Silicones",
+      "free_from_label": "Silicone-free",
+      "what": "Smoothing film-formers ending in -cone or -siloxane, such as dimethicone.",
+      "why_it_matters": "Silicones are safe and give slip and shine. Some people avoid them for curly-hair routines or to cut build-up."
+    },
+    {
+      "id": "parabens",
+      "label": "Parabens",
+      "free_from_label": "Paraben-free",
+      "what": "Preservatives ending in -paraben, such as methylparaben.",
+      "why_it_matters": "Parabens are well-studied and allowed at set limits. Many shoppers still prefer paraben-free, and a small number of people are allergic."
+    },
+    {
+      "id": "mi-mci",
+      "label": "MI / MCI",
+      "free_from_label": "No MI/MCI",
+      "what": "Methylisothiazolinone and methylchloroisothiazolinone, isothiazolinone preservatives.",
+      "why_it_matters": "MI is a leading cause of preservative contact allergy, and the EU has banned it in leave-on products. Anyone with a known MI allergy needs to avoid it."
+    },
+    {
+      "id": "formaldehyde-releasers",
+      "label": "Formaldehyde releasers",
+      "free_from_label": "No formaldehyde releasers",
+      "what": "Preservatives that slowly release formaldehyde, such as DMDM hydantoin and quaternium-15.",
+      "why_it_matters": "People with a formaldehyde allergy are told to avoid these preservatives too."
+    },
+    {
+      "id": "mineral-oil",
+      "label": "Mineral oil & petrolatum",
+      "free_from_label": "No mineral oil",
+      "what": "Paraffinum liquidum, petrolatum and other refined petroleum emollients.",
+      "why_it_matters": "They are excellent at sealing in moisture. Some people avoid them by preference, especially on acne-prone skin."
+    },
+    {
+      "id": "lanolin",
+      "label": "Lanolin",
+      "free_from_label": "Lanolin-free",
+      "what": "A wax from sheep's wool and its derivatives.",
+      "why_it_matters": "Lanolin is a rich emollient but a known allergen for a small group, and it is not vegan."
+    },
+    {
+      "id": "chemical-uv-filters",
+      "label": "Chemical UV filters",
+      "free_from_label": "Mineral filters only",
+      "what": "Organic sunscreen filters such as avobenzone, octocrylene and homosalate.",
+      "why_it_matters": "Very sensitive skin, and people who want a mineral-only sunscreen, check for these."
+    }
+  ],
+  "by_ingredient": {
+    "1 2-hexanediol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "2-methylresorcinol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "2-oleamido-1": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "3-octadecanediol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "acacia senegal gum": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "acetic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "acetyl cedrene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "acetyl tributyl citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "acrylates c10-30 alkyl acrylate crosspolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "acrylates copolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "adenosine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "adipic acid neopentyl glycol trimellitic anhydride copolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "alanine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "alcohol": {
+      "families": [
+        "drying-alcohol"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "alcohol denat": {
+      "families": [
+        "drying-alcohol"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "allantoin": {
+      "families": [],
+      "key_active": {
+        "id": "allantoin",
+        "label": "Allantoin",
+        "does": "a soothing, softening ingredient"
+      },
+      "source": "behoss"
+    },
+    "aloe barbadensis leaf extract": {
+      "families": [],
+      "key_active": {
+        "id": "aloe",
+        "label": "Aloe vera",
+        "does": "a soothing, hydrating plant juice"
+      },
+      "source": "behoss"
+    },
+    "aloe barbadensis leaf juice": {
+      "families": [],
+      "key_active": {
+        "id": "aloe",
+        "label": "Aloe vera",
+        "does": "a soothing, hydrating plant juice"
+      },
+      "source": "behoss"
+    },
+    "aloe barbadensis leaf juice powder": {
+      "families": [],
+      "key_active": {
+        "id": "aloe",
+        "label": "Aloe vera",
+        "does": "a soothing, hydrating plant juice"
+      },
+      "source": "behoss"
+    },
+    "alpha-arbutin": {
+      "families": [],
+      "key_active": {
+        "id": "alpha-arbutin",
+        "label": "Alpha arbutin",
+        "does": "fades the look of dark spots"
+      },
+      "source": "behoss"
+    },
+    "alpha-isomethyl ionone": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "alumina": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aluminum chlorohydrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aluminum hydroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aluminum sesquichlorohydrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aluminum starch octenylsuccinate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aminomethyl propanol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ammonium acryloyldimethyltaurate vp copolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ammonium hydroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ammonium lauryl sulfate": {
+      "families": [
+        "sulfates"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ammonium polyacryloyldimethyl taurate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "amodimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "amyl cinnamal": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "amyl salicylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "anethole": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "anhydroxylitol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "anise alcohol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aqua": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "arachidic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "arachidyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "arachidyl glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "argania spinosa kernel oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "arginine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "aroma": {
+      "families": [
+        "fragrance"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ascorbic acid": {
+      "families": [],
+      "key_active": {
+        "id": "vitamin-c",
+        "label": "Vitamin C",
+        "does": "an antioxidant that brightens and evens tone"
+      },
+      "source": "behoss"
+    },
+    "ascorbyl glucoside": {
+      "families": [],
+      "key_active": {
+        "id": "vitamin-c",
+        "label": "Vitamin C",
+        "does": "an antioxidant that brightens and evens tone"
+      },
+      "source": "behoss"
+    },
+    "ascorbyl palmitate": {
+      "families": [],
+      "key_active": {
+        "id": "vitamin-c",
+        "label": "Vitamin C",
+        "does": "an antioxidant that brightens and evens tone"
+      },
+      "source": "behoss"
+    },
+    "aspartic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "avena sativa oat kernel extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "avena sativa oat kernel flour": {
+      "families": [],
+      "key_active": {
+        "id": "colloidal-oatmeal",
+        "label": "Colloidal oatmeal",
+        "does": "finely ground oat that soothes itchy, dry skin"
+      },
+      "source": "behoss"
+    },
+    "avena sativa oat kernel oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "azelaic acid": {
+      "families": [],
+      "key_active": {
+        "id": "azelaic-acid",
+        "label": "Azelaic acid",
+        "does": "calms redness and evens tone; used for breakouts and rosacea-prone skin"
+      },
+      "source": "behoss"
+    },
+    "bakuchiol": {
+      "families": [],
+      "key_active": {
+        "id": "bakuchiol",
+        "label": "Bakuchiol",
+        "does": "a plant-derived retinol alternative"
+      },
+      "source": "behoss"
+    },
+    "beeswax": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "behentrimonium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "behentrimonium methosulfate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "behenyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "bentonite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzaldehyde": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzoic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzophenone-1": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzophenone-4": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzoyl peroxide": {
+      "families": [],
+      "key_active": {
+        "id": "benzoyl-peroxide",
+        "label": "Benzoyl peroxide",
+        "does": "kills acne bacteria; a staple acne active"
+      },
+      "source": "behoss"
+    },
+    "benzyl alcohol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzyl benzoate": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "benzyl salicylate": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "beta-caryophyllene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "beta-glucan": {
+      "families": [],
+      "key_active": {
+        "id": "beta-glucan",
+        "label": "Beta-glucan",
+        "does": "a soothing, hydrating polysaccharide"
+      },
+      "source": "behoss"
+    },
+    "betaine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "bht": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "biosaccharide gum-1": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "biotin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "bis-aminopropyl diglycol dimaleate": {
+      "families": [],
+      "key_active": {
+        "id": "bond-builder",
+        "label": "Bond builder",
+        "does": "repairs broken bonds inside bleached or damaged hair"
+      },
+      "source": "behoss"
+    },
+    "bis-aminopropyl dimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "bis-diglyceryl polyacyladipate-2": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "bis-ethylhexyloxyphenol methoxyphenyl triazine": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "bisabolol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "blue 1": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "boron nitride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butyl acetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butyl methoxydibenzoylmethane": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butylene glycol dicaprylate dicaprate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butylphenyl methylpropional": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "butyrospermum parkii butter": {
+      "families": [],
+      "key_active": {
+        "id": "shea-butter",
+        "label": "Shea butter",
+        "does": "a rich emollient for dry skin and hair"
+      },
+      "source": "behoss"
+    },
+    "c10-18 triglycerides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "c12-15 alkyl benzoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "c13-14 isoparaffin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "c14-22 alcohols": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "c15-19 alkane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "caffeine": {
+      "families": [],
+      "key_active": {
+        "id": "caffeine",
+        "label": "Caffeine",
+        "does": "a stimulating ingredient used in eye and scalp formulas"
+      },
+      "source": "behoss"
+    },
+    "calcium aluminum borosilicate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "calcium carbonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "calcium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "calcium gluconate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "calcium hydroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "calcium sodium borosilicate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "calendula officinalis flower extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "camellia sinensis leaf extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "camphor": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "candelilla cera": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "canola oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "caprylhydroxamic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "caprylic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "caprylic capric triglyceride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "capryloyl glycine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "capryloyl salicylic acid": {
+      "families": [],
+      "key_active": {
+        "id": "salicylic-acid",
+        "label": "Salicylic acid (BHA)",
+        "does": "an oil-soluble exfoliant that clears inside pores"
+      },
+      "source": "behoss"
+    },
+    "caprylyl capryl glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "caprylyl glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "caramel": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "carbomer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "carica papaya fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "carrageenan": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "carthamus tinctorius safflower seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "carvone": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cellulose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cellulose gum": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "centella asiatica extract": {
+      "families": [],
+      "key_active": {
+        "id": "centella",
+        "label": "Centella asiatica",
+        "does": "a soothing plant extract popular for irritated skin"
+      },
+      "source": "behoss"
+    },
+    "cera alba": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cera microcristallina": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ceramide ap": {
+      "families": [],
+      "key_active": {
+        "id": "ceramides",
+        "label": "Ceramides",
+        "does": "skin-identical lipids that help hold the skin barrier together"
+      },
+      "source": "behoss"
+    },
+    "ceramide eop": {
+      "families": [],
+      "key_active": {
+        "id": "ceramides",
+        "label": "Ceramides",
+        "does": "skin-identical lipids that help hold the skin barrier together"
+      },
+      "source": "behoss"
+    },
+    "ceramide np": {
+      "families": [],
+      "key_active": {
+        "id": "ceramides",
+        "label": "Ceramides",
+        "does": "skin-identical lipids that help hold the skin barrier together"
+      },
+      "source": "behoss"
+    },
+    "ceteareth-12": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ceteareth-20": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ceteareth-25": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetearyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetearyl ethylhexanoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetearyl glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetearyl isononanoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetearyl olivate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetrimonium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetyl esters": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetyl palmitate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetyl peg ppg-10 1 dimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cetylpyridinium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "chamomilla recutita flower extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "charcoal powder": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "chlorhexidine digluconate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "chlorphenesin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cholesterol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cinnamal": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cinnamyl alcohol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citral": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citric acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citronellol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citrus aurantium dulcis orange peel oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citrus aurantium peel oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citrus limon lemon fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "citrus limon peel oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "climbazole": {
+      "families": [],
+      "key_active": {
+        "id": "climbazole",
+        "label": "Climbazole",
+        "does": "an antifungal anti-dandruff active"
+      },
+      "source": "behoss"
+    },
+    "coal tar": {
+      "families": [],
+      "key_active": {
+        "id": "coal-tar",
+        "label": "Coal tar",
+        "does": "slows skin-cell build-up; used for scalp psoriasis"
+      },
+      "source": "behoss"
+    },
+    "cocamide dea": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocamide mea": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocamide mipa": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocamidopropyl betaine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocamidopropyl hydroxysultaine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "coco-betaine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "coco-caprylate caprate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "coco-glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocoglycerides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "coconut acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocos nucifera coconut fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cocos nucifera coconut oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "copernicia cerifera carnauba wax": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "copernicia cerifera cera": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "coumarin": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cucumis sativus cucumber fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cyclodextrin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cyclohexasiloxane": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cyclomethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "cyclopentasiloxane": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "decyl glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "decyl oleate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "decylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dehydroacetic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "diazolidinyl urea": {
+      "families": [
+        "formaldehyde-releasers"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dibutyl adipate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dicaprylyl carbonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dicaprylyl ether": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "diethylamino hydroxybenzoyl hexyl benzoate": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "diethylhexyl butamido triazone": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "diisopropyl sebacate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "diisostearyl malate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dimethicone crosspolymer": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dimethiconol": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dimethyl phenethyl acetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dipotassium glycyrrhizinate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dipotassium phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dipropylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium cocoamphodiacetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium cocoyl glutamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium edta": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium laureth sulfosuccinate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium pyrophosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disodium stearoyl glutamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "distarch phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "disteardimonium hectorite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "distearyldimonium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "dmdm hydantoin": {
+      "families": [
+        "formaldehyde-releasers"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "edta": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethanolamine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethyl acetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylhexyl methoxycinnamate": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylhexyl palmitate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylhexyl salicylate": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylhexyl stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylhexyl triazone": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylhexylglycerin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ethylparaben": {
+      "families": [
+        "parabens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "etidronic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "eucalyptol": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "eucalyptus globulus leaf oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "eucalyptus globulus oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "eugenol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "euphorbia cerifera candelilla wax": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "farnesol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "flavor": {
+      "families": [
+        "fragrance"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "formic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "fragrance": {
+      "families": [
+        "fragrance"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "fructooligosaccharides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "fructose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "fumaric acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "gellan gum": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "geraniol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "geranyl acetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "gluconolactone": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glucose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glutamic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glycerin": {
+      "families": [],
+      "key_active": {
+        "id": "glycerin",
+        "label": "Glycerin",
+        "does": "a classic humectant that keeps skin hydrated"
+      },
+      "source": "behoss"
+    },
+    "glyceryl behenate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glyceryl caprylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glyceryl glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glyceryl oleate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glyceryl stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glyceryl stearate citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glyceryl stearate se": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glycine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glycine soja oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glycol distearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glycol stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "glycolic acid": {
+      "families": [],
+      "key_active": {
+        "id": "glycolic-acid",
+        "label": "Glycolic acid (AHA)",
+        "does": "a small-molecule exfoliant for dullness and texture"
+      },
+      "source": "behoss"
+    },
+    "glycyrrhiza glabra licorice root extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "guar hydroxypropyltrimonium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "helianthus annuus hybrid oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "helianthus annuus seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hexamethylindanopyran": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hexyl cinnamal": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hexyl laurate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hexylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "histidine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "homosalate": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hyaluronic acid": {
+      "families": [],
+      "key_active": {
+        "id": "hyaluronic-acid",
+        "label": "Hyaluronic acid",
+        "does": "a humectant that pulls water into the top layer of skin"
+      },
+      "source": "behoss"
+    },
+    "hydrated silica": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogen peroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated castor oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated coco-glycerides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated jojoba oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated lecithin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated palm glycerides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated palm glycerides citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated polydecene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated polyisobutene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated rapeseed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated starch hydrolysate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrogenated vegetable oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed collagen": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed corn protein": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed hyaluronic acid": {
+      "families": [],
+      "key_active": {
+        "id": "hyaluronic-acid",
+        "label": "Hyaluronic acid",
+        "does": "a humectant that pulls water into the top layer of skin"
+      },
+      "source": "behoss"
+    },
+    "hydrolyzed keratin": {
+      "families": [],
+      "key_active": {
+        "id": "keratin",
+        "label": "Keratin",
+        "does": "the protein hair is made of; fills gaps in damaged strands"
+      },
+      "source": "behoss"
+    },
+    "hydrolyzed milk protein": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed rice protein": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed silk": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed soy protein": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydrolyzed wheat protein": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxyacetophenone": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxycitronellal": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxyethyl urea": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxyethylcellulose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxyethylpiperazine ethane sulfonic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxyisohexyl 3-cyclohexene carboxaldehyde": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxypropyl guar hydroxypropyltrimonium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxypropyl methylcellulose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "hydroxypropyl starch phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "inulin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "iodopropynyl butylcarbamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "iron oxides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isoamyl laurate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isobutane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isododecane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isoeugenol": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isohexadecane": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isoleucine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isononyl isononanoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isopropyl alcohol": {
+      "families": [
+        "drying-alcohol"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isopropyl myristate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "isopropyl palmitate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "jojoba esters": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "kaolin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ketoconazole": {
+      "families": [],
+      "key_active": {
+        "id": "ketoconazole",
+        "label": "Ketoconazole",
+        "does": "an antifungal anti-dandruff active"
+      },
+      "source": "behoss"
+    },
+    "kojic acid": {
+      "families": [],
+      "key_active": {
+        "id": "kojic-acid",
+        "label": "Kojic acid",
+        "does": "a brightening ingredient for dark spots"
+      },
+      "source": "behoss"
+    },
+    "lactic acid": {
+      "families": [],
+      "key_active": {
+        "id": "lactic-acid",
+        "label": "Lactic acid (AHA)",
+        "does": "a gentler, hydrating exfoliant"
+      },
+      "source": "behoss"
+    },
+    "lanolin": {
+      "families": [
+        "lanolin"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lanolin alcohol": {
+      "families": [
+        "lanolin"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "laureth-2": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "laureth-23": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "laureth-4": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "laureth-7": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lauric acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lauroyl lysine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lauryl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lauryl glucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lavandula angustifolia lavender oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lavandula oil extract": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "lecithin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "leuconostoc radish root ferment filtrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "levulinic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "limonene": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "linalool": {
+      "families": [
+        "eu-allergens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "linalyl acetate": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "m-aminophenol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "macadamia ternifolia seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "madecassoside": {
+      "families": [],
+      "key_active": {
+        "id": "cica-madecassoside",
+        "label": "Madecassoside",
+        "does": "a purified centella compound that soothes"
+      },
+      "source": "behoss"
+    },
+    "magnesium aluminum silicate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "magnesium carbonate hydroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "magnesium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "magnesium nitrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "magnesium stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "magnesium sulfate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "malic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "maltodextrin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mandelic acid": {
+      "families": [],
+      "key_active": {
+        "id": "mandelic-acid",
+        "label": "Mandelic acid",
+        "does": "a large-molecule AHA that exfoliates slowly and gently"
+      },
+      "source": "behoss"
+    },
+    "mangifera indica fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mannitol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "maris sal": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mel": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "melaleuca alternifolia leaf oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mentha arvensis leaf oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mentha piperita oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mentha viridis leaf oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "menthol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "methyl methacrylate crosspolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "methyl salicylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "methylchloroisothiazolinone": {
+      "families": [
+        "mi-mci"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "methylisothiazolinone": {
+      "families": [
+        "mi-mci"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "methylparaben": {
+      "families": [
+        "parabens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "methylpropanediol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mica": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "microcrystalline cellulose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "microcrystalline wax": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "mineral oil": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "myristic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "myristyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "myristyl myristate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "n-butyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "niacinamide": {
+      "families": [],
+      "key_active": {
+        "id": "niacinamide",
+        "label": "Niacinamide",
+        "does": "vitamin B3; helps with oil, redness, uneven tone and the barrier"
+      },
+      "source": "behoss"
+    },
+    "nitrocellulose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "nylon-12": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "octocrylene": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "octyldodecanol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "olea europaea fruit oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "oleic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "olus oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "oryza sativa starch": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ozokerite": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "p-anisic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "palm kernel acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "palmitic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "palmitoyl tetrapeptide-7": {
+      "families": [],
+      "key_active": {
+        "id": "peptides",
+        "label": "Peptides",
+        "does": "signal ingredients used in firming and anti-ageing formulas"
+      },
+      "source": "behoss"
+    },
+    "palmitoyl tripeptide-1": {
+      "families": [],
+      "key_active": {
+        "id": "peptides",
+        "label": "Peptides",
+        "does": "signal ingredients used in firming and anti-ageing formulas"
+      },
+      "source": "behoss"
+    },
+    "panax ginseng root extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "panthenol": {
+      "families": [],
+      "key_active": {
+        "id": "panthenol",
+        "label": "Panthenol (pro-vitamin B5)",
+        "does": "soothes and helps skin and hair hold moisture"
+      },
+      "source": "behoss"
+    },
+    "panthenyl ethyl ether": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pantolactone": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "paraffin": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "paraffinum liquidum": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "parfum": {
+      "families": [
+        "fragrance"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-10 dimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-12": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-12 dimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-32": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-4 rapeseedamide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-40 hydrogenated castor oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-40 stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-45m": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-55 propylene glycol oleate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-6": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-6 caprylic capric glycerides": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-60 hydrogenated castor oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-7 glyceryl cocoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "peg-8": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pelargonium graveolens flower oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pentaerythrityl tetraisostearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pentasodium triphosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pentylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "perfume": {
+      "families": [
+        "fragrance"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "perlite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "persea gratissima avocado fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "persea gratissima oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "petrolatum": {
+      "families": [
+        "mineral-oil"
+      ],
+      "key_active": {
+        "id": "petrolatum",
+        "label": "Petrolatum",
+        "does": "the most effective occlusive for locking in moisture"
+      },
+      "source": "behoss"
+    },
+    "phenethyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phenoxyethanol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phenyl trimethicone": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phenylalanine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phenylbenzimidazole sulfonic acid": {
+      "families": [
+        "chemical-uv-filters"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phospholipids": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phosphoric acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phytic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "phytosphingosine": {
+      "families": [],
+      "key_active": {
+        "id": "ceramides",
+        "label": "Ceramides",
+        "does": "skin-identical lipids that help hold the skin barrier together"
+      },
+      "source": "behoss"
+    },
+    "pinene": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "piroctone olamine": {
+      "families": [],
+      "key_active": {
+        "id": "piroctone-olamine",
+        "label": "Piroctone olamine",
+        "does": "an anti-dandruff active"
+      },
+      "source": "behoss"
+    },
+    "pogostemon cablin oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyacrylamide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyacrylate crosspolymer-6": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polybutene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyethylene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyglyceryl-2 dipolyhydroxystearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyglyceryl-2 triisostearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyglyceryl-3 diisostearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyglyceryl-3 methylglucose distearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyglyceryl-4 caprate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyglyceryl-4 isostearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyhydroxystearic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyisobutene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polymethylsilsesquioxane": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyquaternium-10": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyquaternium-37": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyquaternium-39": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyquaternium-6": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyquaternium-7": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polysorbate 20": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polysorbate 60": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polysorbate 80": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "polyvinyl butyral": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium cetyl phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium cocoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium hydroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium nitrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "potassium sorbate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ppg-14 butyl ether": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ppg-15 stearyl ether": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ppg-26-buteth-26": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ppg-5-ceteth-20": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ppg-6": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ppg-9": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "proline": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "propane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "propanediol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "propylene carbonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "propylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "propylparaben": {
+      "families": [
+        "parabens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "prunus amygdalus dulcis oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "prunus armeniaca kernel oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "purified water": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pvm ma copolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "pvp": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "red 33 ci 17200": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "resorcinol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "retinyl palmitate": {
+      "families": [],
+      "key_active": {
+        "id": "retinoids",
+        "label": "Retinoids",
+        "does": "vitamin A forms that speed cell turnover for lines, texture and breakouts"
+      },
+      "source": "behoss"
+    },
+    "rhamnose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ricinus communis seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "rosa canina fruit oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "rose ketones": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "rosmarinus officinalis leaf extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "rosmarinus officinalis leaf oil": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "saccharide isomerate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "salicylic acid": {
+      "families": [],
+      "key_active": {
+        "id": "salicylic-acid",
+        "label": "Salicylic acid (BHA)",
+        "does": "an oil-soluble exfoliant that clears inside pores"
+      },
+      "source": "behoss"
+    },
+    "salvia officinalis leaf extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sclerotium gum": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sea salt": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "selenium sulfide": {
+      "families": [],
+      "key_active": {
+        "id": "selenium-sulfide",
+        "label": "Selenium sulfide",
+        "does": "an anti-dandruff active for stubborn flaking"
+      },
+      "source": "behoss"
+    },
+    "serine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sesamum indicum sesame seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "silica": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "silica dimethyl silylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "silica silylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "simmondsia chinensis jojoba seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sine adipe lac": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium acetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium anisate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium ascorbyl phosphate": {
+      "families": [],
+      "key_active": {
+        "id": "vitamin-c",
+        "label": "Vitamin C",
+        "does": "an antioxidant that brightens and evens tone"
+      },
+      "source": "behoss"
+    },
+    "sodium benzoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium bicarbonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium c14-16 olefin sulfonate": {
+      "families": [
+        "sulfates"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium cetearyl sulfate": {
+      "families": [
+        "sulfates"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium coco-sulfate": {
+      "families": [
+        "sulfates"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium cocoamphoacetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium cocoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium cocoyl glutamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium cocoyl isethionate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium dehydroacetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium fluoride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium gluconate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium hyaluronate": {
+      "families": [],
+      "key_active": {
+        "id": "hyaluronic-acid",
+        "label": "Hyaluronic acid",
+        "does": "a humectant that pulls water into the top layer of skin"
+      },
+      "source": "behoss"
+    },
+    "sodium hyaluronate crosspolymer": {
+      "families": [],
+      "key_active": {
+        "id": "hyaluronic-acid",
+        "label": "Hyaluronic acid",
+        "does": "a humectant that pulls water into the top layer of skin"
+      },
+      "source": "behoss"
+    },
+    "sodium hydroxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium isethionate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium lactate": {
+      "families": [],
+      "key_active": {
+        "id": "lactic-acid",
+        "label": "Lactic acid (AHA)",
+        "does": "a gentler, hydrating exfoliant"
+      },
+      "source": "behoss"
+    },
+    "sodium laureth sulfate": {
+      "families": [
+        "sulfates"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium lauroyl glutamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium lauroyl isethionate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium lauroyl lactylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium lauroyl sarcosinate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium lauryl sulfate": {
+      "families": [
+        "sulfates"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium levulinate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium metabisulfite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium methyl cocoyl taurate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium methylparaben": {
+      "families": [
+        "parabens"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium monofluorophosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium olivate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium palm kernelate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium palmate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium pca": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium phytate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium polyacrylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium polynaphthalenesulfonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium saccharin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium salicylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium silicate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium stearoyl glutamate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium sulfate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium sulfite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium tallowate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sodium xylenesulfonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitan caprylate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitan isostearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitan oleate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitan olivate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitan stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitan tristearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sorbitol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "squalane": {
+      "families": [],
+      "key_active": {
+        "id": "squalane",
+        "label": "Squalane",
+        "does": "a light, skin-compatible emollient"
+      },
+      "source": "behoss"
+    },
+    "squalene": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stannous fluoride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stearalkonium bentonite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stearalkonium hectorite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stearamide amp": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stearamidopropyl dimethylamine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "steareth-2": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "steareth-20": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "steareth-21": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stearic acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "stearyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sucralose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sucrose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sucrose acetate isobutyrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sucrose cocoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "sulfur": {
+      "families": [],
+      "key_active": {
+        "id": "sulfur",
+        "label": "Sulfur",
+        "does": "a drying, clarifying acne and scalp active"
+      },
+      "source": "behoss"
+    },
+    "synthetic beeswax": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "synthetic fluorphlogopite": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "synthetic wax": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "t-butyl alcohol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "talc": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tapioca starch": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tartaric acid": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tea-dodecylbenzenesulfonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "terpineol": {
+      "families": [
+        "essential-oils"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tetramethyl acetyloctahydronaphthalenes": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tetrapotassium pyrophosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tetrasodium edta": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tetrasodium etidronate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tetrasodium glutamate diacetate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tetrasodium pyrophosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "theobroma cacao seed butter": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "threonine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "thymol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tin oxide": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "titanium dioxide": {
+      "families": [],
+      "key_active": {
+        "id": "titanium-dioxide",
+        "label": "Titanium dioxide",
+        "does": "a mineral UV filter"
+      },
+      "source": "behoss"
+    },
+    "tocopherol": {
+      "families": [],
+      "key_active": {
+        "id": "vitamin-e",
+        "label": "Vitamin E",
+        "does": "an antioxidant that protects the formula and the skin"
+      },
+      "source": "behoss"
+    },
+    "tocopheryl acetate": {
+      "families": [],
+      "key_active": {
+        "id": "vitamin-e",
+        "label": "Vitamin E",
+        "does": "an antioxidant that protects the formula and the skin"
+      },
+      "source": "behoss"
+    },
+    "toluene-2": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tranexamic acid": {
+      "families": [],
+      "key_active": {
+        "id": "tranexamic-acid",
+        "label": "Tranexamic acid",
+        "does": "targets dark spots and uneven tone"
+      },
+      "source": "behoss"
+    },
+    "trehalose": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tribehenin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tridecane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trideceth-10": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trideceth-12": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trideceth-6": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trideceth-9": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tridecyl trimellitate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "triethanolamine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "triethoxycaprylylsilane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "triethyl citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "triethylene glycol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trihydroxystearin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trimethylpentanediyl dibenzoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trimethylsiloxysilicate": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trisodium edta": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trisodium ethylenediamine disuccinate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "trisodium phosphate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "triticum vulgare germ oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "tromethamine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "ubiquinone": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "undecane": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "urea": {
+      "families": [],
+      "key_active": {
+        "id": "urea",
+        "label": "Urea",
+        "does": "hydrates and softens rough, thick or flaky skin"
+      },
+      "source": "behoss"
+    },
+    "valine": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "vanilla planifolia fruit extract": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "vanillin": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "vinyl dimethicone methicone silsesquioxane crosspolymer": {
+      "families": [
+        "silicones"
+      ],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "vitis vinifera seed oil": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "vp eicosene copolymer": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "xanthan gum": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "xylitol": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "xylitylglucoside": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "yellow 5 ci 19140": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zea mays corn starch": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc carbonate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc chloride": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc citrate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc gluconate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc neodecanoate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc oxide": {
+      "families": [],
+      "key_active": {
+        "id": "zinc-oxide",
+        "label": "Zinc oxide",
+        "does": "a mineral UV filter and soothing skin protectant"
+      },
+      "source": "behoss"
+    },
+    "zinc pca": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc pyrithione": {
+      "families": [],
+      "key_active": {
+        "id": "zinc-pyrithione",
+        "label": "Zinc pyrithione",
+        "does": "an anti-dandruff active that targets scalp yeast"
+      },
+      "source": "behoss"
+    },
+    "zinc stearate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    },
+    "zinc sulfate": {
+      "families": [],
+      "key_active": null,
+      "source": "behoss"
+    }
+  },
+  "aliases": {
+    "1 2-decanediol": "decylene glycol",
+    "1 2-octanediol": "caprylyl glycol",
+    "1 2-pentanediol": "pentylene glycol",
+    "1 2-propanediol": "propylene glycol",
+    "1 3-benzenediol": "resorcinol",
+    "1 3-butanediol": "butylene glycol",
+    "1 3-butylene glycol": "butylene glycol",
+    "1 3-propanediol": "propanediol",
+    "1 8-cineole": "eucalyptol",
+    "1-butanol": "n-butyl alcohol",
+    "1-dodecanol": "lauryl alcohol",
+    "1-tetradecanol": "myristyl alcohol",
+    "2 4-dihydroxybenzophenone": "benzophenone-1",
+    "2-ethylhexyl palmitate": "ethylhexyl palmitate",
+    "2-methyl-1 3-propanediol": "methylpropanediol",
+    "2-methyl-2 4-pentanediol": "hexylene glycol",
+    "2-phenoxyethanol": "phenoxyethanol",
+    "2-phenylethanol": "phenethyl alcohol",
+    "2-propanol": "isopropyl alcohol",
+    "3-aminophenol": "m-aminophenol",
+    "aa-2g": "ascorbyl glucoside",
+    "acetic ether": "ethyl acetate",
+    "activated charcoal": "charcoal powder",
+    "alcohol denat": "alcohol",
+    "aloe": "aloe barbadensis leaf juice",
+    "aloe vera": "aloe barbadensis leaf extract",
+    "alpha olefin sulfonate": "sodium c14-16 olefin sulfonate",
+    "alpha-bisabolol": "bisabolol",
+    "alpha-hexylcinnamaldehyde": "hexyl cinnamal",
+    "alpha-terpineol": "terpineol",
+    "aluminium chlorohydrate": "aluminum chlorohydrate",
+    "aluminum oxide": "alumina",
+    "ammonia water": "ammonium hydroxide",
+    "amp": "aminomethyl propanol",
+    "aos": "sodium c14-16 olefin sulfonate",
+    "apple acid": "malic acid",
+    "apricot kernel oil": "prunus armeniaca kernel oil",
+    "aqua ammonia": "ammonium hydroxide",
+    "arbutin": "alpha-arbutin",
+    "argan oil": "argania spinosa kernel oil",
+    "aroma": "fragrance",
+    "avena sativa kernel extract": "avena sativa oat kernel extract",
+    "avobenzone": "butyl methoxydibenzoylmethane",
+    "avocado extract": "persea gratissima avocado fruit extract",
+    "avocado fruit extract": "persea gratissima avocado fruit extract",
+    "avocado oil": "persea gratissima oil",
+    "baking soda": "sodium bicarbonate",
+    "basic magnesium carbonate": "magnesium carbonate hydroxide",
+    "beeswax": "cera alba",
+    "bemotrizinol": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+    "bha": "salicylic acid",
+    "birch sugar": "xylitol",
+    "bitter orange peel oil": "citrus aurantium peel oil",
+    "blue gum eucalyptus oil": "eucalyptus globulus leaf oil",
+    "bond builder": "bis-aminopropyl diglycol dimaleate",
+    "brazil wax": "copernicia cerifera carnauba wax",
+    "brilliant blue fcf": "blue 1",
+    "butyl alcohol": "n-butyl alcohol",
+    "butylated hydroxytoluene": "bht",
+    "butylhydroxytoluene": "bht",
+    "calendula": "calendula officinalis flower extract",
+    "calendula extract": "calendula officinalis flower extract",
+    "candelilla wax": "candelilla cera",
+    "caramel color": "caramel",
+    "carbamide": "urea",
+    "carnauba wax": "copernicia cerifera carnauba wax",
+    "cassava starch": "tapioca starch",
+    "castor oil": "ricinus communis seed oil",
+    "castor wax": "hydrogenated castor oil",
+    "cationic guar gum": "guar hydroxypropyltrimonium chloride",
+    "caustic potash": "potassium hydroxide",
+    "caustic soda": "sodium hydroxide",
+    "cellulose nitrate": "nitrocellulose",
+    "cera alba": "beeswax",
+    "cera flava": "beeswax",
+    "ceramide 3": "ceramide np",
+    "cetyltrimethylammonium chloride": "cetrimonium chloride",
+    "chalk": "calcium carbonate",
+    "china clay": "kaolin",
+    "chlorhexidine gluconate": "chlorhexidine digluconate",
+    "ci 42090": "blue 1",
+    "ci 77491": "iron oxides",
+    "ci 77492": "iron oxides",
+    "ci 77499": "iron oxides",
+    "ci 77891": "titanium dioxide",
+    "cineole": "eucalyptol",
+    "cinnamaldehyde": "cinnamal",
+    "cinnamic alcohol": "cinnamyl alcohol",
+    "cmc": "cellulose gum",
+    "cocamide diethanolamine": "cocamide dea",
+    "cocamide monoisopropanolamide": "cocamide mipa",
+    "coco monoethanolamide": "cocamide mea",
+    "coco-caprylate": "coco-caprylate caprate",
+    "cocoa butter": "theobroma cacao seed butter",
+    "coconut diethanolamide": "cocamide dea",
+    "coconut extract": "cocos nucifera coconut fruit extract",
+    "coconut oil": "cocos nucifera coconut oil",
+    "cocos nucifera oil": "cocos nucifera coconut oil",
+    "coenzyme q10": "ubiquinone",
+    "collagen hydrolysate": "hydrolyzed collagen",
+    "collagen peptides": "hydrolyzed collagen",
+    "colloidal oatmeal": "avena sativa oat kernel flour",
+    "coq10": "ubiquinone",
+    "corn mint oil": "mentha arvensis leaf oil",
+    "corn starch": "zea mays corn starch",
+    "cpc": "cetylpyridinium chloride",
+    "crude coal tar": "coal tar",
+    "ctac": "cetrimonium chloride",
+    "cucumber extract": "cucumis sativus cucumber fruit extract",
+    "cyclic dimethicone": "cyclomethicone",
+    "cyclopentasiloxane": "cyclomethicone",
+    "d c red no 33": "red 33 ci 17200",
+    "d-glucitol": "sorbitol",
+    "d-limonene": "limonene",
+    "denatured alcohol": "alcohol denat",
+    "dexpanthenol": "panthenol",
+    "dextrose": "glucose",
+    "dhhb": "diethylamino hydroxybenzoyl hexyl benzoate",
+    "dipotassium glycyrrhizate": "dipotassium glycyrrhizinate",
+    "dipotassium hydrogen phosphate": "dipotassium phosphate",
+    "disodium diphosphate": "disodium pyrophosphate",
+    "disodium disulfite": "sodium metabisulfite",
+    "disodium edetate": "disodium edta",
+    "disodium hydrogen phosphate": "disodium phosphate",
+    "docosanol": "behenyl alcohol",
+    "dodecanoic acid": "lauric acid",
+    "dodecanol": "lauryl alcohol",
+    "earth wax": "ozokerite",
+    "eau": "aqua",
+    "edds": "trisodium ethylenediamine disuccinate",
+    "edetate disodium": "disodium edta",
+    "edetate trisodium": "trisodium edta",
+    "edetic acid": "edta",
+    "ensulizole": "phenylbenzimidazole sulfonic acid",
+    "epsom salt": "magnesium sulfate",
+    "ethanol": "alcohol",
+    "ethyl panthenol": "panthenyl ethyl ether",
+    "ethylene glycol monophenyl ether": "phenoxyethanol",
+    "eucalyptus oil": "eucalyptus globulus leaf oil",
+    "euphorbia cerifera candelilla wax": "candelilla cera",
+    "fd c blue no 1": "blue 1",
+    "fd c yellow no 5": "yellow 5 ci 19140",
+    "field mint oil": "mentha arvensis leaf oil",
+    "fos": "fructooligosaccharides",
+    "fragrance": "aroma",
+    "fruit sugar": "fructose",
+    "galaxolide": "hexamethylindanopyran",
+    "geranium oil": "pelargonium graveolens flower oil",
+    "geranyl alcohol": "geraniol",
+    "german chamomile": "chamomilla recutita flower extract",
+    "ginseng root extract": "panax ginseng root extract",
+    "glda": "tetrasodium glutamate diacetate",
+    "glicerina": "glycerin",
+    "glucono delta-lactone": "gluconolactone",
+    "glycerine": "glycerin",
+    "glycerol": "glycerin",
+    "glycerol behenate": "glyceryl behenate",
+    "glycerol stearate": "glyceryl stearate",
+    "glyceryl monocaprylate": "glyceryl caprylate",
+    "glyceryl monooleate": "glyceryl oleate",
+    "glyceryl monostearate": "glyceryl stearate",
+    "glycine betaine": "betaine",
+    "gotu kola": "centella asiatica extract",
+    "grape seed oil": "vitis vinifera seed oil",
+    "grape sugar": "glucose",
+    "grapeseed oil": "vitis vinifera seed oil",
+    "green tea extract": "camellia sinensis leaf extract",
+    "gum arabic": "acacia senegal gum",
+    "hedp": "etidronic acid",
+    "hepes": "hydroxyethylpiperazine ethane sulfonic acid",
+    "hexadecanoic acid": "palmitic acid",
+    "hexadecanol": "cetyl alcohol",
+    "hexadecyl palmitate": "cetyl palmitate",
+    "hhcb": "hexamethylindanopyran",
+    "hicc": "hydroxyisohexyl 3-cyclohexene carboxaldehyde",
+    "honey": "mel",
+    "hpmc": "hydroxypropyl methylcellulose",
+    "hyaluronan": "hyaluronic acid",
+    "hyaluronic acid": "sodium hyaluronate",
+    "hydrogenated canola oil": "hydrogenated rapeseed oil",
+    "hydrogenated soy lecithin": "hydrogenated lecithin",
+    "hydrolysed soy protein": "hydrolyzed soy protein",
+    "hydrolyzed ha": "hydrolyzed hyaluronic acid",
+    "hydroxyacetic acid": "glycolic acid",
+    "hypromellose": "hydroxypropyl methylcellulose",
+    "indian pennywort": "centella asiatica extract",
+    "ipbc": "iodopropynyl butylcarbamate",
+    "ipm": "isopropyl myristate",
+    "iscotrizinol": "diethylhexyl butamido triazone",
+    "isoparaffin": "c13-14 isoparaffin",
+    "isopropanol": "isopropyl alcohol",
+    "jojoba oil": "simmondsia chinensis jojoba seed oil",
+    "koh": "potassium hydroxide",
+    "l-alanine": "alanine",
+    "l-arginine": "arginine",
+    "l-ascorbyl palmitate": "ascorbyl palmitate",
+    "l-aspartic acid": "aspartic acid",
+    "l-histidine": "histidine",
+    "l-isoleucine": "isoleucine",
+    "l-phenylalanine": "phenylalanine",
+    "l-proline": "proline",
+    "l-serine": "serine",
+    "l-valine": "valine",
+    "lavender essential oil": "lavandula angustifolia lavender oil",
+    "lavender extract": "lavandula oil extract",
+    "lavender oil": "lavandula angustifolia lavender oil",
+    "lemon extract": "citrus limon lemon fruit extract",
+    "lemon fruit extract": "citrus limon lemon fruit extract",
+    "lemon peel oil": "citrus limon peel oil",
+    "licorice root extract": "glycyrrhiza glabra licorice root extract",
+    "light mineral oil": "paraffinum liquidum",
+    "liquid paraffin": "mineral oil",
+    "liquorice root extract": "glycyrrhiza glabra licorice root extract",
+    "lye": "sodium hydroxide",
+    "lyral": "hydroxyisohexyl 3-cyclohexene carboxaldehyde",
+    "maize starch": "zea mays corn starch",
+    "mango fruit extract": "mangifera indica fruit extract",
+    "matricaria recutita flower extract": "chamomilla recutita flower extract",
+    "mci": "methylchloroisothiazolinone",
+    "mct oil": "caprylic capric triglyceride",
+    "mea": "ethanolamine",
+    "medium-chain triglycerides": "caprylic capric triglyceride",
+    "methanoic acid": "formic acid",
+    "methyl paraben": "methylparaben",
+    "mi": "methylisothiazolinone",
+    "microcrystalline wax": "cera microcristallina",
+    "milk acid": "lactic acid",
+    "milk protein hydrolysate": "hydrolyzed milk protein",
+    "mineral oil": "paraffinum liquidum",
+    "monocaprylin": "glyceryl caprylate",
+    "monoethanolamine": "ethanolamine",
+    "n-butane": "butane",
+    "n-tridecane": "tridecane",
+    "nicotinamide": "niacinamide",
+    "nylon 12": "nylon-12",
+    "oat": "avena sativa oat kernel flour",
+    "oat kernel extract": "avena sativa oat kernel extract",
+    "oat kernel oil": "avena sativa oat kernel oil",
+    "octanoic acid": "caprylic acid",
+    "octinoxate": "ethylhexyl methoxycinnamate",
+    "octisalate": "ethylhexyl salicylate",
+    "octyl methoxycinnamate": "ethylhexyl methoxycinnamate",
+    "oil of wintergreen": "methyl salicylate",
+    "oligofructose": "fructooligosaccharides",
+    "olive oil": "olea europaea fruit oil",
+    "orange peel oil": "citrus aurantium dulcis orange peel oil",
+    "orthophosphoric acid": "phosphoric acid",
+    "otne": "tetramethyl acetyloctahydronaphthalenes",
+    "papaya extract": "carica papaya fruit extract",
+    "paraffin wax": "paraffin",
+    "paraffinum liquidum": "mineral oil",
+    "parfum": "aroma",
+    "parfum fragrance": "parfum",
+    "patchouli oil": "pogostemon cablin oil",
+    "pca": "sodium pca",
+    "peg-20 sorbitan laurate": "polysorbate 20",
+    "peg-20 sorbitan oleate": "polysorbate 80",
+    "peg-20 sorbitan stearate": "polysorbate 60",
+    "peg-20 stearyl ether": "steareth-20",
+    "peg-4 lauryl ether": "laureth-4",
+    "pentyl salicylate": "amyl salicylate",
+    "peppermint camphor": "menthol",
+    "peppermint oil": "mentha piperita oil",
+    "peroxide": "hydrogen peroxide",
+    "petroleum jelly": "petrolatum",
+    "phenylethyl alcohol": "phenethyl alcohol",
+    "polyamide-12": "nylon-12",
+    "polydadmac": "polyquaternium-6",
+    "polydimethylsiloxane": "dimethicone",
+    "polyethylene glycol": "peg-12",
+    "polyethylene oxide": "peg-45m",
+    "polyoxyethylene 20 stearyl ether": "steareth-20",
+    "polyoxyethylene 21 stearyl ether": "steareth-21",
+    "polyoxyethylene sorbitan monolaurate": "polysorbate 20",
+    "polyoxyethylene sorbitan monooleate": "polysorbate 80",
+    "polyoxyl 40 stearate": "peg-40 stearate",
+    "polypropylene glycol": "ppg-6",
+    "polyvinylpyrrolidone": "pvp",
+    "pot marigold": "calendula officinalis flower extract",
+    "potassium muriate": "potassium chloride",
+    "potassium phosphate dibasic": "dipotassium phosphate",
+    "povidone": "pvp",
+    "pro-vitamin b5": "panthenol",
+    "quaternium-18 bentonite": "disteardimonium hectorite",
+    "quaternium-18 hectorite": "stearalkonium hectorite",
+    "rapeseed oil": "canola oil",
+    "resorcin": "resorcinol",
+    "rice starch": "oryza sativa starch",
+    "rose geranium oil": "pelargonium graveolens flower oil",
+    "rosehip oil": "rosa canina fruit oil",
+    "rosemary": "rosmarinus officinalis leaf extract",
+    "rosemary leaf extract": "rosmarinus officinalis leaf extract",
+    "rosemary leaf oil": "rosmarinus officinalis leaf oil",
+    "rosemary oil": "rosmarinus officinalis leaf oil",
+    "saccharin sodium": "sodium saccharin",
+    "safflower oil": "carthamus tinctorius safflower seed oil",
+    "sage leaf extract": "salvia officinalis leaf extract",
+    "saib": "sucrose acetate isobutyrate",
+    "salt": "sodium chloride",
+    "saltpeter": "potassium nitrate",
+    "salvia officinalis extract": "salvia officinalis leaf extract",
+    "scleroglucan": "sclerotium gum",
+    "sd alcohol": "alcohol",
+    "sea salt": "maris sal",
+    "selenium disulfide": "selenium sulfide",
+    "selenium disulphide": "selenium sulfide",
+    "sesame oil": "sesamum indicum sesame seed oil",
+    "shea butter": "butyrospermum parkii butter",
+    "silicon dioxide": "hydrated silica",
+    "silylated silica": "silica silylate",
+    "slaked lime": "calcium hydroxide",
+    "sles": "sodium laureth sulfate",
+    "sls": "sodium lauryl sulfate",
+    "sodium 2-hydroxyethanesulfonate": "sodium isethionate",
+    "sodium acid pyrophosphate": "disodium pyrophosphate",
+    "sodium carboxymethylcellulose": "cellulose gum",
+    "sodium cetostearyl sulfate": "sodium cetearyl sulfate",
+    "sodium dodecyl sulfate": "sodium lauryl sulfate",
+    "sodium ethanoate": "sodium acetate",
+    "sodium hyaluronate": "hyaluronic acid",
+    "sodium hydrogen carbonate": "sodium bicarbonate",
+    "sodium octadecanoate": "sodium stearate",
+    "sodium p-methoxybenzoate": "sodium anisate",
+    "sodium palmitate": "sodium palmate",
+    "sodium phosphate dibasic": "disodium phosphate",
+    "sodium phosphate tribasic": "trisodium phosphate",
+    "sodium pyrophosphate": "tetrasodium pyrophosphate",
+    "sodium pyrosulfite": "sodium metabisulfite",
+    "sodium pyrrolidone carboxylate": "sodium pca",
+    "sorbitan monooleate": "sorbitan oleate",
+    "sorbitan monostearate": "sorbitan stearate",
+    "soy lecithin": "lecithin",
+    "soybean oil": "glycine soja oil",
+    "spearmint leaf oil": "mentha viridis leaf oil",
+    "spearmint oil": "mentha viridis leaf oil",
+    "stannic oxide": "tin oxide",
+    "styrene acrylates ammonium methacrylate copolymer": "acrylates copolymer",
+    "styrene acrylates copolymer": "acrylates copolymer",
+    "sugar": "sucrose",
+    "sulisobenzone": "benzophenone-4",
+    "sulphur": "sulfur",
+    "sunflower lecithin": "lecithin",
+    "sunflower oil": "helianthus annuus hybrid oil",
+    "sunflower seed oil": "helianthus annuus hybrid oil",
+    "sweet almond oil": "prunus amygdalus dulcis oil",
+    "sweet orange oil": "citrus aurantium dulcis orange peel oil",
+    "synthetic mica": "synthetic fluorphlogopite",
+    "table sugar": "sucrose",
+    "talcum powder": "talc",
+    "tallow soap": "sodium tallowate",
+    "tartrazine": "yellow 5 ci 19140",
+    "tea": "triethanolamine",
+    "tea tree oil": "melaleuca alternifolia leaf oil",
+    "tert-butanol": "t-butyl alcohol",
+    "tertiary butyl alcohol": "t-butyl alcohol",
+    "theobroma cacao cocoa seed butter": "theobroma cacao seed butter",
+    "thyme camphor": "thymol",
+    "tiger grass": "centella asiatica extract",
+    "tin dioxide": "tin oxide",
+    "tin ii fluoride": "stannous fluoride",
+    "trans-caryophyllene": "beta-caryophyllene",
+    "trimethylglycine": "betaine",
+    "tripotassium citrate": "potassium citrate",
+    "tris": "tromethamine",
+    "trisodium citrate": "sodium citrate",
+    "trolamine": "triethanolamine",
+    "vanilla extract": "vanilla planifolia fruit extract",
+    "vitamin a palmitate": "retinyl palmitate",
+    "vitamin b3": "niacinamide",
+    "vitamin b7": "biotin",
+    "vitamin c": "ascorbic acid",
+    "vitamin c palmitate": "ascorbyl palmitate",
+    "vitamin e": "tocopherol",
+    "vitamin e acetate": "tocopheryl acetate",
+    "vitamin h": "biotin",
+    "vp hexadecene copolymer": "vp eicosene copolymer",
+    "vp va copolymer": "vp eicosene copolymer",
+    "water": "aqua",
+    "water glass": "sodium silicate",
+    "wheat germ oil": "triticum vulgare germ oil",
+    "white clay": "kaolin",
+    "wintergreen oil": "methyl salicylate",
+    "wool fat": "lanolin",
+    "wool wax": "lanolin",
+    "wool wax alcohols": "lanolin alcohol",
+    "zinc white": "zinc oxide",
+    "zpt": "zinc pyrithione"
+  }
+}

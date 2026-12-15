@@ -1,0 +1,222 @@
+{
+  "generated_at": "2026-12-15T10:54:24.549914Z",
+  "ok": true,
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/eval_intent.py"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "tail": "        0.987,\n        1.0\n      ]\n    },\n    \"error_count\": 2\n  },\n  \"leakage\": 4,\n  \"errors\": 2\n}\ntest per_label:\ncheck_bpom {'precision': 0.955, 'recall': 1.0, 'f1': 0.977, 'support': 21}\ncheck_expiry {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 20}\ncheck_halal {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 21}\ncheck_ingredients {'precision': 0.964, 'recall': 1.0, 'f1': 0.982, 'support': 27}\ncheck_product {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 75}\nclarify {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 16}\ncompare {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 16}\nerrors:\ntest | somethinc ceramide serum masih ada gak | true ['check_product'] pred ['check_ingredients', 'check_product']\ntest | avoskin miraculous toner terdaftar gak | true ['check_product'] pred ['check_bpom', 'check_product']"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/eval_entities.py"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "tail": "{\n  \"n\": 80,\n  \"golden_file\": \"eval\\\\golden_entities.csv\",\n  \"brand_accuracy\": 1.0,\n  \"barcode_accuracy\": 1.0,\n  \"clarify_accuracy\": 1.0,\n  \"name_contains_brand_rate\": 1.0,\n  \"compare_ref_set_accuracy\": 1.0,\n  \"compare_ref_count_rate\": 1.0,\n  \"n_name_cases\": 47,\n  \"n_compare_cases\": 11,\n  \"circularity_note\": \"Brand expectations use the same gazetteer as the extractor, so brand accuracy is an upper bound. Clarify and compare-reference metrics are less circular.\"\n}"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/eval_ingredients.py"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "tail": "        \"potas e\"\n      ]\n    }\n  },\n  \"token_lexicon_size\": 13286,\n  \"kb_size\": 22286,\n  \"note\": \"Exact KB coverage is measured against the local KB built from the OBF taxonomy. The obf_cache stratum is deliberately messy; a low score there is expected and is the reason the agent must degrade honestly instead of guessing. Model function coverage on OOV names is NOT accuracy: the char n-gram model is overconfident and often predicts its majority label. Risk flags therefore use KB functions only; model output is a weak hint, not evidence.\",\n  \"list_eval\": {\n    \"n_lists\": 12,\n    \"mean_ingredients\": 19.67,\n    \"mean_unknown_rate\": 0.029,\n    \"items\": 236,\n    \"kb_share\": 0.763,\n    \"model_share\": 0.208,\n    \"unknown_share\": 0.03,\n    \"model_top_label\": \"skin_conditioning\",\n    \"model_top_label_share\": 0.143,\n    \"fragment_model_predictions\": 19\n  }\n}"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/eval_families.py"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "tail": "      \"oxidized starch acetate\",\n      \"tocopherol hydroxyacetophenone\",\n      \"drometrizole trisiloxane alde barbadensis leaf juice\",\n      \"acrylates copolymer acrylates c10-30 alkyl acrylate crosspolymer\",\n      \"citric potassium sorbate\",\n      \"bis-ethylhexyl - oxyphenol methoxyphenyl triazine\",\n      \"micro - crystalline cellulose\",\n      \"diisostearoyl polyglyceryl-3 dimer dilinoleate\",\n      \"alnus alnifolia bark extract\",\n      \"bilas hinggd dersi lsin\",\n      \"aerah mata\",\n      \"ents water\",\n      \"dopropyl betaine\"\n    ]\n  },\n  \"obf_corpus\": {\n    \"unique_ingredient_mentions\": 672,\n    \"determined\": 470,\n    \"determined_rate\"\nSaved -> D:\\Lomba\\Desember 2026\\Detektor Skincare\\eval\\reports\\family_eval.json"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/eval_agent.py"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "tail": "  expiry_expired: 1/1\n  expiry_unknown: 1/1\n  expiry_needs_review: 1/1\n  user_expiry_fallback: 1/1\n  user_ingredients_fallback: 1/1\n  ingredients_unavailable: 1/1\n  product_only_scoped: 1/1\n  compare_ok: 1/1\n  compare_incomplete: 2/2\n  compare_one_ref: 1/1\n  compare_three: 1/1\n  clarify: 1/1\n  halal_label_only: 1/1\n  ingredient_flags: 1/1\n  typo_brand_clarify: 2/2\n  resolution_guard: 2/2\n  ingredient_missing: 1/1\n  bpom_timeout: 1/1\n\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\eval\\reports\\agent_e2e.json"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "scripts/audit_obf.py"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "tail": "cached queries: 16, zero-result: 0.312\nunique products: 27\nmissing fields: {'product_name': 0.111, 'brands': 0.37, 'ingredients_text': 0.444, 'expiration_date': 0.963, 'labels_tags': 0.889, 'categories_tags': 0.593, 'url': 0.0}\ningredient quality: {'placeholder': 2, 'missing': 12, 'usable': 12, 'no_separator': 1}\nlabels present: 3, halal-tagged: 0\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\eval\\reports\\obf_audit.json"
+    }
+  ],
+  "metrics": {
+    "intent_test": {
+      "n": 119,
+      "exact_match": 0.983,
+      "micro_f1": 0.995,
+      "macro_f1": 0.994,
+      "bootstrap": {
+        "exact_95ci": [
+          0.958,
+          1.0
+        ],
+        "micro_f1_95ci": [
+          0.987,
+          1.0
+        ]
+      },
+      "per_label": {
+        "check_bpom": {
+          "precision": 0.955,
+          "recall": 1.0,
+          "f1": 0.977,
+          "support": 21
+        },
+        "check_expiry": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "check_halal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 21
+        },
+        "check_ingredients": {
+          "precision": 0.964,
+          "recall": 1.0,
+          "f1": 0.982,
+          "support": 27
+        },
+        "check_product": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 75
+        },
+        "clarify": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "compare": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        }
+      },
+      "error_count": 2
+    },
+    "intent_dev": {
+      "n": 392,
+      "exact_match": 1.0,
+      "micro_f1": 1.0,
+      "macro_f1": 1.0,
+      "bootstrap": {
+        "exact_95ci": [
+          1.0,
+          1.0
+        ],
+        "micro_f1_95ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "per_label": {
+        "check_bpom": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 88
+        },
+        "check_expiry": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 67
+        },
+        "check_halal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 91
+        },
+        "check_ingredients": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 105
+        },
+        "check_product": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 286
+        },
+        "clarify": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 36
+        },
+        "compare": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 34
+        }
+      },
+      "error_count": 0
+    },
+    "entities": {
+      "brand_accuracy": 1.0,
+      "clarify_accuracy": 1.0,
+      "compare_ref_set_accuracy": 1.0
+    },
+    "ingredient_coverage": {
+      "coverage_rate": null,
+      "parse_precision": null,
+      "parse_recall": null
+    },
+    "families": {
+      "kb_consistency_f1": 1.0,
+      "rules_only_f1": 0.8619,
+      "alias_consistency": 1.0,
+      "obf_determined_rate": 0.6994,
+      "oov_abstention_rate": 0.195
+    },
+    "agent_e2e": {
+      "total": 40,
+      "passed": 40,
+      "failed": 0
+    },
+    "obf_audit": {
+      "n_products": 27,
+      "ingredients_text_pct": 0.444
+    }
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "n": 200,
+  "corpus": "eval\\inci_corpus.csv",
+  "all": {
+    "n": 200,
+    "exact_kb_coverage": 0.79,
+    "token_coverage_mean": 0.932,
+    "parser_pieces_mean": 1.31,
+    "parser_single_piece_rate": 0.825,
+    "model_function_coverage": 0.98,
+    "any_function_signal_rate": 1.0,
+    "low_confidence_share": 0.02,
+    "source_counts": {
+      "model_low_confidence": 4,
+      "kb": 154,
+      "model": 42
+    },
+    "model_prediction_n": 42,
+    "model_top_label": "skin_conditioning",
+    "model_top_label_share": 0.167,
+    "model_label_counts": {
+      "skin_conditioning": 7,
+      "viscosity_controlling": 4,
+      "humectant": 4,
+      "uv_filter": 3,
+      "surfactant": 3,
+      "perfuming": 2
+    },
+    "oov_n": 42,
+    "oov_model_function_coverage": 0.905,
+    "oov_low_confidence_share": 0.095,
+    "oov_model_prediction_n": 38,
+    "oov_model_top_label": "skin_conditioning",
+    "oov_model_top_label_share": 0.158,
+    "unknown_names_sample": [
+      "rh 180",
+      "excipients",
+      "aerah mata",
+      "potas e"
+    ]
+  },
+  "by_stratum": {
+    "behoss": {
+      "n": 80,
+      "exact_kb_coverage": 0.912,
+      "token_coverage_mean": 0.988,
+      "parser_pieces_mean": 1.12,
+      "parser_single_piece_rate": 0.925,
+      "model_function_coverage": 1.0,
+      "any_function_signal_rate": 1.0,
+      "low_confidence_share": 0.0,
+      "source_counts": {
+        "kb": 70,
+        "model": 10
+      },
+      "model_prediction_n": 10,
+      "model_top_label": "viscosity_controlling",
+      "model_top_label_share": 0.2,
+      "model_label_counts": {
+        "viscosity_controlling": 2,
+        "skin_conditioning": 2,
+        "antidandruff": 1,
+        "solvent": 1,
+        "perfuming": 1,
+        "absorbent": 1
+      },
+      "oov_n": 7,
+      "oov_model_function_coverage": 1.0,
+      "oov_low_confidence_share": 0.0,
+      "oov_model_prediction_n": 7,
+      "oov_model_top_label": "antidandruff",
+      "oov_model_top_label_share": 0.143,
+      "unknown_names_sample": []
+    },
+    "obf_cache": {
+      "n": 120,
+      "exact_kb_coverage": 0.708,
+      "token_coverage_mean": 0.895,
+      "parser_pieces_mean": 1.43,
+      "parser_single_piece_rate": 0.758,
+      "model_function_coverage": 0.967,
+      "any_function_signal_rate": 1.0,
+      "low_confidence_share": 0.033,
+      "source_counts": {
+        "model_low_confidence": 4,
+        "kb": 84,
+        "model": 32
+      },
+      "model_prediction_n": 32,
+      "model_top_label": "skin_conditioning",
+      "model_top_label_share": 0.156,
+      "model_label_counts": {
+        "skin_conditioning": 5,
+        "humectant": 4,
+        "uv_filter": 3,
+        "surfactant": 3,
+        "uv_absorber": 2,
+        "antioxidant": 2
+      },
+      "oov_n": 35,
+      "oov_model_function_coverage": 0.886,
+      "oov_low_confidence_share": 0.114,
+      "oov_model_prediction_n": 31,
+      "oov_model_top_label": "skin_conditioning",
+      "oov_model_top_label_share": 0.161,
+      "unknown_names_sample": [
+        "rh 180",
+        "excipients",
+        "aerah mata",
+        "potas e"
+      ]
+    }
+  },
+  "token_lexicon_size": 13286,
+  "kb_size": 22286,
+  "list_eval": {
+    "n_lists": 12,
+    "mean_ingredients": 19.67,
+    "mean_unknown_rate": 0.029,
+    "items": 236,
+    "kb_share": 0.763,
+    "model_share": 0.208,
+    "unknown_share": 0.03,
+    "model_top_label": "skin_conditioning",
+    "model_top_label_share": 0.143,
+    "fragment_model_predictions": 19,
+    "lists": [
+      {
+        "product": "unknown",
+        "n_ingredients": 9,
+        "unknown": 1,
+        "unknown_rate": 0.111,
+        "over_wide_names": 0,
+        "sample": [
+          "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "ethylhexyl triazone",
+          "isoamyl p-methoxycinnamate",
+          "ethylhexyl methoxycinnamate",
+          "methylene bis-benzotriazolyl tetramethylbutylphenol",
+          "butyl methoxydibenzoylmethane",
+          "propylparaben",
+          "methylparaben",
+          "excipients"
+        ]
+      },
+      {
+        "product": "unknown",
+        "n_ingredients": 33,
+        "unknown": 1,
+        "unknown_rate": 0.03,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "isopropyl palmitate",
+          "alcoho",
+          "denat",
+          "ethylhexyl salicylate",
+          "ethylhexyl triazone",
+          "butyl methoxydibenzoylmethane",
+          "bis-ethylhexyloxyphenol methoxyphen triazine glycerin",
+          "propanediol",
+          "dicaprylyl ether",
+          "oxidized starch acetate",
+          "copernicia"
+        ]
+      },
+      {
+        "product": "NIVEA Sun Kids Protect & Hydrate SPF50+ Zonnebrandspray",
+        "n_ingredients": 35,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "alcohol denat",
+          "c12-15 alkyl benzoate",
+          "isopropyl palmitate",
+          "glycerin",
+          "butyl methoxydibenzoylmethane",
+          "ethylhexyl triazone",
+          "bis-ethylhexyl - oxyphenol methoxyphenyl triazine",
+          "dibutyl adipate",
+          "butylene glycol dicaprylate dicaprate",
+          "copernicia cerifera cera",
+          "diethylamino hydroxybenzoyl hexyl benzoate"
+        ]
+      },
+      {
+        "product": "Sun Protect & Hydrate SPF 50+",
+        "n_ingredients": 30,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "homosalate",
+          "alcohol denat",
+          "glycerin",
+          "butyl methoxydibenzoylmethane",
+          "ethylhexyl salicylate",
+          "ethylhexyl triazone",
+          "glyceryl stearate",
+          "phenylbenzimidazole sulfonic acid",
+          "tocopheryl acetate",
+          "butylene glycol dicaprylate dicaprate",
+          "hydrogenated"
+        ]
+      },
+      {
+        "product": "NIVEA Sun Protect & Hydrate SPF50+ Zonnebrandlotion",
+        "n_ingredients": 5,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "glycerin",
+          "isopropyl palmitate",
+          "alcohol denat",
+          "parfum"
+        ]
+      },
+      {
+        "product": "hanimayada",
+        "n_ingredients": 24,
+        "unknown": 5,
+        "unknown_rate": 0.208,
+        "over_wide_names": 0,
+        "sample": [
+          "ah dan leher",
+          "bilas hinggd dersi lsin",
+          "aerah mata",
+          "ents water",
+          "acrylates copolymer",
+          "dopropyl betaine",
+          "propylene",
+          "glyc",
+          "sodium lauroyl sarcosinate",
+          "from about",
+          "sodium",
+          "pca"
+        ]
+      },
+      {
+        "product": "Plum Rice Water & Niacinamide 3% Toner",
+        "n_ingredients": 20,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "niacinamide",
+          "pentylene glycol",
+          "oryza sativa extract",
+          "rice ferment filtrate",
+          "butylene glycol",
+          "rosa damascena flower water",
+          "methyl gluceth-20",
+          "sorbitol",
+          "cyclodextrin",
+          "avena sativa kernel extract",
+          "hydroxyethyl acrylate sodium acryloyldimethyl taurate copolymer"
+        ]
+      },
+      {
+        "product": "Niacinamide Face Wash",
+        "n_ingredients": 25,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "myristic acid",
+          "glycerin",
+          "aqua",
+          "glycol stearate",
+          "peg ppg-8 3 laurate",
+          "cocamidopropyl betaine",
+          "xylitol",
+          "glucose",
+          "lauric acid",
+          "glycol distearate",
+          "potassium hydroxide",
+          "propylene glycol"
+        ]
+      },
+      {
+        "product": "Face Peeling Exfoliating 3 in 1",
+        "n_ingredients": 15,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "coco-glucoside",
+          "glycerin",
+          "xanthan gum",
+          "sodium c14-16 olefin sulfonate",
+          "bambusa arundinacea stem powder",
+          "hydrogenated jojoba oil",
+          "avena strigosa seed extract",
+          "lecithin",
+          "citric acid",
+          "parfum",
+          "sodium benzoate"
+        ]
+      },
+      {
+        "product": "Liquid Peeling 2% BHA",
+        "n_ingredients": 6,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "propanediol",
+          "aqua",
+          "salicylic acid",
+          "glycerin",
+          "camellia sinensis leaf extract",
+          "sodium hydroxide"
+        ]
+      },
+      {
+        "product": "Peeling Creme",
+        "n_ingredients": 19,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "glycine soja oil",
+          "pumice",
+          "cetearyl alcohol",
+          "zea mays starch",
+          "prunus amygdalus dulcis oil",
+          "glycerin",
+          "glyceryl stearate citrate",
+          "glyceryl stearate",
+          "helianthus annuus seed oil",
+          "phenoxy - ethanol",
+          "sodium cetearyl sulfate"
+        ]
+      },
+      {
+        "product": "Lactic Acid 10% + HA",
+        "n_ingredients": 15,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "over_wide_names": 0,
+        "sample": [
+          "aqua",
+          "lactic acid",
+          "glycerin",
+          "pentylene glycol",
+          "propanediol",
+          "sodium hydroxide",
+          "sodium hyaluronate crosspolymer",
+          "tasmannia lanceolata fruit leaf extract",
+          "acacia senegal gum",
+          "xanthan gum",
+          "isoceteth-20",
+          "trisodium ethylenediamine disuccinate"
+        ]
+      }
+    ]
+  },
+  "note": "Exact KB coverage is measured against the local KB built from the OBF taxonomy. The obf_cache stratum is deliberately messy; a low score there is expected and is the reason the agent must degrade honestly instead of guessing. Model function coverage on OOV names is NOT accuracy: the char n-gram model is overconfident and often predicts its majority label. Risk flags therefore use KB functions only; model output is a weak hint, not evidence."
+}

@@ -1,0 +1,341 @@
+{
+  "frozen_at": "2026-12-13T09:42:01.632694Z",
+  "label_spec": "docs/LABEL_SPEC.md",
+  "files": {
+    "eval/golden_intents_v2.csv": {
+      "sha256": "7bc96d1e44bbad5e5d88a02f374ac5b6dfefaf5a7e0406cd98d5b7256a87e712",
+      "bytes": 44071
+    },
+    "eval/golden_intents_test.csv": {
+      "sha256": "523292154450bc9618ffd655a2acc316047c94bd9c8a4235cdb77e6fb70c222e",
+      "bytes": 15574
+    },
+    "eval/golden_entities.csv": {
+      "sha256": "4cebe9182821fafb3d78d2b268dd2666d93f1cee4f28147c18fd1ca88a8a81c5",
+      "bytes": 5022
+    },
+    "eval/inci_corpus.csv": {
+      "sha256": "f509f7451624bb6220dc4ce4d6cd46df7879f4acf3ca77b6768c77f1d4e02fd8",
+      "bytes": 12866
+    },
+    "eval/golden_scenarios.jsonl": {
+      "sha256": "080657fbae75c75108f127e5b4fb56cda4b4765692f3e2b37f8db4a7ead45901",
+      "bytes": 11702
+    },
+    "data/intent_dataset.csv": {
+      "sha256": "aaba0f921522807f9f2075b6e23e36cef732d20fe24e28c5b321c6ab2dcb1ccc",
+      "bytes": 44902
+    },
+    "data/ingredients_dataset.csv": {
+      "sha256": "49328fe977b52798c021a4192f1617fbcf2763a486c0914a8050467a03ddb8d0",
+      "bytes": 1270370
+    },
+    "models/intent_clf.joblib": {
+      "sha256": "d35914bb44b94ae6e221cca9894b95f360ac82226645d0c8f00689fc8d82636f",
+      "bytes": 90239
+    },
+    "models/ingredient_clf.joblib": {
+      "sha256": "fec8b6229d84c3ec5085f8367965509b318c09028e2641bbdd76a168226b122d",
+      "bytes": 18228350
+    },
+    "eval/reports/intent_baseline.json": {
+      "sha256": "1589e89f01e50d66491fe1e8e1150e741f7a98ddbd2fe7b6463640439eb656e5",
+      "bytes": 8135
+    },
+    "eval/reports/entity_baseline.json": {
+      "sha256": "93861b8746600c92c534b2b04e73f1449967b7abdb2f30cfb05c23a3dbd8170f",
+      "bytes": 48318
+    },
+    "eval/reports/ingredient_coverage.json": {
+      "sha256": "71beae90cfa192c4fd2e15e129d2449ab0e6eea8fe776920e235d7fa9d0b3524",
+      "bytes": 10787
+    },
+    "eval/reports/agent_e2e.json": {
+      "sha256": "4abdeca23b0655c394b52745a644e2238792b368905904c56bb0f0658af559bb",
+      "bytes": 9536
+    },
+    "eval/reports/obf_audit.json": {
+      "sha256": "ff1852a19ac566541f8a04a0f68fd68343fca2210c4d87dd25c48f41a413b0dc",
+      "bytes": 9921
+    },
+    "eval/frozen/intent_test_first_run.json": {
+      "sha256": "7bbe41e512a2747553c93648f33043ccf3a795a3f4a20e1e966d607cb0e5e45e",
+      "bytes": 8741
+    }
+  },
+  "metrics": {
+    "intent": {
+      "n": 511,
+      "headline": "test",
+      "test": {
+        "n": 119,
+        "exact_match": 0.983,
+        "micro_f1": 0.995,
+        "macro_f1": 0.994,
+        "bootstrap": {
+          "exact_95ci": [
+            0.958,
+            1.0
+          ],
+          "micro_f1_95ci": [
+            0.987,
+            1.0
+          ]
+        },
+        "per_label": {
+          "check_bpom": {
+            "precision": 0.955,
+            "recall": 1.0,
+            "f1": 0.977,
+            "support": 21
+          },
+          "check_expiry": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "check_halal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "check_ingredients": {
+            "precision": 0.964,
+            "recall": 1.0,
+            "f1": 0.982,
+            "support": 27
+          },
+          "check_product": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 75
+          },
+          "clarify": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 16
+          },
+          "compare": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 16
+          }
+        },
+        "error_count": 2
+      },
+      "dev": {
+        "n": 392,
+        "exact_match": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1": 1.0,
+        "bootstrap": {
+          "exact_95ci": [
+            1.0,
+            1.0
+          ],
+          "micro_f1_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "per_label": {
+          "check_bpom": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 88
+          },
+          "check_expiry": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 67
+          },
+          "check_halal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 91
+          },
+          "check_ingredients": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 105
+          },
+          "check_product": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 286
+          },
+          "clarify": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 36
+          },
+          "compare": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 34
+          }
+        },
+        "error_count": 0
+      },
+      "leakage": {
+        "n": 4,
+        "rate": 0.008,
+        "exact": 1,
+        "near": 3
+      },
+      "honesty": {
+        "dev_used_for_rule_tuning": true,
+        "test_written_after_rule_work": true,
+        "test_is_blind": false,
+        "annotators": 1,
+        "note": "The development set was used to tune cue rules, so its score is a regression check. The test split was written afterwards and no rule was changed based on its results, but it is still a single-analyst set. Do not present either number as human two-annotator evidence."
+      }
+    },
+    "entity": {
+      "n": 80,
+      "golden_file": "eval\\golden_entities.csv",
+      "brand_accuracy": 1.0,
+      "barcode_accuracy": 1.0,
+      "clarify_accuracy": 0.975,
+      "name_contains_brand_rate": 1.0,
+      "compare_ref_set_accuracy": 1.0,
+      "compare_ref_count_rate": 1.0,
+      "n_name_cases": 47,
+      "n_compare_cases": 11
+    },
+    "ingredient": {
+      "n": 200,
+      "all": {
+        "n": 200,
+        "exact_kb_coverage": 0.79,
+        "token_coverage_mean": 0.932,
+        "parser_pieces_mean": 1.31,
+        "parser_single_piece_rate": 0.825,
+        "model_function_coverage": 0.98,
+        "any_function_signal_rate": 1.0,
+        "low_confidence_share": 0.02,
+        "source_counts": {
+          "model_low_confidence": 4,
+          "kb": 154,
+          "model": 42
+        },
+        "model_prediction_n": 42,
+        "model_top_label": "skin_conditioning",
+        "model_top_label_share": 0.167,
+        "model_label_counts": {
+          "skin_conditioning": 7,
+          "viscosity_controlling": 4,
+          "humectant": 4,
+          "uv_filter": 3,
+          "surfactant": 3,
+          "perfuming": 2
+        },
+        "oov_n": 42,
+        "oov_model_function_coverage": 0.905,
+        "oov_low_confidence_share": 0.095,
+        "oov_model_prediction_n": 38,
+        "oov_model_top_label": "skin_conditioning",
+        "oov_model_top_label_share": 0.158
+      },
+      "by_stratum": {
+        "behoss": {
+          "n": 80,
+          "exact_kb_coverage": 0.912,
+          "token_coverage_mean": 0.988,
+          "parser_pieces_mean": 1.12,
+          "parser_single_piece_rate": 0.925,
+          "model_function_coverage": 1.0,
+          "any_function_signal_rate": 1.0,
+          "low_confidence_share": 0.0,
+          "source_counts": {
+            "kb": 70,
+            "model": 10
+          },
+          "model_prediction_n": 10,
+          "model_top_label": "viscosity_controlling",
+          "model_top_label_share": 0.2,
+          "model_label_counts": {
+            "viscosity_controlling": 2,
+            "skin_conditioning": 2,
+            "antidandruff": 1,
+            "solvent": 1,
+            "perfuming": 1,
+            "absorbent": 1
+          },
+          "oov_n": 7,
+          "oov_model_function_coverage": 1.0,
+          "oov_low_confidence_share": 0.0,
+          "oov_model_prediction_n": 7,
+          "oov_model_top_label": "antidandruff",
+          "oov_model_top_label_share": 0.143
+        },
+        "obf_cache": {
+          "n": 120,
+          "exact_kb_coverage": 0.708,
+          "token_coverage_mean": 0.895,
+          "parser_pieces_mean": 1.44,
+          "parser_single_piece_rate": 0.758,
+          "model_function_coverage": 0.967,
+          "any_function_signal_rate": 1.0,
+          "low_confidence_share": 0.033,
+          "source_counts": {
+            "model_low_confidence": 4,
+            "kb": 84,
+            "model": 32
+          },
+          "model_prediction_n": 32,
+          "model_top_label": "skin_conditioning",
+          "model_top_label_share": 0.156,
+          "model_label_counts": {
+            "skin_conditioning": 5,
+            "humectant": 4,
+            "uv_filter": 3,
+            "surfactant": 3,
+            "uv_absorber": 2,
+            "antioxidant": 2
+          },
+          "oov_n": 35,
+          "oov_model_function_coverage": 0.886,
+          "oov_low_confidence_share": 0.114,
+          "oov_model_prediction_n": 31,
+          "oov_model_top_label": "skin_conditioning",
+          "oov_model_top_label_share": 0.161
+        }
+      }
+    },
+    "agent_e2e": {
+      "n": 30,
+      "passed": 30,
+      "pass_rate": 1.0,
+      "failure_count": 0
+    },
+    "obf_audit": {
+      "n_cached_queries": 16,
+      "n_unique_products": 27,
+      "zero_result_rate": 0.312,
+      "field_missing_rate": {
+        "product_name": 0.111,
+        "brands": 0.37,
+        "ingredients_text": 0.444,
+        "expiration_date": 0.963,
+        "labels_tags": 0.889,
+        "categories_tags": 0.593,
+        "url": 0.0
+      },
+      "ingredient_usable_rate": 0.444,
+      "labels_halal_tagged": 0
+    }
+  }
+}

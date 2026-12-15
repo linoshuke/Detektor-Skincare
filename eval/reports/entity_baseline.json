@@ -1,0 +1,2005 @@
+{
+  "n": 80,
+  "golden_file": "eval\\golden_entities.csv",
+  "brand_accuracy": 1.0,
+  "barcode_accuracy": 1.0,
+  "clarify_accuracy": 1.0,
+  "name_contains_brand_rate": 1.0,
+  "compare_ref_set_accuracy": 1.0,
+  "compare_ref_count_rate": 1.0,
+  "n_name_cases": 47,
+  "n_compare_cases": 11,
+  "circularity_note": "Brand expectations use the same gazetteer as the extractor, so brand accuracy is an upper bound. Clarify and compare-reference metrics are less circular.",
+  "details": [
+    {
+      "id": "E001",
+      "text": "cek halal wardah lightening serum",
+      "expected": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "wardah lightening serum",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E002",
+      "text": "apakah azarine hydrasoothe sunscreen gel sudah bpom",
+      "expected": {
+        "brand": "azarine",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "azarine",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "azarine hydrasoothe sunscreen gel",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E003",
+      "text": "somethinc niacinamide + moisture beet serum udah expired belum",
+      "expected": {
+        "brand": "somethinc",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "somethinc",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "somethinc niacinamide moisture beet serum udah",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E004",
+      "text": "kandungan niacinamide moisturizer skintific apa aja",
+      "expected": {
+        "brand": "skintific",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "skintific",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "skintific niacinamide moisturizer",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E005",
+      "text": "scarlett whitening body lotion terdaftar bpom ga",
+      "expected": {
+        "brand": "scarlett",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "scarlett",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "scarlett body lotion",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E006",
+      "text": "ms glow red jelly aman gak sih",
+      "expected": {
+        "brand": "ms glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "ms glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "ms glow red jelly",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E007",
+      "text": "msglow day cream vs scarlett day cream",
+      "expected": {
+        "brand": "ms glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "ms glow",
+          "scarlett"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "ms glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "ms glow day cream",
+        "ref_brands": [
+          "ms glow",
+          "scarlett"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E008",
+      "text": "glad2glow blueberry ceramide moisturizer bagus gak",
+      "expected": {
+        "brand": "glad2glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "glad2glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "glad2glow blueberry ceramide moisturizer",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E009",
+      "text": "g2g pomegranate brightening serum komedo ga",
+      "expected": {
+        "brand": "glad2glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "glad2glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "glad2glow pomegranate serum komedo",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E010",
+      "text": "the originote hyalucera moisturizer ada parfum",
+      "expected": {
+        "brand": "the originote",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "the originote",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "the originote hyalucera moisturizer parfum",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E011",
+      "text": "skin aqua uv moisture milk spf 50 komposisi lengkap",
+      "expected": {
+        "brand": "skin aqua",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "skin aqua",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "skin aqua uv moisture milk spf lengkap",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E012",
+      "text": "npure cica face toner bpom dan halal",
+      "expected": {
+        "brand": "npure",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "npure",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "npure cica face toner",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E013",
+      "text": "cosrx low ph good morning gel cleanser ingredients halal bpom",
+      "expected": {
+        "brand": "cosrx",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "cosrx",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "cosrx low ph good morning gel cleanser",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E014",
+      "text": "la roche posay anthelios uvmune 400 aman bahannya",
+      "expected": {
+        "brand": "la roche posay",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "la roche posay",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "la roche posay anthelios uvmune",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E015",
+      "text": "hada labo gokujyun toner ada alkohol denat ga",
+      "expected": {
+        "brand": "hadalabo",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "hadalabo",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "hadalabo gokujyun toner alkohol denat",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E016",
+      "text": "cetaphil gentle skin cleanser non comedogenic",
+      "expected": {
+        "brand": "cetaphil",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "cetaphil",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "cetaphil skin cleanser comedogenic",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E017",
+      "text": "some by mi yuja niacin serum ingredients list",
+      "expected": {
+        "brand": "some by mi",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "some by mi",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "some by mi yuja niacin serum list",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E018",
+      "text": "innisfree green tea seed serum ingredients",
+      "expected": {
+        "brand": "innisfree",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "innisfree",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "innisfree green tea seed serum",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E019",
+      "text": "ponds age miracle komposisinya gimana",
+      "expected": {
+        "brand": "ponds",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "ponds",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "ponds age miracle",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E020",
+      "text": "biore uv aqua rich watery essence halal?",
+      "expected": {
+        "brand": "biore",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "biore",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "biore uv aqua rich watery essence",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E021",
+      "text": "make over powerstay foundation halal ga",
+      "expected": {
+        "brand": "make over",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "make over",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "make over powerstay foundation",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E022",
+      "text": "luxcrime blur and cover two way cake bpom",
+      "expected": {
+        "brand": "luxcrime",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "luxcrime",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "luxcrime blur cover two way cake",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E023",
+      "text": "barenbliss cushion halal gak",
+      "expected": {
+        "brand": "barenbliss",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "barenbliss",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "barenbliss cushion",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E024",
+      "text": "facetology triple care sunscreen ingredients",
+      "expected": {
+        "brand": "facetology",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "facetology",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "facetology triple care sunscreen",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E025",
+      "text": "avoskin miraculous refining toner halal bpom",
+      "expected": {
+        "brand": "avoskin",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "avoskin",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "avoskin miraculous refining toner",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E026",
+      "text": "kahf soothing and calming face toner exp date",
+      "expected": {
+        "brand": "kahf",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "kahf",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "kahf face toner",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E027",
+      "text": "whitelab brightening face serum aman",
+      "expected": {
+        "brand": "whitelab",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "whitelab",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "whitelab face serum",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E028",
+      "text": "carasun solar smart uv protector halal",
+      "expected": {
+        "brand": "carasun",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "carasun",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "carasun solar smart uv protector",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E029",
+      "text": "hanasui mattedorable lip cream bpom",
+      "expected": {
+        "brand": "hanasui",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "hanasui",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "hanasui mattedorable lip cream",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E030",
+      "text": "labore sensitive skin care biomerepair barrier revive cream",
+      "expected": {
+        "brand": "labore",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "labore",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "labore sensitive skin care biomerepair barrier revive cream",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E031",
+      "text": "skin1004 centella ampoule exp nya dimana",
+      "expected": {
+        "brand": "skin1004",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "skin1004",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "skin1004 centella ampoule",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E032",
+      "text": "dear me beauty skin barrier sunscreen halal",
+      "expected": {
+        "brand": "dear me beauty",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "dear me beauty",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "dear me beauty skin barrier sunscreen",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E033",
+      "text": "true to skin mugwort triacne essence ingredients",
+      "expected": {
+        "brand": "true to skin",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "true to skin",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "true to skin mugwort triacne essence",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E034",
+      "text": "erha truwhite brightening facial wash bpom",
+      "expected": {
+        "brand": "erha",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "erha",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "erha truwhite facial wash",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E035",
+      "text": "viva milk cleanser bengkuang bpom ada",
+      "expected": {
+        "brand": "viva",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "viva",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "viva milk cleanser bengkuang",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E036",
+      "text": "garnier micellar pink water halal tidak",
+      "expected": {
+        "brand": "garnier",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "garnier",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "garnier micellar pink water",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E037",
+      "text": "safi body lotion bpom dan halal",
+      "expected": {
+        "brand": "safi",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "safi",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "safi body lotion",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E038",
+      "text": "purbasari lulur mandi ada izin edar bpom kah",
+      "expected": {
+        "brand": "purbasari",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "purbasari",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "purbasari lulur mandi",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E039",
+      "text": "emina bright stuff serum halal ga",
+      "expected": {
+        "brand": "emina",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "emina",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "emina bright stuff serum",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E040",
+      "text": "wardah uv shield sunscreen expired kapan",
+      "expected": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "wardah uv shield sunscreen",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E041",
+      "text": "sunscren azarin halal ga",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": "azarin",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E042",
+      "text": "bpom warda ada ga",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": "warda",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E043",
+      "text": "halal gk kahf",
+      "expected": {
+        "brand": "kahf",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "kahf",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "kahf",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E044",
+      "text": "scarlet whitening body lotion bpom",
+      "expected": {
+        "brand": "scarlett",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "scarlett",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "scarlett body lotion",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E045",
+      "text": "msglow red jelly aman",
+      "expected": {
+        "brand": "ms glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "ms glow",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "ms glow red jelly",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E046",
+      "text": "hada-labo gokujyun premium lotion",
+      "expected": {
+        "brand": "hadalabo",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "hadalabo",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "hadalabo gokujyun premium lotion",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E047",
+      "text": "loreal paris micellar water halal",
+      "expected": {
+        "brand": "loreal",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "loreal",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "loreal micellar water",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E048",
+      "text": "laroche posay sunscreen bpom",
+      "expected": {
+        "brand": "la roche posay",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "la roche posay",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "la roche posay sunscreen",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E049",
+      "text": "n'pure centella toner ingredients",
+      "expected": {
+        "brand": "npure",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "npure",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "npure centella toner",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E050",
+      "text": "somebymi yuja serum ingredients",
+      "expected": {
+        "brand": "some by mi",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": "some by mi",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "some by mi yuja serum",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E051",
+      "text": "cek barcode 8997209270032",
+      "expected": {
+        "brand": null,
+        "barcode": "8997209270032",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8997209270032",
+        "needs_clarification": false,
+        "product_name": "barcode 8997209270032",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E052",
+      "text": "8993137701341",
+      "expected": {
+        "brand": null,
+        "barcode": "8993137701341",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8993137701341",
+        "needs_clarification": false,
+        "product_name": "8993137701341",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E053",
+      "text": "produk dengan barcode 8999999001234 halal?",
+      "expected": {
+        "brand": null,
+        "barcode": "8999999001234",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8999999001234",
+        "needs_clarification": false,
+        "product_name": "barcode 8999999001234",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E054",
+      "text": "barcode 12345678 ini produk apa",
+      "expected": {
+        "brand": null,
+        "barcode": "12345678",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "12345678",
+        "needs_clarification": false,
+        "product_name": "barcode 12345678",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E055",
+      "text": "cek 8991234567890 bpom",
+      "expected": {
+        "brand": null,
+        "barcode": "8991234567890",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8991234567890",
+        "needs_clarification": false,
+        "product_name": "8991234567890",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E056",
+      "text": "barcode 00000000",
+      "expected": {
+        "brand": null,
+        "barcode": "00000000",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "00000000",
+        "needs_clarification": false,
+        "product_name": "barcode 00000000",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E057",
+      "text": "8997209270032 halal gak",
+      "expected": {
+        "brand": null,
+        "barcode": "8997209270032",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8997209270032",
+        "needs_clarification": false,
+        "product_name": "8997209270032",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E058",
+      "text": "nomor barcode produk ini 8993137701341",
+      "expected": {
+        "brand": null,
+        "barcode": "8993137701341",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8993137701341",
+        "needs_clarification": false,
+        "product_name": "barcode 8993137701341",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E059",
+      "text": "cek produk 8991111111111",
+      "expected": {
+        "brand": null,
+        "barcode": "8991111111111",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8991111111111",
+        "needs_clarification": false,
+        "product_name": "8991111111111",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E060",
+      "text": "barcode nya 8992222222222 ingredients",
+      "expected": {
+        "brand": null,
+        "barcode": "8992222222222",
+        "needs_clarification": false,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": "8992222222222",
+        "needs_clarification": false,
+        "product_name": "barcode 8992222222222",
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E061",
+      "text": "cek",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E062",
+      "text": "aman gak",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E063",
+      "text": "bpom?",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E064",
+      "text": "ini produk apa ya",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E065",
+      "text": "halal ga",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E066",
+      "text": "produk ini aman?",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E067",
+      "text": "bahan nya aman gak",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E068",
+      "text": "expired nya kapan",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E069",
+      "text": "mohon dicek ya",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E070",
+      "text": "ada yang bagus ga",
+      "expected": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "ref_brands": [],
+        "min_refs": 0
+      },
+      "got": {
+        "brand": null,
+        "barcode": null,
+        "needs_clarification": true,
+        "product_name": null,
+        "ref_brands": [],
+        "n_refs": 0
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E071",
+      "text": "bandingkan azarine sunscreen dan carasun sunscreen",
+      "expected": {
+        "brand": "azarine",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "azarine",
+          "carasun"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "azarine",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "azarine sunscreen",
+        "ref_brands": [
+          "azarine",
+          "carasun"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E072",
+      "text": "bandingin skintific dan somethinc moisturizer",
+      "expected": {
+        "brand": "skintific",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "skintific",
+          "somethinc"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "skintific",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "skintific",
+        "ref_brands": [
+          "skintific",
+          "somethinc"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E073",
+      "text": "bedanya emina serum sama scarlett serum apa",
+      "expected": {
+        "brand": "emina",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "emina",
+          "scarlett"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "emina",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "emina serum",
+        "ref_brands": [
+          "emina",
+          "scarlett"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E074",
+      "text": "vs kan azarine vs carasun sunscreen",
+      "expected": {
+        "brand": "azarine",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "azarine",
+          "carasun"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "azarine",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "azarine",
+        "ref_brands": [
+          "azarine",
+          "carasun"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E075",
+      "text": "scarlett body lotion vs vaseline body lotion",
+      "expected": {
+        "brand": "scarlett",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "scarlett",
+          "vaseline"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "scarlett",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "scarlett body lotion",
+        "ref_brands": [
+          "scarlett",
+          "vaseline"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E076",
+      "text": "bandingin 3 produk: wardah, emina, hanasui",
+      "expected": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "wardah",
+          "emina",
+          "hanasui"
+        ],
+        "min_refs": 3
+      },
+      "got": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "wardah",
+        "ref_brands": [
+          "wardah",
+          "emina",
+          "hanasui"
+        ],
+        "n_refs": 3
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E077",
+      "text": "wardah vs emina vs scarlett body lotion",
+      "expected": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "wardah",
+          "emina",
+          "scarlett"
+        ],
+        "min_refs": 3
+      },
+      "got": {
+        "brand": "wardah",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "wardah",
+        "ref_brands": [
+          "wardah",
+          "emina",
+          "scarlett"
+        ],
+        "n_refs": 3
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E078",
+      "text": "somethinc niacinamide vs avoskin toner",
+      "expected": {
+        "brand": "somethinc",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "somethinc",
+          "avoskin"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "somethinc",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "somethinc niacinamide",
+        "ref_brands": [
+          "somethinc",
+          "avoskin"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E079",
+      "text": "compare kahf face wash dengan cetaphil cleanser",
+      "expected": {
+        "brand": "kahf",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "kahf",
+          "cetaphil"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "kahf",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "kahf face wash",
+        "ref_brands": [
+          "kahf",
+          "cetaphil"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    },
+    {
+      "id": "E080",
+      "text": "beda sunscreen biore sama skin aqua",
+      "expected": {
+        "brand": "biore",
+        "barcode": null,
+        "needs_clarification": false,
+        "ref_brands": [
+          "biore",
+          "skin aqua"
+        ],
+        "min_refs": 2
+      },
+      "got": {
+        "brand": "biore",
+        "barcode": null,
+        "needs_clarification": false,
+        "product_name": "biore sunscreen",
+        "ref_brands": [
+          "biore",
+          "skin aqua"
+        ],
+        "n_refs": 2
+      },
+      "ok": {
+        "brand": true,
+        "barcode": true,
+        "clarify": true
+      }
+    }
+  ]
+}

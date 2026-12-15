@@ -1,0 +1,331 @@
+{
+  "query": "cek kandungan hanasui lip cream",
+  "intents": [
+    "check_product",
+    "check_ingredients"
+  ],
+  "entities": {
+    "brand": "hanasui",
+    "brand_match": "exact",
+    "product_name": "hanasui lip cream",
+    "confidence": 0.85,
+    "needs_clarification": false
+  },
+  "candidates": [
+    {
+      "barcode": "8999999000003",
+      "name": "Hanasui Lip Cream",
+      "brand": "Hanasui",
+      "ingredients_text": "Aqua, Glycerin, Titanium Dioxide, Iron Oxides, Phenoxyethanol",
+      "labels": [],
+      "categories": [
+        "en:skincare"
+      ],
+      "expiration_date": "2028-12-31",
+      "period_after_opening": "12M",
+      "image_ingredients_url": null,
+      "source_url": "https://world.openbeautyfacts.org/product/8999999000003",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "cache_age_s": 60,
+      "data_quality": {
+        "name": "present",
+        "brand": "present",
+        "ingredients_text": "present",
+        "expiration_date": "present"
+      },
+      "raw": {
+        "key": "hanasui"
+      }
+    }
+  ],
+  "product": {
+    "barcode": "8999999000003",
+    "name": "Hanasui Lip Cream",
+    "brand": "Hanasui",
+    "ingredients_text": "Aqua, Glycerin, Titanium Dioxide, Iron Oxides, Phenoxyethanol",
+    "labels": [],
+    "categories": [
+      "en:skincare"
+    ],
+    "expiration_date": "2028-12-31",
+    "period_after_opening": "12M",
+    "image_ingredients_url": null,
+    "source_url": "https://world.openbeautyfacts.org/product/8999999000003",
+    "fetched_at": "2026-12-13T00:00:00Z",
+    "cache_age_s": 60,
+    "data_quality": {
+      "name": "present",
+      "brand": "present",
+      "ingredients_text": "present",
+      "expiration_date": "present"
+    },
+    "raw": {
+      "key": "hanasui"
+    }
+  },
+  "halal": null,
+  "bpom": null,
+  "expiry": null,
+  "ingredients": [
+    {
+      "name": "aqua",
+      "functions": [],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "kb",
+      "families": [],
+      "family_source": "unknown"
+    },
+    {
+      "name": "glycerin",
+      "functions": [],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "kb",
+      "families": [],
+      "family_source": "unknown"
+    },
+    {
+      "name": "titanium dioxide",
+      "functions": [],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "kb",
+      "families": [],
+      "family_source": "unknown"
+    },
+    {
+      "name": "iron oxides",
+      "functions": [],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "kb",
+      "families": [],
+      "family_source": "unknown"
+    },
+    {
+      "name": "phenoxyethanol",
+      "functions": [],
+      "confidence": 0.99,
+      "flags": [],
+      "source": "kb",
+      "families": [],
+      "family_source": "unknown"
+    }
+  ],
+  "verdict": {
+    "scope": "single_product",
+    "overall_risk": "low",
+    "halal": "unknown",
+    "bpom": "unknown",
+    "expiry": "unknown",
+    "ingredient_flags": [],
+    "reasons": [],
+    "confidence": "high",
+    "claims": [
+      {
+        "claim": "product_match",
+        "value": "Hanasui Lip Cream",
+        "status": "verified",
+        "evidence_ids": [
+          "EV-002"
+        ]
+      },
+      {
+        "claim": "ingredient_analysis",
+        "value": "verified",
+        "status": "verified",
+        "evidence_ids": [
+          "EV-003"
+        ]
+      }
+    ],
+    "critical_unknown": [],
+    "requested": [
+      "ingredients"
+    ],
+    "not_requested": [
+      "halal",
+      "bpom",
+      "expiry"
+    ],
+    "note": "Verdict berbasis data yang tersedia. Bukan klaim medis/hukum; verifikasi ke kemasan & sumber resmi (BPOM/BPJPH)."
+  },
+  "missing_data": [],
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_products",
+      "args": {
+        "query": "hanasui lip cream",
+        "limit": 5
+      },
+      "ok": true,
+      "started_at": "2026-12-14T04:52:36.154256Z",
+      "duration_ms": 1,
+      "result_preview": "[\"barcode='8999999000003' name='Hanasui Lip Cream' brand='Hanasui' ingredients_text='Aqua, Glycerin, Titanium Dioxide, Iron Oxides, Phenoxyethanol' labels=[] categories=['en:skincare'] expiration_date='2028-12-31' period_after_opening='12M' image_ingredients_u...",
+      "source": "openbeautyfacts",
+      "decision": "Cari kandidat produk di Open Beauty Facts.",
+      "evidence_ids": [
+        "EV-001"
+      ],
+      "error": null
+    },
+    {
+      "step": 2,
+      "tool": "resolve_product",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-14T04:52:36.155253Z",
+      "duration_ms": 0,
+      "result_preview": "{\"selected\": \"Hanasui Lip Cream\", \"barcode\": \"8999999000003\", \"brand\": \"Hanasui\", \"candidates\": 1, \"ambiguous\": false, \"score\": 19, \"hitl_status\": \"not_required\"}",
+      "source": "local-selection",
+      "decision": "Pilih kandidat produk terbaik (butuh konfirmasi user jika ambigu).",
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "error": null
+    },
+    {
+      "step": 3,
+      "tool": "analyze_ingredients",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-14T04:52:36.156503Z",
+      "duration_ms": 1,
+      "result_preview": "[\"name='aqua' functions=[] confidence=0.99 flags=[] source='kb' families=[] family_source='unknown'\", \"name='glycerin' functions=[] confidence=0.99 flags=[] source='kb' families=[] family_source='unknown'\", \"name='titanium dioxide' functions=[] confidence=0.99...",
+      "source": "local-ingredient-model",
+      "decision": "Analisis fungsi bahan dari komposisi produk.",
+      "evidence_ids": [
+        "EV-003"
+      ],
+      "error": null
+    },
+    {
+      "step": 4,
+      "tool": "build_verdict",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-14T04:52:36.157504Z",
+      "duration_ms": 1,
+      "result_preview": "{\"scope\": \"single_product\", \"overall_risk\": \"low\", \"halal\": \"unknown\", \"bpom\": \"unknown\", \"expiry\": \"unknown\", \"ingredient_flags\": [], \"reasons\": [], \"confidence\": \"high\", \"claims\": [{\"claim\": \"product_match\", \"value\": \"Hanasui Lip Cream\", \"status\": \"verified\"...",
+      "source": "rule-engine",
+      "decision": "Susun verdict berbasis bukti.",
+      "evidence_ids": [
+        "EV-002",
+        "EV-003"
+      ],
+      "error": null
+    },
+    {
+      "step": 5,
+      "tool": "propose_save_report",
+      "args": {},
+      "ok": true,
+      "started_at": "2026-12-14T04:52:36.158499Z",
+      "duration_ms": 0,
+      "result_preview": "{\"action\": \"save_report\"}",
+      "source": "local",
+      "decision": "Siapkan laporan dan minta persetujuan sebelum menyimpan.",
+      "evidence_ids": [],
+      "error": null
+    }
+  ],
+  "clarifications": [],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "claim": "search_result",
+      "value": {
+        "query": "hanasui lip cream",
+        "queries_tried": [
+          "hanasui lip cream"
+        ],
+        "count": 1,
+        "error": null
+      },
+      "source": "openbeautyfacts",
+      "url": "https://fake.openbeautyfacts.org",
+      "url_kind": "api_endpoint",
+      "fetched_at": null,
+      "cache_age_s": null,
+      "confidence": 0.8,
+      "status": "verified",
+      "note": null
+    },
+    {
+      "id": "EV-002",
+      "claim": "product_match",
+      "value": {
+        "query": "cek kandungan hanasui lip cream",
+        "name": "Hanasui Lip Cream",
+        "brand": "Hanasui",
+        "barcode": "8999999000003",
+        "match_type": "exact",
+        "needs_verification": false
+      },
+      "source": "openbeautyfacts",
+      "url": "https://world.openbeautyfacts.org/product/8999999000003",
+      "url_kind": "product_page",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "cache_age_s": 60,
+      "confidence": 0.95,
+      "status": "verified",
+      "note": null
+    },
+    {
+      "id": "EV-003",
+      "claim": "ingredient_analysis",
+      "value": {
+        "count": 5,
+        "unknown_or_low_confidence": 0,
+        "unknown_ratio": 0.0,
+        "flags": []
+      },
+      "source": "local-ingredient-model",
+      "url": "https://static.openbeautyfacts.org/data/taxonomies/ingredients.json",
+      "url_kind": "taxonomy",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "cache_age_s": 60,
+      "confidence": 0.8,
+      "status": "verified",
+      "note": "Fungsi bahan dari KB OBF + model lokal (0/5 nama belum yakin); bukan klaim medis."
+    }
+  ],
+  "hitl": {
+    "action": "select_candidate",
+    "status": "approved",
+    "candidates": [
+      {
+        "index": 1,
+        "name": "Hanasui Lip Cream",
+        "brand": "Hanasui",
+        "barcode": "8999999000003",
+        "score": 19,
+        "selected": true
+      }
+    ],
+    "selected_barcode": "8999999000003",
+    "selected_by": "rule",
+    "created_at": "2026-12-14T04:52:36.155253Z",
+    "approved_at": "2026-12-14T04:52:36.165528Z",
+    "note": null
+  },
+  "comparison": null,
+  "data_quality": {
+    "product_fields": {
+      "name": "present",
+      "brand": "present",
+      "ingredients_text": "present",
+      "expiration_date": "present"
+    },
+    "completeness": 1.0,
+    "missing_fields": [],
+    "evidence_count": 3,
+    "evidence_coverage": 1.0,
+    "stale_evidence": [],
+    "saved": true,
+    "saved_path": "logs\\runs\\report-20261214-045236-162013.json"
+  },
+  "created_at": "2026-12-14T04:52:36.152244Z"
+}
