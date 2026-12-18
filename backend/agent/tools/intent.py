@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from agent.settings import MODELS_DIR
 from agent.tools.entities import (
     COMPARE_MARK_RE,
     _brands_in_text,
@@ -258,10 +259,10 @@ def _conflicts(
 
 
 class IntentClassifier:
-    def __init__(self, model_path: str = "models/intent_clf.joblib"):
+    def __init__(self, model_path: str | Path | None = None):
         import joblib
 
-        self.model_path = Path(model_path)
+        self.model_path = Path(model_path) if model_path else (MODELS_DIR / "intent_clf.joblib")
         self.pipeline = None
         self.calibrated_pipeline = None
         self.calibration_meta: dict[str, Any] = {}

@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from agent.llm.config import GeminiConfig
-from agent.llm.quota import QuotaStore
+from agent.llm.quota import QuotaStore, QuotaStoreRouter
 
 
 @dataclass
@@ -84,7 +84,7 @@ class GeminiClient:
         transport: httpx.BaseTransport | None = None,
     ):
         self.config = config or GeminiConfig.from_env()
-        self.quota = quota or QuotaStore(self.config.usage_db)
+        self.quota = quota or QuotaStoreRouter(self.config.usage_db)
         self.transport = transport
 
     def _headers(self) -> dict[str, str]:

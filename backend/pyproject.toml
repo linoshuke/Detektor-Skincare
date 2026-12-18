@@ -7,12 +7,19 @@ requires-python = ">=3.12,<3.14"
 dependencies = [
   "httpx>=0.28.1",
   "pydantic>=2.11",
+  "pydantic-settings>=2.8",
   "python-dotenv>=1.1",
   "rich>=14.0",
   "tenacity>=9.0",
   "scikit-learn>=1.6",
   "joblib>=1.4",
   "pandas>=2.2",
+  "fastapi>=0.115",
+  "uvicorn>=0.34",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.14",
+  "firebase-admin>=6.6",
   "tzdata>=2025.2; sys_platform == 'win32'",
 ]
 

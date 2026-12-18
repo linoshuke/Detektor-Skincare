@@ -1,14 +1,15 @@
 ﻿from __future__ import annotations
 
+import io
 import json
-import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from dotenv import load_dotenv
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -29,6 +30,7 @@ from agent.schemas import (
     Product,
     StepLog,
 )
+from agent.settings import LOGS_DIR, OBF_BASE_URL, USER_AGENT
 from agent.steps import RunState, StepRunner
 from agent.tools.entities import extract_entities
 from agent.tools.halal import HalalClient
@@ -36,8 +38,8 @@ from agent.tools.ingredients import IngredientClassifier
 from agent.tools.intent import IntentClassifier
 from agent.tools.obf import OBFClient
 
-load_dotenv()
 _default_console = Console()
+_silent_console = Console(file=io.StringIO(), force_terminal=False, color_system=None)
 
 _now = support.now
 _preview = support.preview
@@ -63,22 +65,20 @@ class SkincareAgent:
         auto_select: int | None = None,
         input_fn: Optional[Callable[[str], str]] = None,
         save_reports: bool = True,
-        save_dir: str | Path = "logs/runs",
+        save_dir: str | Path | None = None,
+        quiet: bool = False,
     ) -> None:
-        self.obf = obf or OBFClient(
-            base_url=os.getenv("OBF_BASE_URL", "https://world.openbeautyfacts.org"),
-            user_agent=os.getenv("USER_AGENT", "DetektorSkincare/0.1"),
-        )
+        self.obf = obf or OBFClient(base_url=OBF_BASE_URL, user_agent=USER_AGENT)
         self.halal = halal or HalalClient()
         self.ingredients = ingredients or IngredientClassifier()
         self.intent_clf = intent_clf or IntentClassifier()
         self.planner = planner or Planner()
-        self.console = console or _default_console
+        self.console = _silent_console if quiet else (console or _default_console)
         self.interactive = interactive if interactive is not None else (auto_select is None and sys.stdin.isatty())
         self.auto_select = auto_select
         self.input_fn = input_fn or (lambda prompt: self.console.input(prompt))
         self.save_reports = save_reports
-        self.save_dir = Path(save_dir)
+        self.save_dir = Path(save_dir) if save_dir is not None else (LOGS_DIR / "runs")
         self.saved_paths: list[Path] = []
         self.last_saved_path: Path | None = None
         self._ev = EvidenceCollector()
@@ -97,17 +97,48 @@ class SkincareAgent:
             input_fn=self.input_fn,
         )
 
+    def close(self) -> None:
+        for client in (self.obf, self.halal):
+            close = getattr(client, "close", None)
+            if callable(close):
+                close()
+
     def run(
         self,
         query: str,
         auto_approve: bool = False,
         user_data: dict[str, Any] | None = None,
+        selected_barcode: str | None = None,
     ) -> AgentReport:
+        report = self.evaluate(query, user_data=user_data, selected_barcode=selected_barcode)
+        if self.save_reports:
+            self._maybe_save(report, auto_approve=auto_approve)
+        else:
+            report.data_quality.setdefault("saved", False)
+            report.data_quality.setdefault("save_blocked_reason", "saving_disabled")
+        return report
+
+    def evaluate(
+        self,
+        query: str,
+        user_data: dict[str, Any] | None = None,
+        selected_barcode: str | None = None,
+    ) -> AgentReport:
+        """Run the agent and return a report without persisting it.
+
+        This is the API/headless entry point. CLI continues to use ``run()``
+        which adds the interactive save prompt.
+        """
         self._ev = EvidenceCollector()
         self._user_data = dict(user_data or {})
         self.last_saved_path = None
         intents = self.intent_clf.predict(query)
         entities = extract_entities(query)
+        if selected_barcode:
+            entities = dict(entities)
+            entities["barcode"] = str(selected_barcode).strip()
+            entities["needs_clarification"] = False
+            entities.pop("brand_suggestion", None)
         plan = self.planner.build(query, intents, entities)
         report = AgentReport(query=query, intents=intents, entities=entities)
         state = RunState(query=query, entities=entities, report=report)
@@ -121,7 +152,92 @@ class SkincareAgent:
         )
 
         step_no = 0
-        for step in plan.steps:
+        independent = {"get_halal_status", "get_bpom_status", "analyze_ingredients", "check_expiry"}
+        i = 0
+        while i < len(plan.steps):
+            # Batch consecutive independent assessment steps for speed.
+            batch: list[tuple[int, Any]] = []
+            j = i
+            while j < len(plan.steps) and plan.steps[j].tool in independent:
+                step_no += 1
+                batch.append((step_no, plan.steps[j]))
+                j += 1
+
+            if len(batch) >= 2:
+                from threading import Lock
+                class _SafeList(list):
+                    def __init__(self, inner, lock):
+                        super().__init__(inner)
+                        self._lock = lock
+                    def append(self, x):
+                        with self._lock:
+                            return super().append(x)
+                    def extend(self, xs):
+                        with self._lock:
+                            return super().extend(xs)
+
+                lock = Lock()
+                original_missing = report.missing_data
+                report.missing_data = _SafeList(original_missing, lock)
+
+                def _run_one(item: tuple[int, Any], ctx):
+                    n, st = item
+                    started = time.time()
+                    try:
+                        outcome = ctx.run(runner.execute, st, state, n)
+                        return n, st, started, outcome, None
+                    except Exception as e:
+                        return n, st, started, None, e
+
+                # New threads do not inherit ContextVars. Copy the active store
+                # override into each task so API cache/quota stay in Postgres.
+                tasks = [(item, copy_context()) for item in batch]
+                try:
+                    with ThreadPoolExecutor(max_workers=len(batch)) as pool:
+                        results = list(pool.map(lambda task: _run_one(*task), tasks))
+                finally:
+                    # restore concrete list (preserve any appends from threads)
+                    report.missing_data = list(report.missing_data)
+
+                for n, st, started, outcome, err in results:
+                    if err is not None or outcome is None:
+                        report.missing_data.append(f"tool_error:{st.tool}")
+                        self.console.print(f"  -> [red]error:[/red] {err}")
+                        report.steps.append(
+                            StepLog(
+                                step=n,
+                                tool=st.tool,
+                                args=st.args,
+                                ok=False,
+                                started_at=support.now(),
+                                duration_ms=int((time.time() - started) * 1000),
+                                result_preview=support.preview({"error": str(err)}),
+                                source=None,
+                                decision=st.reason,
+                                evidence_ids=[],
+                                error=str(err),
+                            )
+                        )
+                    else:
+                        report.steps.append(
+                            StepLog(
+                                step=n,
+                                tool=st.tool,
+                                args=st.args,
+                                ok=outcome.ok,
+                                started_at=support.now(),
+                                duration_ms=int((time.time() - started) * 1000),
+                                result_preview=support.preview(outcome.result),
+                                source=outcome.source,
+                                decision=st.reason,
+                                evidence_ids=outcome.evidence_ids,
+                                error=outcome.error,
+                            )
+                        )
+                i = j
+                continue
+
+            step = plan.steps[i]
             step_no += 1
             started = time.time()
             ok = True
@@ -158,12 +274,12 @@ class SkincareAgent:
                     error=error,
                 )
             )
+            i += 1
 
         if not report.verdict:
             report.verdict = self._build_verdict(report)
         report.evidence = self._ev.items
         report.data_quality = self._data_quality(report)
-        self._maybe_save(report, auto_approve=auto_approve)
         return report
 
     def _score_candidates(

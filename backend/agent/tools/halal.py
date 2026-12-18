@@ -10,6 +10,7 @@ import httpx
 
 from agent.cache import cache_get, cache_key, cache_set
 from agent.schemas import Evidence, HalalResult
+from agent.settings import HALAL_API_BASE, HALAL_API_KEY, HALAL_TIMEOUT_S, HTTP_RETRIES
 
 
 def _iso_now() -> str:
@@ -46,17 +47,39 @@ class HalalClient:
         self,
         base_url: str | None = None,
         api_key: str | None = None,
-        timeout: float = 20.0,
-        retries: int = 2,
+        timeout: float | None = None,
+        retries: int | None = None,
         transport: httpx.BaseTransport | None = None,
+        client: httpx.Client | None = None,
     ):
-        self.base_url = (base_url or os.getenv("HALAL_API_BASE") or "https://api.ahmadsanusi.com").rstrip("/")
-        self.api_key = api_key or os.getenv("HALAL_API_KEY")
-        self.timeout = timeout
-        self.retries = retries
+        self.base_url = (base_url or HALAL_API_BASE or "https://api.ahmadsanusi.com").rstrip("/")
+        self.api_key = api_key if api_key is not None else HALAL_API_KEY
+        self.timeout = HALAL_TIMEOUT_S if timeout is None else timeout
+        self.retries = HTTP_RETRIES if retries is None else retries
         # Injectable transport keeps the failure paths (401/timeout/5xx)
         # testable offline with httpx.MockTransport.
         self.transport = transport
+        self._client = client
+        # Eager init avoids a lazy-init race when assessment steps run in parallel.
+        self._shared_client: httpx.Client | None = (
+            None
+            if client is not None or transport is not None
+            else httpx.Client(timeout=self.timeout, headers=self._headers())
+        )
+
+    def _get_client(self) -> tuple[httpx.Client, bool]:
+        if self._client is not None:
+            return self._client, False
+        if self.transport is not None:
+            return httpx.Client(timeout=self.timeout, headers=self._headers(), transport=self.transport), True
+        if self._shared_client is None:  # only if reused after close()
+            self._shared_client = httpx.Client(timeout=self.timeout, headers=self._headers())
+        return self._shared_client, False
+
+    def close(self) -> None:
+        if self._shared_client is not None:
+            self._shared_client.close()
+            self._shared_client = None
 
     def _headers(self) -> dict[str, str]:
         return {"X-API-Key": self.api_key} if self.api_key else {}
@@ -73,28 +96,28 @@ class HalalClient:
 
         last_error: Exception | None = None
         for attempt in range(self.retries + 1):
+            client, should_close = self._get_client()
             try:
-                with httpx.Client(
-                    timeout=self.timeout,
-                    headers=self._headers(),
-                    transport=self.transport,
-                ) as client:
+                try:
                     r = client.get(url, params=params)
-                    if r.status_code == 401:
-                        return {"__error__": "401 Unauthorized", "status_code": 401}, {
-                            "from_cache": False,
-                            "fetched_at": _iso_now(),
-                            "cache_age_s": 0,
-                        }
-                    if r.status_code == 429 or 500 <= r.status_code < 600:
-                        last_error = httpx.HTTPStatusError(
-                            f"HTTP {r.status_code}", request=r.request, response=r
-                        )
-                        if attempt < self.retries:
-                            time.sleep(0.4 * (attempt + 1))
-                            continue
-                    r.raise_for_status()
-                    data = r.json()
+                finally:
+                    if should_close:
+                        client.close()
+                if r.status_code == 401:
+                    return {"__error__": "401 Unauthorized", "status_code": 401}, {
+                        "from_cache": False,
+                        "fetched_at": _iso_now(),
+                        "cache_age_s": 0,
+                    }
+                if r.status_code == 429 or 500 <= r.status_code < 600:
+                    last_error = httpx.HTTPStatusError(
+                        f"HTTP {r.status_code}", request=r.request, response=r
+                    )
+                    if attempt < self.retries:
+                        time.sleep(0.4 * (attempt + 1))
+                        continue
+                r.raise_for_status()
+                data = r.json()
                 meta = cache_set(key, data)
                 return data, meta
             except (httpx.TimeoutException, httpx.HTTPStatusError, httpx.TransportError) as exc:

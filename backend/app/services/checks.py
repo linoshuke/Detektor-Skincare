@@ -1,0 +1,234 @@
+﻿from __future__ import annotations
+
+import uuid
+import logging
+from datetime import datetime, timezone
+from typing import Any
+
+from fastapi import HTTPException
+from sqlalchemy import func, select, update
+from sqlalchemy.orm import Session
+
+from agent.core import SkincareAgent
+from agent.schemas import AgentReport
+from agent.settings import LOGS_DIR
+from app.db.models import Check, CheckEvent
+from app.services.runtime_stores import api_runtime_stores
+
+logger = logging.getLogger(__name__)
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _normalize_query(q: str) -> str:
+    return " ".join((q or "").lower().split())
+
+
+def _report_status(report: AgentReport) -> str:
+    hitl = report.hitl
+    if hitl and hitl.status == "pending":
+        return "pending_hitl"
+    if "klarifikasi_diperlukan" in (report.missing_data or []):
+        return "needs_clarification"
+    return "completed"
+
+
+def _next_seq(db: Session, check_id: uuid.UUID) -> int:
+    current = db.scalar(select(func.max(CheckEvent.seq)).where(CheckEvent.check_id == check_id))
+    return int(current or 0) + 1
+
+
+def add_event(db: Session, check: Check, event_type: str, payload: dict[str, Any]) -> CheckEvent:
+    event = CheckEvent(
+        check_id=check.id,
+        seq=_next_seq(db, check.id),
+        event_type=event_type,
+        payload=payload,
+        created_at=utcnow(),
+    )
+    db.add(event)
+    return event
+
+
+def _apply_report(check: Check, report: AgentReport) -> None:
+    check.report = report.model_dump(mode="json")
+    check.verdict = report.verdict
+    check.missing_data = list(report.missing_data or [])
+    check.hitl = report.hitl.model_dump(mode="json") if report.hitl else None
+    check.intents = list(report.intents or [])
+    check.entities = dict(report.entities or {})
+    check.status = _report_status(report)
+    check.completed_at = utcnow() if check.status in {"completed", "needs_clarification"} else None
+    check.updated_at = utcnow()
+
+
+def _agent() -> SkincareAgent:
+    # API mode: no interactive prompts, no local report-file saving.
+    return SkincareAgent(interactive=False, save_reports=False, save_dir=LOGS_DIR / "runs")
+
+
+def create_check(db: Session, *, query: str, user_id: str | None, user_data: dict[str, Any] | None) -> Check:
+    check = Check(
+        user_id=user_id,
+        status="running",
+        query=query,
+        normalized_query=_normalize_query(query),
+        intents=[],
+        entities={},
+        user_data=dict(user_data or {}),
+        missing_data=[],
+    )
+    db.add(check)
+    db.flush()  # assigns check.id
+    add_event(db, check, "check_created", {"query": query, "user_data": dict(user_data or {})})
+    db.commit()
+    db.refresh(check)
+    # End the read transaction before slow external calls; otherwise the
+    # connection sits idle-in-transaction for the whole agent run.
+    db.rollback()
+
+    agent = _agent()
+    try:
+        with api_runtime_stores(db):
+            report = agent.evaluate(query=query, user_data=user_data)
+        _apply_report(check, report)
+        add_event(
+            db,
+            check,
+            "check_completed",
+            {"status": check.status, "overall_risk": (report.verdict or {}).get("overall_risk")},
+        )
+        db.commit()
+        db.refresh(check)
+        return check
+    except Exception as exc:
+        logger.exception("Check evaluation failed", extra={"check_id": str(check.id)})
+        check.status = "failed"
+        check.error = "Check evaluation failed"
+        check.updated_at = utcnow()
+        add_event(db, check, "check_failed", {"error": check.error})
+        db.commit()
+        db.refresh(check)
+        raise
+    finally:
+        agent.close()
+
+
+def get_check(db: Session, check_id: uuid.UUID, *, user_id: str | None = None, is_admin: bool = False) -> Check:
+    check = db.get(Check, check_id)
+    if check is None:
+        raise HTTPException(status_code=404, detail="Check not found")
+    # Legacy imported rows with NULL owner are admin-only, not public.
+    if not is_admin and (check.user_id is None or check.user_id != user_id):
+        raise HTTPException(status_code=404, detail="Check not found")
+    return check
+
+
+def list_events(db: Session, check_id: uuid.UUID) -> list[CheckEvent]:
+    return list(
+        db.scalars(select(CheckEvent).where(CheckEvent.check_id == check_id).order_by(CheckEvent.seq.asc())).all()
+    )
+
+
+def select_candidate(
+    db: Session,
+    *,
+    check_id: uuid.UUID,
+    selected_barcode: str,
+    user_id: str | None = None,
+    is_admin: bool = False,
+) -> Check:
+    check = get_check(db, check_id, user_id=user_id, is_admin=is_admin)
+    resumable = {"pending_hitl", "needs_clarification", "completed"}
+    if check.status not in resumable:
+        raise HTTPException(status_code=409, detail=f"Check status '{check.status}' cannot be resumed")
+
+    hitl = check.hitl or {}
+    candidates = hitl.get("candidates") or []
+    allowed = {str(c.get("barcode")) for c in candidates if c.get("barcode")}
+    if not allowed:
+        raise HTTPException(status_code=409, detail="No HITL candidates available for this check")
+    if str(selected_barcode) not in allowed:
+        raise HTTPException(status_code=400, detail="selected_barcode is not one of the pending candidates")
+
+    # Claim the check atomically so double submits cannot both resume it.
+    now = utcnow()
+    claimed = db.execute(
+        update(Check)
+        .where(Check.id == check_id, Check.status.in_(resumable))
+        .values(status="running", updated_at=now)
+    )
+    if claimed.rowcount != 1:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Check status changed; cannot be resumed")
+    check.status = "running"
+    check.updated_at = now
+    add_event(db, check, "candidate_selected", {"selected_barcode": str(selected_barcode)})
+    db.commit()
+    db.refresh(check)
+    # End the read transaction before slow external calls; otherwise the
+    # connection sits idle-in-transaction for the whole agent run.
+    db.rollback()
+
+    agent = _agent()
+    try:
+        with api_runtime_stores(db):
+            report = agent.evaluate(query=check.query, user_data=check.user_data or {}, selected_barcode=str(selected_barcode))
+        # Mark HITL as selected explicitly (evaluate() re-runs deterministically).
+        if report.hitl is None:
+            from agent.schemas import HitlEvent
+            report.hitl = HitlEvent(status="selected", selected_barcode=str(selected_barcode), selected_by="user")
+        else:
+            report.hitl.status = "selected"
+            report.hitl.selected_barcode = str(selected_barcode)
+            report.hitl.selected_by = report.hitl.selected_by or "user"
+        _apply_report(check, report)
+        add_event(db, check, "check_resumed", {"status": check.status, "selected_barcode": str(selected_barcode)})
+        db.commit()
+        db.refresh(check)
+        return check
+    except Exception as exc:
+        logger.exception("Check resume failed", extra={"check_id": str(check.id)})
+        check.status = "failed"
+        check.error = "Check evaluation failed"
+        check.updated_at = utcnow()
+        add_event(db, check, "check_failed", {"error": check.error, "during": "select_candidate"})
+        db.commit()
+        db.refresh(check)
+        raise
+    finally:
+        agent.close()
+
+
+def serialize_check(check: Check, *, include_report: bool = True) -> dict[str, Any]:
+    data: dict[str, Any] = {
+        "id": str(check.id),
+        "user_id": check.user_id,
+        "status": check.status,
+        "query": check.query,
+        "intents": check.intents or [],
+        "entities": check.entities or {},
+        "verdict": check.verdict,
+        "missing_data": check.missing_data or [],
+        "hitl": check.hitl,
+        "error": check.error,
+        "created_at": check.created_at.isoformat() if check.created_at else None,
+        "updated_at": check.updated_at.isoformat() if check.updated_at else None,
+        "completed_at": check.completed_at.isoformat() if check.completed_at else None,
+    }
+    if include_report:
+        data["report"] = check.report
+    return data
+
+
+def serialize_event(event: CheckEvent) -> dict[str, Any]:
+    return {
+        "id": event.id,
+        "check_id": str(event.check_id),
+        "seq": event.seq,
+        "event_type": event.event_type,
+        "payload": event.payload or {},
+        "created_at": event.created_at.isoformat() if event.created_at else None,
+    }

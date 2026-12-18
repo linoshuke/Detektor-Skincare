@@ -201,7 +201,8 @@ def get_bpom(
         ) or None
         name = chosen_item.get("nama_produk") or chosen_item.get("product_name")
         brand = chosen_item.get("merk") or chosen_item.get("brand")
-        url = chosen_item.get("url") or chosen_item.get("link")
+        raw_url = chosen_item.get("url") or chosen_item.get("link")
+        url = str(raw_url).strip() if is_public_url(raw_url) else None
         match = record_match(product, name, brand)
         status, note = _bpom_review(notification_no, url, product, match)
 

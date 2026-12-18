@@ -5,6 +5,7 @@
 backend/data/cache/*.json
 backend/data/cache/*.db
 backend/logs/runs/*.jsonl
+backend/logs/api_session.json
 backend/models/*.joblib
 backend/models/metrics.json
 .DS_Store

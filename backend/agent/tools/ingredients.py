@@ -11,6 +11,7 @@ import pandas as pd
 from joblib import load
 
 from agent.schemas import IngredientAnalysis
+from agent.settings import DATA_DIR, MODELS_DIR
 
 TOKEN_RE = re.compile(r"[^a-z0-9\s\-]+")
 PERCENT_RE = re.compile(r"\b\d+(?:[.,]\d+)?\s*%")
@@ -62,12 +63,17 @@ class IngredientKB:
     @classmethod
     def load(
         cls,
-        path: str | Path = "data/ingredients_kb.json",
-        comedogenic_csv: str | Path = "data/comedogenic_ingredients.csv",
-        synonyms_csv: str | Path = "data/inci_synonyms.csv",
-        aliases_json: str | Path = "data/ingredient_aliases.json",
-        comedogenic_json: str | Path = "data/comedogenic_kb.json",
+        path: str | Path | None = None,
+        comedogenic_csv: str | Path | None = None,
+        synonyms_csv: str | Path | None = None,
+        aliases_json: str | Path | None = None,
+        comedogenic_json: str | Path | None = None,
     ) -> "IngredientKB":
+        path = DATA_DIR / "ingredients_kb.json" if path is None else path
+        comedogenic_csv = DATA_DIR / "comedogenic_ingredients.csv" if comedogenic_csv is None else comedogenic_csv
+        synonyms_csv = DATA_DIR / "inci_synonyms.csv" if synonyms_csv is None else synonyms_csv
+        aliases_json = DATA_DIR / "ingredient_aliases.json" if aliases_json is None else aliases_json
+        comedogenic_json = DATA_DIR / "comedogenic_kb.json" if comedogenic_json is None else comedogenic_json
         p = Path(path)
         by_name = {}
         if p.exists():

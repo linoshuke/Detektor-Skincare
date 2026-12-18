@@ -21,9 +21,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
+from agent.settings import DATA_DIR
 from agent.tools.ingredients import IngredientKB, normalize_name
 
-FAMILIES_PATH = "data/ingredient_families.json"
+FAMILIES_PATH = str(DATA_DIR / "ingredient_families.json")
 
 # The 26 fragrance allergens that must be labelled in the EU. Matching these is
 # a name lookup, not an inference: the family assignment is definitional.

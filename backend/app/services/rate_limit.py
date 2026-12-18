@@ -1,0 +1,131 @@
+﻿from __future__ import annotations
+
+import threading
+import time
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+
+from fastapi import HTTPException
+from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db.models import RateLimitBucket
+
+
+@dataclass(frozen=True)
+class RateLimitRule:
+    scope: str
+    limit: int
+    window_seconds: int
+
+
+_CLEANUP_LOCK = threading.Lock()
+_LAST_CLEANUP = 0.0
+
+
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _window_start(now: datetime, window_seconds: int) -> datetime:
+    epoch = int(now.timestamp())
+    start_epoch = epoch - (epoch % window_seconds)
+    return datetime.fromtimestamp(start_epoch, tz=timezone.utc)
+
+
+def _retry_after_seconds(now: datetime, window_start: datetime, window_seconds: int) -> int:
+    end = window_start + timedelta(seconds=window_seconds)
+    return max(1, int((end - now).total_seconds()))
+
+
+def cleanup_old_buckets(db: Session) -> None:
+    """Opportunistically prune buckets older than the longest window (hourly)."""
+    global _LAST_CLEANUP
+    now = time.monotonic()
+    with _CLEANUP_LOCK:
+        if now - _LAST_CLEANUP < 3600:
+            return
+        cutoff = _utcnow() - timedelta(days=2)
+        try:
+            db.execute(delete(RateLimitBucket).where(RateLimitBucket.window_start < cutoff))
+            db.commit()
+        except Exception:
+            db.rollback()  # cleanup must never break a request
+        _LAST_CLEANUP = now
+
+
+def check_and_increment(
+    db: Session,
+    *,
+    subject: str,
+    rule: RateLimitRule,
+    now: datetime | None = None,
+    commit: bool = True,
+) -> None:
+    if rule.limit <= 0:
+        return
+    now = now or _utcnow()
+    window_start = _window_start(now, rule.window_seconds)
+
+    for _ in range(2):
+        try:
+            with db.begin_nested():
+                stmt = select(RateLimitBucket).where(
+                    RateLimitBucket.subject == subject,
+                    RateLimitBucket.scope == rule.scope,
+                    RateLimitBucket.window_start == window_start,
+                )
+                bind = db.get_bind()
+                dialect = bind.dialect.name if bind is not None else ""
+                if dialect != "sqlite":
+                    stmt = stmt.with_for_update()
+                row = db.execute(stmt).scalar_one_or_none()
+
+                if row is None:
+                    db.add(
+                        RateLimitBucket(
+                            subject=subject,
+                            scope=rule.scope,
+                            window_start=window_start,
+                            window_seconds=rule.window_seconds,
+                            count=1,
+                            updated_at=now,
+                        )
+                    )
+                else:
+                    if int(row.count) >= rule.limit:
+                        retry_after = _retry_after_seconds(now, window_start, rule.window_seconds)
+                        raise HTTPException(
+                            status_code=429,
+                            detail=f"Rate limit exceeded for {rule.scope}",
+                            headers={"Retry-After": str(retry_after)},
+                        )
+                    row.count = int(row.count) + 1
+                    row.updated_at = now
+            if commit:
+                db.commit()
+            return
+        except IntegrityError:
+            continue  # unique race on insert; retry inside a fresh savepoint
+
+
+def enforce_api_limits(db: Session, *, subject: str, scope: str) -> None:
+    cleanup_old_buckets(db)
+    settings = get_settings()
+    rules = [RateLimitRule("general_per_minute", settings.rate_limit_general_per_minute, 60)]
+    if scope == "run":
+        rules.extend(
+            [
+                RateLimitRule("run_per_minute", settings.rate_limit_run_per_minute, 60),
+                RateLimitRule("run_per_hour", settings.rate_limit_run_per_hour, 3600),
+                RateLimitRule("run_per_day", settings.rate_limit_run_per_day, 86400),
+            ]
+        )
+    # Wrap all rule checks in a single savepoint so a rejection on run_per_minute
+    # rolls back the general_per_minute increment from this request.
+    with db.begin_nested():
+        for rule in rules:
+            check_and_increment(db, subject=subject, rule=rule, commit=False)
+    db.commit()

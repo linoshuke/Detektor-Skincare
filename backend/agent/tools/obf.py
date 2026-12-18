@@ -1,33 +1,72 @@
 ﻿from __future__ import annotations
 
-import json
 import time
-from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 
 from agent.cache import cache_get, cache_key, cache_set
 from agent.schemas import Product
+from agent.settings import HTTP_RETRIES, OBF_BASE_URL, OBF_TIMEOUT_S, USER_AGENT
 
 
 class OBFClient:
     def __init__(
         self,
-        base_url: str = "https://world.openbeautyfacts.org",
-        user_agent: str = "DetektorSkincare/0.1",
-        timeout: float = 20.0,
-        retries: int = 1,
+        base_url: str | None = None,
+        user_agent: str | None = None,
+        timeout: float | None = None,
+        retries: int | None = None,
         transport: httpx.BaseTransport | None = None,
+        client: httpx.Client | None = None,
     ):
-        self.base_url = base_url.rstrip("/")
-        self.headers = {"User-Agent": user_agent}
-        self.timeout = timeout
-        self.retries = retries
+        self.base_url = (base_url or OBF_BASE_URL).rstrip("/")
+        self.headers = {"User-Agent": user_agent or USER_AGENT}
+        self.timeout = OBF_TIMEOUT_S if timeout is None else timeout
+        self.retries = HTTP_RETRIES if retries is None else retries
         self.transport = transport
+        self._client = client
+        self._owns_client = client is None and transport is None
+        # Create eagerly: batch steps share this client across threads and a
+        # lazy check-then-create would race and leak one of the clients.
+        self._shared_client: httpx.Client | None = (
+            None
+            if client is not None or transport is not None
+            else httpx.Client(
+                timeout=self.timeout,
+                headers=self.headers,
+                follow_redirects=True,
+            )
+        )
         self.last_error: str | None = None
         self.last_meta: dict[str, Any] = {}
         self.last_queries_tried: list[str] = []
+
+    def _get_client(self) -> tuple[httpx.Client, bool]:
+        if self._client is not None:
+            return self._client, False
+        if self.transport is not None:
+            return (
+                httpx.Client(
+                    timeout=self.timeout,
+                    headers=self.headers,
+                    follow_redirects=True,
+                    transport=self.transport,
+                ),
+                True,
+            )
+        if self._shared_client is None:  # only if reused after close()
+            self._shared_client = httpx.Client(
+                timeout=self.timeout,
+                headers=self.headers,
+                follow_redirects=True,
+            )
+        return self._shared_client, False
+
+    def close(self) -> None:
+        if self._shared_client is not None:
+            self._shared_client.close()
+            self._shared_client = None
 
     def _get_json(
         self,
@@ -45,28 +84,27 @@ class OBFClient:
 
         last_error: str | None = None
         for attempt in range(self.retries + 1):
+            client, should_close = self._get_client()
             try:
-                with httpx.Client(
-                    timeout=self.timeout,
-                    headers=self.headers,
-                    follow_redirects=True,
-                    transport=self.transport,
-                ) as client:
+                try:
                     r = client.get(url, params=params)
-                    if r.status_code == 404:
-                        self.last_error = "HTTP 404 (not found)"
-                        return {}, {
-                            "from_cache": False,
-                            "fetched_at": None,
-                            "cache_age_s": 0,
-                        }
-                    if r.status_code == 429 or 500 <= r.status_code < 600:
-                        last_error = f"HTTP {r.status_code}"
-                        if attempt < self.retries:
-                            time.sleep(0.4 * (attempt + 1))
-                            continue
-                    r.raise_for_status()
-                    data = r.json()
+                finally:
+                    if should_close:
+                        client.close()
+                if r.status_code == 404:
+                    self.last_error = "HTTP 404 (not found)"
+                    return {}, {
+                        "from_cache": False,
+                        "fetched_at": None,
+                        "cache_age_s": 0,
+                    }
+                if r.status_code == 429 or 500 <= r.status_code < 600:
+                    last_error = f"HTTP {r.status_code}"
+                    if attempt < self.retries:
+                        time.sleep(0.4 * (attempt + 1))
+                        continue
+                r.raise_for_status()
+                data = r.json()
                 meta = cache_set(key, data)
                 self.last_meta = meta
                 return data, meta

@@ -1,0 +1,124 @@
+﻿from __future__ import annotations
+
+import os
+import tempfile
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from agent.schemas import AgentReport, HitlCandidate, HitlEvent
+from app.auth import AuthUser, get_current_user
+from app.config import get_settings
+from app.db.base import Base
+from app.db.session import get_db
+from app.main import create_app
+
+
+def _make_client(monkeypatch):
+    get_settings.cache_clear()  # type: ignore[attr-defined]
+    engine = create_engine(
+        "sqlite+pysqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+        future=True,
+    )
+    TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+    Base.metadata.create_all(bind=engine)
+
+    # avoid writing logs during tests
+    tmp = Path(tempfile.mkdtemp())
+    monkeypatch.setenv("AGENT_LOGS_DIR", str(tmp / "logs"))
+
+    app = create_app()
+
+    def override_get_db():
+        db = TestingSessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = lambda: AuthUser(uid="test-user", is_admin=False, claims={})
+    return TestClient(app)
+
+
+def test_create_check_and_get(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(query=query, intents=["check_halal"], entities={"brand": "wardah"}, verdict={"overall_risk": "unknown"})
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    client = _make_client(monkeypatch)
+
+    resp = client.post("/api/v1/checks", json={"query": "cek halal wardah"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] in {"completed", "needs_clarification"}
+    assert body["query"] == "cek halal wardah"
+    assert body["report"]["verdict"]["overall_risk"] == "unknown"
+
+    get_resp = client.get(f"/api/v1/checks/{body['id']}")
+    assert get_resp.status_code == 200
+    assert get_resp.json()["id"] == body["id"]
+
+    events_resp = client.get(f"/api/v1/checks/{body['id']}/events")
+    assert events_resp.status_code == 200
+    types = [e["event_type"] for e in events_resp.json()["items"]]
+    assert "check_created" in types
+    assert "check_completed" in types
+
+
+def test_create_check_pending_hitl_then_select_candidate(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            self.calls = 0
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            if not selected_barcode:
+                return AgentReport(
+                    query=query,
+                    intents=["check_halal"],
+                    entities={"brand": "wardah"},
+                    hitl=HitlEvent(
+                        status="pending",
+                        candidates=[HitlCandidate(index=1, name="Wardah A", brand="Wardah", barcode="111")],
+                        note="ambiguous",
+                    ),
+                    missing_data=["kandidat_ambigu"],
+                    verdict={"overall_risk": "insufficient_data"},
+                )
+            return AgentReport(
+                query=query,
+                intents=["check_halal"],
+                entities={"brand": "wardah", "barcode": selected_barcode},
+                verdict={"overall_risk": "low"},
+            )
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    client = _make_client(monkeypatch)
+
+    resp = client.post("/api/v1/checks", json={"query": "cek wardah"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "pending_hitl"
+    assert body["hitl"]["status"] == "pending"
+
+    sel = client.post(f"/api/v1/checks/{body['id']}/select-candidate", json={"selected_barcode": "111"})
+    assert sel.status_code == 200
+    resumed = sel.json()
+    assert resumed["status"] == "completed"
+    assert resumed["hitl"]["status"] == "selected"
+    assert resumed["verdict"]["overall_risk"] == "low"

@@ -1,0 +1,43 @@
+﻿from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import get_settings
+from app.routers import admin, auth, checks, health
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    settings.validate_security()
+    app = FastAPI(title=settings.app_name)
+
+    @app.middleware("http")
+    async def security_headers(request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if request.url.path.startswith(settings.api_prefix):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
+    origins = settings.cors_origin_list()
+    if origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_credentials=True,
+            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_headers=["Authorization", "Content-Type", "Accept"],
+        )
+
+    app.include_router(health.router)
+    app.include_router(auth.router, prefix=settings.api_prefix)
+    app.include_router(checks.router, prefix=settings.api_prefix)
+    app.include_router(admin.router, prefix=settings.api_prefix)
+    return app
+
+
+app = create_app()
+

@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import sqlite3
 import time
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +16,20 @@ except Exception:  # pragma: no cover
 
 PACIFIC_TZ = "America/Los_Angeles"
 _DEFAULT_USAGE_DB = Path("data/cache/llm_usage.db")
+
+_QUOTA_STORE: ContextVar[Any | None] = ContextVar("skincare_quota_store", default=None)
+
+
+def configure_quota_store(store: Any | None):
+    return _QUOTA_STORE.set(store)
+
+
+def reset_quota_store(token) -> None:
+    _QUOTA_STORE.reset(token)
+
+
+def get_quota_store() -> Any | None:
+    return _QUOTA_STORE.get()
 
 
 class QuotaExceeded(RuntimeError):
@@ -127,15 +142,7 @@ class QuotaStore:
         midnight = datetime(tomorrow.year, tomorrow.month, tomorrow.day, tzinfo=tz)
         return max(int(math.ceil((midnight - now).total_seconds())), 1)
 
-    def snapshot(
-        self,
-        *,
-        now_ts: float | None = None,
-        rpm: int = 0,
-        tpm: int = 0,
-        rpd: int = 0,
-        tpd: int = 0,
-    ) -> QuotaSnapshot:
+    def snapshot(self, *, now_ts: float | None = None, rpm: int = 0, tpm: int = 0, rpd: int = 0, tpd: int = 0) -> QuotaSnapshot:
         now = time.time() if now_ts is None else now_ts
         day = self._day(now)
         minute_start = now - 60
@@ -165,31 +172,17 @@ class QuotaStore:
             minute_tokens=int(minute["toks"] or 0),
             day_requests=int(dayrow["reqs"] or 0),
             day_tokens=int(dayrow["toks"] or 0),
-            rpm=rpm,
-            tpm=tpm,
-            rpd=rpd,
-            tpd=tpd,
+            rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd,
         )
 
     def estimate_tokens(self, prompt: str, max_output_tokens: int = 0) -> int:
-        # Conservative rough estimate: ~3 chars/token plus reserved output budget.
         prompt_tokens = max(1, math.ceil(len(prompt or "") / 3))
         return prompt_tokens + max(int(max_output_tokens), 0)
 
-    def check(
-        self,
-        *,
-        estimated_tokens: int,
-        now_ts: float | None = None,
-        rpm: int = 0,
-        tpm: int = 0,
-        rpd: int = 0,
-        tpd: int = 0,
-    ) -> QuotaDecision:
+    def check(self, *, estimated_tokens: int, now_ts: float | None = None, rpm: int = 0, tpm: int = 0, rpd: int = 0, tpd: int = 0) -> QuotaDecision:
         now = time.time() if now_ts is None else now_ts
         snap = self.snapshot(now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
         est = max(int(estimated_tokens), 0)
-
         if rpd > 0 and snap.day_requests + 1 > rpd:
             return QuotaDecision(False, "rpd_exceeded", self._seconds_until_pacific_midnight(now), snap)
         if tpd > 0 and snap.day_tokens + est > tpd:
@@ -200,18 +193,7 @@ class QuotaStore:
             return QuotaDecision(False, "tpm_exceeded", 60, snap)
         return QuotaDecision(True, None, None, snap)
 
-    def record(
-        self,
-        *,
-        model: str,
-        kind: str,
-        status: str,
-        prompt_tokens: int = 0,
-        output_tokens: int = 0,
-        total_tokens: int | None = None,
-        latency_ms: int | None = None,
-        now_ts: float | None = None,
-    ) -> None:
+    def record(self, *, model: str, kind: str, status: str, prompt_tokens: int = 0, output_tokens: int = 0, total_tokens: int | None = None, latency_ms: int | None = None, now_ts: float | None = None) -> None:
         now = time.time() if now_ts is None else now_ts
         total = int(total_tokens) if total_tokens is not None else int(prompt_tokens) + int(output_tokens)
         day = self._day(now)
@@ -222,21 +204,38 @@ class QuotaStore:
                 INSERT INTO llm_calls(ts, day, model, kind, prompt_tokens, output_tokens, total_tokens, status, latency_ms)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (
-                    float(now),
-                    day,
-                    model,
-                    kind,
-                    int(prompt_tokens),
-                    int(output_tokens),
-                    int(total),
-                    status,
-                    int(latency_ms) if latency_ms is not None else None,
-                ),
+                (float(now), day, model, kind, int(prompt_tokens), int(output_tokens), int(total), status, int(latency_ms) if latency_ms is not None else None),
             )
-            # keep 30 days of local usage history
             cutoff = now - 30 * 86400
             con.execute("DELETE FROM llm_calls WHERE ts < ?", (cutoff,))
             con.commit()
         finally:
             con.close()
+
+
+class QuotaStoreRouter:
+    """Delegates to a configured context store (API/DB) or local SQLite store (CLI/tests)."""
+
+    def __init__(self, db_path: str | Path = _DEFAULT_USAGE_DB):
+        self.db_path = Path(db_path)
+        self._local: QuotaStore | None = None
+
+    def _store(self):
+        store = _QUOTA_STORE.get()
+        if store is not None:
+            return store
+        if self._local is None:
+            self._local = QuotaStore(self.db_path)
+        return self._local
+
+    def snapshot(self, *args, **kwargs):
+        return self._store().snapshot(*args, **kwargs)
+
+    def estimate_tokens(self, *args, **kwargs):
+        return self._store().estimate_tokens(*args, **kwargs)
+
+    def check(self, *args, **kwargs):
+        return self._store().check(*args, **kwargs)
+
+    def record(self, *args, **kwargs):
+        return self._store().record(*args, **kwargs)

@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 from agent.llm.client import GeminiClient
 from agent.llm.config import GeminiConfig
-from agent.llm.quota import QuotaStore
+from agent.llm.quota import QuotaStoreRouter
 
 
 def load_config() -> GeminiConfig:
@@ -17,7 +17,7 @@ def load_config() -> GeminiConfig:
 
 def status_report(config: GeminiConfig | None = None) -> dict[str, Any]:
     config = config or load_config()
-    store = QuotaStore(config.usage_db)
+    store = QuotaStoreRouter(config.usage_db)
     snap = store.snapshot(rpm=config.rpm, tpm=config.tpm, rpd=config.rpd, tpd=config.tpd)
     availability, reason = config.availability()
     return {
@@ -71,17 +71,17 @@ def print_status(report: dict[str, Any]) -> None:
 
 def run_ping(config: GeminiConfig | None = None) -> dict[str, Any]:
     config = config or load_config()
-    client = GeminiClient(config=config, quota=QuotaStore(config.usage_db))
+    store = QuotaStoreRouter(config.usage_db)
+    client = GeminiClient(config=config, quota=store)
     result = client.ping()
-    store = QuotaStore(config.usage_db)
     snap = store.snapshot(rpm=config.rpm, tpm=config.tpm, rpd=config.rpd, tpd=config.tpd)
     return {"result": result.as_dict(), "usage": snap.as_dict()}
 
 
 def run_list_models(config: GeminiConfig | None = None) -> dict[str, Any]:
     config = config or load_config()
-    client = GeminiClient(config=config, quota=QuotaStore(config.usage_db))
+    store = QuotaStoreRouter(config.usage_db)
+    client = GeminiClient(config=config, quota=store)
     result = client.list_models()
-    store = QuotaStore(config.usage_db)
     snap = store.snapshot(rpm=config.rpm, tpm=config.tpm, rpd=config.rpd, tpd=config.tpd)
     return {"result": result.as_dict(), "usage": snap.as_dict()}
