@@ -73,6 +73,10 @@ class SkincareAgent:
         self.ingredients = ingredients or IngredientClassifier()
         self.intent_clf = intent_clf or IntentClassifier()
         self.planner = planner or Planner()
+        # Only close clients this instance created; injected shared clients are
+        # owned by the caller (e.g. API process-level singletons).
+        self._owns_obf = obf is None
+        self._owns_halal = halal is None
         self.console = _silent_console if quiet else (console or _default_console)
         self.interactive = interactive if interactive is not None else (auto_select is None and sys.stdin.isatty())
         self.auto_select = auto_select
@@ -98,7 +102,9 @@ class SkincareAgent:
         )
 
     def close(self) -> None:
-        for client in (self.obf, self.halal):
+        for client, owns in ((self.obf, self._owns_obf), (self.halal, self._owns_halal)):
+            if not owns:
+                continue
             close = getattr(client, "close", None)
             if callable(close):
                 close()
@@ -165,20 +171,22 @@ class SkincareAgent:
 
             if len(batch) >= 2:
                 from threading import Lock
-                class _SafeList(list):
-                    def __init__(self, inner, lock):
-                        super().__init__(inner)
-                        self._lock = lock
-                    def append(self, x):
-                        with self._lock:
-                            return super().append(x)
-                    def extend(self, xs):
-                        with self._lock:
-                            return super().extend(xs)
 
                 lock = Lock()
                 original_missing = report.missing_data
-                report.missing_data = _SafeList(original_missing, lock)
+                # Shared only for missing_data appends inside tool code; all report
+                # field assignments happen in worker threads but are merged/applied in
+                # deterministic step order on the main thread below.
+                class _LockedList(list):
+                    def append(self, value):
+                        with lock:
+                            return super().append(value)
+
+                    def extend(self, values):
+                        with lock:
+                            return super().extend(values)
+
+                report.missing_data = _LockedList(original_missing)
 
                 def _run_one(item: tuple[int, Any], ctx):
                     n, st = item
@@ -196,10 +204,12 @@ class SkincareAgent:
                     with ThreadPoolExecutor(max_workers=len(batch)) as pool:
                         results = list(pool.map(lambda task: _run_one(*task), tasks))
                 finally:
-                    # restore concrete list (preserve any appends from threads)
                     report.missing_data = list(report.missing_data)
 
-                for n, st, started, outcome, err in results:
+                # Append step logs in original plan order for stable traces.
+                results_by_step = {n: (n, st, started, outcome, err) for n, st, started, outcome, err in results}
+                for n, st in batch:
+                    _, _, started, outcome, err = results_by_step[n]
                     if err is not None or outcome is None:
                         report.missing_data.append(f"tool_error:{st.tool}")
                         self.console.print(f"  -> [red]error:[/red] {err}")

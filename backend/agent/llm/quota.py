@@ -20,6 +20,55 @@ _DEFAULT_USAGE_DB = Path("data/cache/llm_usage.db")
 _QUOTA_STORE: ContextVar[Any | None] = ContextVar("skincare_quota_store", default=None)
 
 
+def _pacific_tz():
+    if ZoneInfo is None:  # pragma: no cover - depends on env
+        return timezone.utc
+    try:
+        return ZoneInfo(PACIFIC_TZ)
+    except Exception:  # pragma: no cover - missing tzdata
+        return timezone.utc
+
+
+def pacific_day(now_ts: float) -> str:
+    dt = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(_pacific_tz())
+    return dt.date().isoformat()
+
+
+def seconds_until_pacific_midnight(now_ts: float) -> int:
+    tz = _pacific_tz()
+    now = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(tz)
+    tomorrow = now.date() + timedelta(days=1)
+    midnight = datetime(tomorrow.year, tomorrow.month, tomorrow.day, tzinfo=tz)
+    return max(int(math.ceil((midnight - now).total_seconds())), 1)
+
+
+def estimate_prompt_tokens(prompt: str, max_output_tokens: int = 0) -> int:
+    prompt_tokens = max(1, math.ceil(len(prompt or "") / 3))
+    return prompt_tokens + max(int(max_output_tokens), 0)
+
+
+def evaluate_quota(
+    snapshot: QuotaSnapshot,
+    *,
+    estimated_tokens: int,
+    now_ts: float,
+    rpm: int = 0,
+    tpm: int = 0,
+    rpd: int = 0,
+    tpd: int = 0,
+) -> QuotaDecision:
+    est = max(int(estimated_tokens), 0)
+    if rpd > 0 and snapshot.day_requests + 1 > rpd:
+        return QuotaDecision(False, "rpd_exceeded", seconds_until_pacific_midnight(now_ts), snapshot)
+    if tpd > 0 and snapshot.day_tokens + est > tpd:
+        return QuotaDecision(False, "tpd_exceeded", seconds_until_pacific_midnight(now_ts), snapshot)
+    if rpm > 0 and snapshot.minute_requests + 1 > rpm:
+        return QuotaDecision(False, "rpm_exceeded", 60, snapshot)
+    if tpm > 0 and snapshot.minute_tokens + est > tpm:
+        return QuotaDecision(False, "tpm_exceeded", 60, snapshot)
+    return QuotaDecision(True, None, None, snapshot)
+
+
 def configure_quota_store(store: Any | None):
     return _QUOTA_STORE.set(store)
 
@@ -123,28 +172,9 @@ class QuotaStore:
         finally:
             con.close()
 
-    def _tz(self):
-        if ZoneInfo is None:  # pragma: no cover - depends on env
-            return timezone.utc
-        try:
-            return ZoneInfo(PACIFIC_TZ)
-        except Exception:  # pragma: no cover - missing tzdata
-            return timezone.utc
-
-    def _day(self, now_ts: float) -> str:
-        dt = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(self._tz())
-        return dt.date().isoformat()
-
-    def _seconds_until_pacific_midnight(self, now_ts: float) -> int:
-        tz = self._tz()
-        now = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(tz)
-        tomorrow = (now.date() + timedelta(days=1))
-        midnight = datetime(tomorrow.year, tomorrow.month, tomorrow.day, tzinfo=tz)
-        return max(int(math.ceil((midnight - now).total_seconds())), 1)
-
     def snapshot(self, *, now_ts: float | None = None, rpm: int = 0, tpm: int = 0, rpd: int = 0, tpd: int = 0) -> QuotaSnapshot:
         now = time.time() if now_ts is None else now_ts
-        day = self._day(now)
+        day = pacific_day(now)
         minute_start = now - 60
         con = self._connect()
         try:
@@ -176,27 +206,17 @@ class QuotaStore:
         )
 
     def estimate_tokens(self, prompt: str, max_output_tokens: int = 0) -> int:
-        prompt_tokens = max(1, math.ceil(len(prompt or "") / 3))
-        return prompt_tokens + max(int(max_output_tokens), 0)
+        return estimate_prompt_tokens(prompt, max_output_tokens)
 
     def check(self, *, estimated_tokens: int, now_ts: float | None = None, rpm: int = 0, tpm: int = 0, rpd: int = 0, tpd: int = 0) -> QuotaDecision:
         now = time.time() if now_ts is None else now_ts
         snap = self.snapshot(now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
-        est = max(int(estimated_tokens), 0)
-        if rpd > 0 and snap.day_requests + 1 > rpd:
-            return QuotaDecision(False, "rpd_exceeded", self._seconds_until_pacific_midnight(now), snap)
-        if tpd > 0 and snap.day_tokens + est > tpd:
-            return QuotaDecision(False, "tpd_exceeded", self._seconds_until_pacific_midnight(now), snap)
-        if rpm > 0 and snap.minute_requests + 1 > rpm:
-            return QuotaDecision(False, "rpm_exceeded", 60, snap)
-        if tpm > 0 and snap.minute_tokens + est > tpm:
-            return QuotaDecision(False, "tpm_exceeded", 60, snap)
-        return QuotaDecision(True, None, None, snap)
+        return evaluate_quota(snap, estimated_tokens=estimated_tokens, now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
 
     def record(self, *, model: str, kind: str, status: str, prompt_tokens: int = 0, output_tokens: int = 0, total_tokens: int | None = None, latency_ms: int | None = None, now_ts: float | None = None) -> None:
         now = time.time() if now_ts is None else now_ts
         total = int(total_tokens) if total_tokens is not None else int(prompt_tokens) + int(output_tokens)
-        day = self._day(now)
+        day = pacific_day(now)
         con = self._connect()
         try:
             con.execute(

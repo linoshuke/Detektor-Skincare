@@ -1,21 +1,17 @@
 ﻿from __future__ import annotations
 
-import math
 import time
-from datetime import datetime, timedelta, timezone
-from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from agent.llm.quota import QuotaDecision, QuotaSnapshot
-
-try:
-    from zoneinfo import ZoneInfo
-except Exception:  # pragma: no cover
-    ZoneInfo = None  # type: ignore[assignment]
-
-PACIFIC_TZ = "America/Los_Angeles"
+from agent.llm.quota import (
+    QuotaDecision,
+    QuotaSnapshot,
+    estimate_prompt_tokens,
+    evaluate_quota,
+    pacific_day,
+)
 
 
 class PostgresQuotaStore:
@@ -23,25 +19,6 @@ class PostgresQuotaStore:
 
     def __init__(self, engine: Engine):
         self.engine = engine
-
-    def _tz(self):
-        if ZoneInfo is None:  # pragma: no cover
-            return timezone.utc
-        try:
-            return ZoneInfo(PACIFIC_TZ)
-        except Exception:  # pragma: no cover
-            return timezone.utc
-
-    def _day(self, now_ts: float) -> str:
-        dt = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(self._tz())
-        return dt.date().isoformat()
-
-    def _seconds_until_pacific_midnight(self, now_ts: float) -> int:
-        tz = self._tz()
-        now = datetime.fromtimestamp(now_ts, tz=timezone.utc).astimezone(tz)
-        tomorrow = now.date() + timedelta(days=1)
-        midnight = datetime(tomorrow.year, tomorrow.month, tomorrow.day, tzinfo=tz)
-        return max(int(math.ceil((midnight - now).total_seconds())), 1)
 
     def snapshot(
         self,
@@ -53,7 +30,7 @@ class PostgresQuotaStore:
         tpd: int = 0,
     ) -> QuotaSnapshot:
         now = time.time() if now_ts is None else now_ts
-        day = self._day(now)
+        day = pacific_day(now)
         minute_start = now - 60
         with self.engine.connect() as conn:
             minute = conn.execute(
@@ -89,8 +66,7 @@ class PostgresQuotaStore:
         )
 
     def estimate_tokens(self, prompt: str, max_output_tokens: int = 0) -> int:
-        prompt_tokens = max(1, math.ceil(len(prompt or "") / 3))
-        return prompt_tokens + max(int(max_output_tokens), 0)
+        return estimate_prompt_tokens(prompt, max_output_tokens)
 
     def check(
         self,
@@ -104,17 +80,7 @@ class PostgresQuotaStore:
     ) -> QuotaDecision:
         now = time.time() if now_ts is None else now_ts
         snap = self.snapshot(now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
-        est = max(int(estimated_tokens), 0)
-
-        if rpd > 0 and snap.day_requests + 1 > rpd:
-            return QuotaDecision(False, "rpd_exceeded", self._seconds_until_pacific_midnight(now), snap)
-        if tpd > 0 and snap.day_tokens + est > tpd:
-            return QuotaDecision(False, "tpd_exceeded", self._seconds_until_pacific_midnight(now), snap)
-        if rpm > 0 and snap.minute_requests + 1 > rpm:
-            return QuotaDecision(False, "rpm_exceeded", 60, snap)
-        if tpm > 0 and snap.minute_tokens + est > tpm:
-            return QuotaDecision(False, "tpm_exceeded", 60, snap)
-        return QuotaDecision(True, None, None, snap)
+        return evaluate_quota(snap, estimated_tokens=estimated_tokens, now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
 
     def record(
         self,
@@ -130,7 +96,7 @@ class PostgresQuotaStore:
     ) -> None:
         now = time.time() if now_ts is None else now_ts
         total = int(total_tokens) if total_tokens is not None else int(prompt_tokens) + int(output_tokens)
-        day = self._day(now)
+        day = pacific_day(now)
         with self.engine.begin() as conn:
             conn.execute(
                 text(

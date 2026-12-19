@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import logging
 import threading
 import time
 from dataclasses import dataclass
@@ -12,6 +13,8 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db.models import RateLimitBucket
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -69,7 +72,7 @@ def check_and_increment(
     now = now or _utcnow()
     window_start = _window_start(now, rule.window_seconds)
 
-    for _ in range(2):
+    for attempt in range(3):
         try:
             with db.begin_nested():
                 stmt = select(RateLimitBucket).where(
@@ -94,6 +97,7 @@ def check_and_increment(
                             updated_at=now,
                         )
                     )
+                    db.flush()
                 else:
                     if int(row.count) >= rule.limit:
                         retry_after = _retry_after_seconds(now, window_start, rule.window_seconds)
@@ -108,6 +112,12 @@ def check_and_increment(
                 db.commit()
             return
         except IntegrityError:
+            if attempt == 2:
+                raise HTTPException(
+                    status_code=429,
+                    detail=f"Rate limit check conflict for {rule.scope}; please retry",
+                    headers={"Retry-After": "1"},
+                )
             continue  # unique race on insert; retry inside a fresh savepoint
 
 

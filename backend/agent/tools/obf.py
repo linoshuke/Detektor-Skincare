@@ -7,7 +7,7 @@ import httpx
 
 from agent.cache import cache_get, cache_key, cache_set
 from agent.schemas import Product
-from agent.settings import HTTP_RETRIES, OBF_BASE_URL, OBF_TIMEOUT_S, USER_AGENT
+from agent.settings import HTTP_RETRIES, OBF_BASE_URL, OBF_TIMEOUT_S, REQUEST_BUDGET_S, USER_AGENT
 
 
 class OBFClient:
@@ -19,11 +19,13 @@ class OBFClient:
         retries: int | None = None,
         transport: httpx.BaseTransport | None = None,
         client: httpx.Client | None = None,
+        request_budget_s: float | None = None,
     ):
         self.base_url = (base_url or OBF_BASE_URL).rstrip("/")
         self.headers = {"User-Agent": user_agent or USER_AGENT}
         self.timeout = OBF_TIMEOUT_S if timeout is None else timeout
         self.retries = HTTP_RETRIES if retries is None else retries
+        self.request_budget_s = REQUEST_BUDGET_S if request_budget_s is None else request_budget_s
         self.transport = transport
         self._client = client
         self._owns_client = client is None and transport is None
@@ -68,11 +70,21 @@ class OBFClient:
             self._shared_client.close()
             self._shared_client = None
 
+    def _remaining_budget_s(self, deadline: float | None) -> float | None:
+        if deadline is None:
+            return None
+        return deadline - time.monotonic()
+
+    def _budget_exceeded(self, deadline: float | None) -> bool:
+        remaining = self._remaining_budget_s(deadline)
+        return remaining is not None and remaining <= 0
+
     def _get_json(
         self,
         url: str,
         params: dict[str, Any] | None = None,
         max_age_s: int = 3600,
+        deadline: float | None = None,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         self.last_error = None
         self.last_meta = {}
@@ -84,10 +96,15 @@ class OBFClient:
 
         last_error: str | None = None
         for attempt in range(self.retries + 1):
+            if self._budget_exceeded(deadline):
+                self.last_error = "request budget exceeded"
+                return {}, {"from_cache": False, "fetched_at": None, "cache_age_s": 0}
+            remaining = self._remaining_budget_s(deadline)
+            timeout = self.timeout if remaining is None else min(self.timeout, max(0.1, remaining))
             client, should_close = self._get_client()
             try:
                 try:
-                    r = client.get(url, params=params)
+                    r = client.get(url, params=params, timeout=timeout)
                 finally:
                     if should_close:
                         client.close()
@@ -101,7 +118,10 @@ class OBFClient:
                 if r.status_code == 429 or 500 <= r.status_code < 600:
                     last_error = f"HTTP {r.status_code}"
                     if attempt < self.retries:
-                        time.sleep(0.4 * (attempt + 1))
+                        backoff = 0.4 * (attempt + 1)
+                        if self._budget_exceeded(deadline) or (remaining is not None and remaining <= backoff):
+                            break
+                        time.sleep(backoff)
                         continue
                 r.raise_for_status()
                 data = r.json()
@@ -111,7 +131,11 @@ class OBFClient:
             except (httpx.TimeoutException, httpx.HTTPStatusError, httpx.TransportError, ValueError) as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
                 if attempt < self.retries:
-                    time.sleep(0.4 * (attempt + 1))
+                    backoff = 0.4 * (attempt + 1)
+                    remaining = self._remaining_budget_s(deadline)
+                    if remaining is not None and remaining <= backoff:
+                        break
+                    time.sleep(backoff)
                     continue
                 break
 
@@ -153,6 +177,7 @@ class OBFClient:
             "labels_tags,categories_tags,expiration_date,periods_after_opening,"
             "image_ingredients_url,url"
         )
+        deadline = time.monotonic() + self.request_budget_s if self.request_budget_s > 0 else None
 
         def _run(q: str) -> list[Product]:
             params = {
@@ -163,11 +188,19 @@ class OBFClient:
                 "page_size": limit,
                 "fields": fields,
             }
-            data, meta = self._get_json(url, params=params, max_age_s=1800)
+            data, meta = self._get_json(url, params=params, max_age_s=1800, deadline=deadline)
             return [self._normalize(p, meta) for p in data.get("products", [])]
 
         self.last_queries_tried = []
-        for q in self._query_variants(query):
+        variants = self._query_variants(query)
+        # Keep deterministic fallback order but avoid burning the full budget on
+        # many low-signal tail variants (the last ones are usually single tokens).
+        if deadline is not None and len(variants) > 4:
+            variants = variants[:4]
+        for q in variants:
+            if self._budget_exceeded(deadline):
+                self.last_error = "request budget exceeded"
+                break
             self.last_queries_tried.append(q)
             results = _run(q)
             if results:
@@ -188,7 +221,8 @@ class OBFClient:
                 "image_ingredients_url,url"
             )
         }
-        data, meta = self._get_json(url, params=params, max_age_s=86400)
+        deadline = time.monotonic() + self.request_budget_s if self.request_budget_s > 0 else None
+        data, meta = self._get_json(url, params=params, max_age_s=86400, deadline=deadline)
         p = data.get("product")
         if not p:
             return None

@@ -192,10 +192,15 @@ class GeminiClient:
             if transport_error == "timeout":
                 self.quota.record(model=model_name, kind=kind, status="error", prompt_tokens=0, output_tokens=0, total_tokens=est, latency_ms=latency_ms)
                 return LlmResult(ok=False, status="timeout", model=model_name, error="Request timeout", latency_ms=latency_ms)
-            if transport_error:
+            if transport_error or response is None:
                 self.quota.record(model=model_name, kind=kind, status="error", prompt_tokens=0, output_tokens=0, total_tokens=est, latency_ms=latency_ms)
-                return LlmResult(ok=False, status="http_error", model=model_name, error=transport_error, latency_ms=latency_ms)
-            assert response is not None
+                return LlmResult(
+                    ok=False,
+                    status="http_error",
+                    model=model_name,
+                    error=transport_error or "No response object",
+                    latency_ms=latency_ms,
+                )
 
             status_code = response.status_code
             if status_code == 200 and isinstance(payload, dict) and "__non_json__" not in payload:
@@ -330,10 +335,9 @@ class GeminiClient:
         if transport_error == "timeout":
             self.quota.record(model=model_name, kind="models", status="error", total_tokens=50, latency_ms=latency_ms)
             return LlmResult(ok=False, status="timeout", error="Request timeout", latency_ms=latency_ms)
-        if transport_error:
+        if transport_error or response is None:
             self.quota.record(model=model_name, kind="models", status="error", total_tokens=50, latency_ms=latency_ms)
-            return LlmResult(ok=False, status="http_error", error=transport_error, latency_ms=latency_ms)
-        assert response is not None
+            return LlmResult(ok=False, status="http_error", error=transport_error or "No response object", latency_ms=latency_ms)
 
         if response.status_code != 200 or not isinstance(payload, dict):
             status = "unauthorized" if response.status_code in (401, 403) else "http_error"

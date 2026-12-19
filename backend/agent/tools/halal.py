@@ -10,7 +10,7 @@ import httpx
 
 from agent.cache import cache_get, cache_key, cache_set
 from agent.schemas import Evidence, HalalResult
-from agent.settings import HALAL_API_BASE, HALAL_API_KEY, HALAL_TIMEOUT_S, HTTP_RETRIES
+from agent.settings import HALAL_API_BASE, HALAL_API_KEY, HALAL_TIMEOUT_S, HTTP_RETRIES, REQUEST_BUDGET_S
 
 
 def _iso_now() -> str:
@@ -51,11 +51,13 @@ class HalalClient:
         retries: int | None = None,
         transport: httpx.BaseTransport | None = None,
         client: httpx.Client | None = None,
+        request_budget_s: float | None = None,
     ):
         self.base_url = (base_url or HALAL_API_BASE or "https://api.ahmadsanusi.com").rstrip("/")
         self.api_key = api_key if api_key is not None else HALAL_API_KEY
         self.timeout = HALAL_TIMEOUT_S if timeout is None else timeout
         self.retries = HTTP_RETRIES if retries is None else retries
+        self.request_budget_s = REQUEST_BUDGET_S if request_budget_s is None else request_budget_s
         # Injectable transport keeps the failure paths (401/timeout/5xx)
         # testable offline with httpx.MockTransport.
         self.transport = transport
@@ -94,12 +96,21 @@ class HalalClient:
         if cached is not None:
             return cached
 
+        deadline = time.monotonic() + self.request_budget_s if self.request_budget_s > 0 else None
         last_error: Exception | None = None
         for attempt in range(self.retries + 1):
+            if deadline is not None and deadline - time.monotonic() <= 0:
+                return {"__error__": "request budget exceeded"}, {
+                    "from_cache": False,
+                    "fetched_at": _iso_now(),
+                    "cache_age_s": 0,
+                }
+            remaining = None if deadline is None else max(0.1, deadline - time.monotonic())
+            timeout = self.timeout if remaining is None else min(self.timeout, remaining)
             client, should_close = self._get_client()
             try:
                 try:
-                    r = client.get(url, params=params)
+                    r = client.get(url, params=params, timeout=timeout)
                 finally:
                     if should_close:
                         client.close()
@@ -114,7 +125,10 @@ class HalalClient:
                         f"HTTP {r.status_code}", request=r.request, response=r
                     )
                     if attempt < self.retries:
-                        time.sleep(0.4 * (attempt + 1))
+                        backoff = 0.4 * (attempt + 1)
+                        if deadline is not None and (deadline - time.monotonic()) <= backoff:
+                            break
+                        time.sleep(backoff)
                         continue
                 r.raise_for_status()
                 data = r.json()
@@ -123,7 +137,10 @@ class HalalClient:
             except (httpx.TimeoutException, httpx.HTTPStatusError, httpx.TransportError) as exc:
                 last_error = exc
                 if attempt < self.retries:
-                    time.sleep(0.4 * (attempt + 1))
+                    backoff = 0.4 * (attempt + 1)
+                    if deadline is not None and (deadline - time.monotonic()) <= backoff:
+                        break
+                    time.sleep(backoff)
                     continue
                 break
         return {"__error__": str(last_error or "unknown error")}, {

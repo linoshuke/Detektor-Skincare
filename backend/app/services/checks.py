@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import threading
 import uuid
 import logging
 from datetime import datetime, timezone
@@ -11,11 +12,20 @@ from sqlalchemy.orm import Session
 
 from agent.core import SkincareAgent
 from agent.schemas import AgentReport
-from agent.settings import LOGS_DIR
+from agent.settings import LOGS_DIR, OBF_BASE_URL, USER_AGENT
+from agent.tools.halal import HalalClient
+from agent.tools.ingredients import IngredientClassifier
+from agent.tools.intent import IntentClassifier
+from agent.tools.obf import OBFClient
 from app.db.models import Check, CheckEvent
 from app.services.runtime_stores import api_runtime_stores
 
 logger = logging.getLogger(__name__)
+
+# Per-process shared services. These are stateless (or thread-safe in
+# SkincareAgent's batch path) and expensive to rebuild on every request.
+_SHARED_LOCK = threading.Lock()
+_SHARED: dict[str, Any] | None = None
 
 
 def utcnow() -> datetime:
@@ -64,9 +74,45 @@ def _apply_report(check: Check, report: AgentReport) -> None:
     check.updated_at = utcnow()
 
 
+def _shared_services() -> dict[str, Any]:
+    """Expensive/stateless services shared across requests.
+
+    OBF/Halal HTTP clients are shared for connection reuse, but OBF/Halal
+    wrapper objects are created per request because they keep per-run metadata
+    (last_error/last_meta). Classifiers are read-only and expensive to load.
+    """
+    global _SHARED
+    if _SHARED is not None:
+        return _SHARED
+    with _SHARED_LOCK:
+        if _SHARED is None:
+            obf = OBFClient(base_url=OBF_BASE_URL, user_agent=USER_AGENT)
+            halal = HalalClient()
+            _SHARED = {
+                # Reuse the underlying httpx clients; wrapper instances stay per-request.
+                "obf_http": obf._shared_client,
+                "halal_http": halal._shared_client,
+                "ingredients": IngredientClassifier(),
+                "intent_clf": IntentClassifier(),
+            }
+            # Prevent wrappers from owning/closing the shared clients on GC paths.
+            obf._shared_client = None
+            halal._shared_client = None
+    return _SHARED
+
+
 def _agent() -> SkincareAgent:
     # API mode: no interactive prompts, no local report-file saving.
-    return SkincareAgent(interactive=False, save_reports=False, save_dir=LOGS_DIR / "runs")
+    shared = _shared_services()
+    return SkincareAgent(
+        obf=OBFClient(base_url=OBF_BASE_URL, user_agent=USER_AGENT, client=shared["obf_http"]),
+        halal=HalalClient(client=shared["halal_http"]),
+        ingredients=shared["ingredients"],
+        intent_clf=shared["intent_clf"],
+        interactive=False,
+        save_reports=False,
+        save_dir=LOGS_DIR / "runs",
+    )
 
 
 def create_check(db: Session, *, query: str, user_id: str | None, user_data: dict[str, Any] | None) -> Check:
