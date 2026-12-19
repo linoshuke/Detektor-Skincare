@@ -78,6 +78,39 @@ def test_create_check_and_get(monkeypatch):
     assert "check_completed" in types
 
 
+def test_list_checks_returns_only_current_user_history(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(query=query, intents=["check_halal"], verdict={"overall_risk": "unknown"})
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    client = _make_client(monkeypatch)
+    first = client.post("/api/v1/checks", json={"query": "cek pertama"}).json()
+    second = client.post("/api/v1/checks", json={"query": "cek kedua"}).json()
+
+    history = client.get("/api/v1/checks?limit=1&offset=0")
+    assert history.status_code == 200
+    body = history.json()
+    assert body["items"][0]["id"] in {first["id"], second["id"]}
+    assert body["next_offset"] == 1
+    assert "report" not in body["items"][0]
+    next_page = client.get("/api/v1/checks?limit=1&offset=1").json()
+    assert {body["items"][0]["id"], next_page["items"][0]["id"]} == {first["id"], second["id"]}
+    assert next_page["next_offset"] is None
+
+    app = client.app
+    app.dependency_overrides[get_current_user] = lambda: AuthUser(uid="other-user", is_admin=False, claims={})
+    other_history = client.get("/api/v1/checks")
+    assert other_history.status_code == 200
+    assert other_history.json()["items"] == []
+
+
 def test_create_check_pending_hitl_then_select_candidate(monkeypatch):
     class FakeAgent:
         def __init__(self, *args, **kwargs):

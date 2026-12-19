@@ -249,6 +249,26 @@ def get_check(db: Session, check_id: uuid.UUID, *, user_id: str | None = None, i
     return check
 
 
+def list_checks(
+    db: Session,
+    *,
+    user_id: str | None,
+    limit: int,
+    offset: int,
+) -> tuple[list[Check], bool]:
+    """Return one user's history only; unowned legacy rows are never listed."""
+    rows = list(
+        db.scalars(
+            select(Check)
+            .where(Check.user_id == user_id)
+            .order_by(Check.created_at.desc(), Check.id.desc())
+            .offset(offset)
+            .limit(limit + 1)
+        ).all()
+    )
+    return rows[:limit], len(rows) > limit
+
+
 def list_events(db: Session, check_id: uuid.UUID) -> list[CheckEvent]:
     return list(
         db.scalars(select(CheckEvent).where(CheckEvent.check_id == check_id).order_by(CheckEvent.seq.asc())).all()
@@ -344,6 +364,20 @@ def serialize_check(check: Check, *, include_report: bool = True) -> dict[str, A
     if include_report:
         data["report"] = check.report
     return data
+
+
+def serialize_check_summary(check: Check) -> dict[str, Any]:
+    return {
+        "id": str(check.id),
+        "status": check.status,
+        "query": check.query,
+        "intents": check.intents or [],
+        "verdict": check.verdict,
+        "missing_data": check.missing_data or [],
+        "created_at": check.created_at.isoformat() if check.created_at else None,
+        "updated_at": check.updated_at.isoformat() if check.updated_at else None,
+        "completed_at": check.completed_at.isoformat() if check.completed_at else None,
+    }
 
 
 def serialize_event(event: CheckEvent) -> dict[str, Any]:

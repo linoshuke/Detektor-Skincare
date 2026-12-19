@@ -5,7 +5,7 @@ import threading
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy.orm import Session
 
@@ -105,6 +105,24 @@ def create_check(
         return checks_service.serialize_check(check, include_report=True)
     finally:
         _release_inflight(subject)
+
+
+@router.get("")
+def list_checks(
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    subject = f"user:{user.uid}" if user.uid else "anon"
+    enforce_api_limits(db, subject=subject, scope="general")
+    checks, has_more = checks_service.list_checks(db, user_id=user.uid, limit=limit, offset=offset)
+    return {
+        "items": [checks_service.serialize_check_summary(check) for check in checks],
+        "limit": limit,
+        "offset": offset,
+        "next_offset": offset + len(checks) if has_more else None,
+    }
 
 
 @router.post("/ocr-scans")

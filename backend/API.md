@@ -35,6 +35,7 @@ Variabel penting lain ada di `.env.example`. Nama path sudah disatukan untuk API
 | GET | `/readyz` | Cek koneksi DB (503 jika gagal) |
 | GET | `/api/v1/me` | Profil + status admin dari token |
 | POST | `/api/v1/checks` | Jalankan agent; bisa return `pending_hitl` |
+| GET | `/api/v1/checks?limit=20&offset=0` | Riwayat check milik user token; respons ringkas tanpa `report` |
 | POST | `/api/v1/checks/ocr-scans` | Upload satu JPEG/PNG/WEBP, jalankan Tesseract lokal, ekstrak field label |
 | PATCH | `/api/v1/checks/ocr-scans/{id}` | Simpan koreksi field OCR dari user |
 | POST | `/api/v1/checks/ocr-scans/{id}/checks` | Jalankan analisis dari hasil OCR/koreksi user |
@@ -47,6 +48,28 @@ Variabel penting lain ada di `.env.example`. Nama path sudah disatukan untuk API
 | GET | `/api/v1/admin/llm/calls?limit=50` | Admin: riwayat `llm_calls` |
 
 Semua `/api/v1/*` butuh `Authorization: Bearer <Firebase ID token>` kecuali `AUTH_REQUIRED=false`. Admin jika claim `admin=true` atau `role=admin`.
+
+## Auth adapter development
+
+Tidak ada endpoint login development. Pada `ENVIRONMENT=dev|local|test` dengan
+`ALLOW_DEV_AUTH=true`, client membuat lalu menyimpan bearer token acak yang stabil
+di localStorage. Backend menjadikannya UID deterministik (`local:<hash-token>`),
+sehingga `POST /api/v1/checks` dan `GET /api/v1/checks` memakai riwayat user yang
+sama setelah refresh. Jangan gunakan token ini di production.
+
+Riwayat guest hanya milik localStorage dan tidak dimigrasikan saat login. Setelah
+login, panggil `GET /api/v1/checks`; check baru otomatis terikat ke UID token.
+
+Respons daftar:
+
+```json
+{
+  "items": [{"id": "uuid", "status": "completed", "query": "cek ...", "verdict": {}, "created_at": "..."}],
+  "limit": 20,
+  "offset": 0,
+  "next_offset": 20
+}
+```
 
 Upload OCR dibatasi 8 MB, 20 megapiksel, dan 20 detik secara default. File disimpan sebagai JPEG baru tanpa EXIF di `OCR_UPLOAD_DIR`; API tidak menyajikan file gambar kembali. Hasil OCR wajib ditampilkan untuk koreksi user sebelum dijadikan bahan analisis.
 

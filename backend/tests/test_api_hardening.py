@@ -254,3 +254,20 @@ def test_security_headers_present(monkeypatch):
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["x-frame-options"] == "DENY"
     assert response.headers["referrer-policy"] == "no-referrer"
+
+
+def test_cors_allows_ocr_correction_and_exposes_retry_after():
+    app = create_app()
+    client = TestClient(app)
+    response = client.options(
+        "/api/v1/checks/ocr-scans/00000000-0000-0000-0000-000000000000",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "PATCH",
+            "Access-Control-Request-Headers": "authorization,content-type",
+        },
+    )
+    assert response.status_code == 200
+    assert "PATCH" in response.headers["access-control-allow-methods"]
+    actual = client.get("/healthz", headers={"Origin": "http://localhost:5173"})
+    assert actual.headers["access-control-expose-headers"] == "Retry-After"

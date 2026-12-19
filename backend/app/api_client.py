@@ -105,6 +105,13 @@ class ApiClient:
     def create_check(self, query: str, user_data: dict[str, Any] | None = None) -> dict[str, Any]:
         return self._request("POST", "/api/v1/checks", json={"query": query, "user_data": user_data})
 
+    def list_checks(self, limit: int = 20, offset: int = 0) -> dict[str, Any]:
+        if not 1 <= limit <= 100:
+            raise ValueError("limit must be between 1 and 100")
+        if offset < 0:
+            raise ValueError("offset must be non-negative")
+        return self._request("GET", f"/api/v1/checks?limit={limit}&offset={offset}")
+
     def get_check(self, check_id: str) -> dict[str, Any]:
         return self._request("GET", f"/api/v1/checks/{check_id}")
 
