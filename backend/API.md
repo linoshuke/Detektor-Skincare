@@ -49,6 +49,10 @@ Variabel penting lain ada di `.env.example`. Nama path sudah disatukan untuk API
 
 Semua `/api/v1/*` butuh `Authorization: Bearer <Firebase ID token>` kecuali `AUTH_REQUIRED=false`. Admin jika claim `admin=true` atau `role=admin`.
 
+Web app memakai Firebase JavaScript SDK untuk register/login/reset password; API tidak
+menyimpan password dan tidak menyediakan endpoint login. Setup lengkap ada di
+`../docs/FIREBASE_AUTH.md`.
+
 ## Auth adapter development
 
 Tidak ada endpoint login development. Pada `ENVIRONMENT=dev|local|test` dengan

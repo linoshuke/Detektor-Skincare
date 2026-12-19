@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     firebase_project_id: str = ""
     firebase_service_account_json: str = ""
     google_application_credentials: str = ""
+    firebase_auth_emulator_host: str = ""
+    firebase_check_revoked: bool = False
+    auth_require_verified_email: bool = False
     auth_required: bool = True
     allow_dev_auth: bool = False
 
@@ -83,6 +86,8 @@ class Settings(BaseSettings):
             raise RuntimeError("AUTH_REQUIRED=false is only allowed in dev/local/test")
         if self.allow_dev_auth:
             raise RuntimeError("ALLOW_DEV_AUTH=true is only allowed in dev/local/test")
+        if self.firebase_auth_emulator_host:
+            raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST is only allowed in dev/local/test")
         if not (
             self.firebase_project_id
             or self.firebase_service_account_json

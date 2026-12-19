@@ -68,6 +68,13 @@ uv run python main.py --llm-models           # list model (1 request)
 uv run python main.py --llm-ping             # 1 request minimal
 ```
 
+## Login web Firebase
+
+Frontend React mendukung register, login email/password, reset password, dan proteksi
+admin lewat Firebase Authentication. Isi `apps/web/.env.local` dan konfigurasi service
+account backend sesuai `docs/FIREBASE_AUTH.md`. Firebase Console harus mengaktifkan
+provider **Email/Password**.
+
 Lihat `docs/GEMINI_FREE_TIER.md` untuk limit, reset Pacific, dan catatan keamanan.
 
 ## Pemakaian CLI

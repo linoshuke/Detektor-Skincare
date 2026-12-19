@@ -17,6 +17,34 @@
   }
 }
 
+.auth-page {
+  display: grid;
+  min-block-size: calc(100vh - 4rem);
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  display: grid;
+  inline-size: min(100%, 26rem);
+  gap: .5rem;
+  padding: 2rem;
+  border: 1px solid var(--accent-border);
+  border-radius: .75rem;
+  background: var(--accent-bg);
+}
+
+.auth-card h1 { margin: 0 0 .5rem; }
+.auth-card input, .auth-card button { box-sizing: border-box; min-block-size: 3rem; font: inherit; font-size: max(1rem, 1em); }
+.auth-card input { padding: .65rem; border: 1px solid currentColor; border-radius: .35rem; }
+.auth-card button { margin-block-start: .75rem; }
+.auth-card :focus-visible, .nav-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.auth-hint { margin: 0 0 .5rem; opacity: .8; }
+.auth-error { margin: 0; color: #b42318; font-weight: 600; }
+.auth-success { margin: 0; color: #087443; font-weight: 600; }
+.auth-email { margin-inline-start: auto; overflow: hidden; max-inline-size: 18rem; text-overflow: ellipsis; white-space: nowrap; }
+.nav-button { color: inherit; border: 0; background: none; cursor: pointer; font: inherit; }
+
 .hero {
   position: relative;
 

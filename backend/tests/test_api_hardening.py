@@ -192,6 +192,35 @@ def test_settings_default_to_production_and_fail_closed():
         settings.validate_security()
 
 
+def test_production_rejects_firebase_auth_emulator():
+    settings = Settings(
+        _env_file=None,
+        environment="production",
+        firebase_project_id="real-skincare",
+        firebase_auth_emulator_host="127.0.0.1:9099",
+    )
+    with pytest.raises(RuntimeError, match="FIREBASE_AUTH_EMULATOR_HOST"):
+        settings.validate_security()
+
+
+def test_verified_email_is_enforced_when_enabled(monkeypatch):
+    import firebase_admin
+    from firebase_admin import auth as firebase_auth
+
+    monkeypatch.setenv("ENVIRONMENT", "dev")
+    monkeypatch.setenv("FIREBASE_PROJECT_ID", "real-skincare")
+    monkeypatch.setenv("AUTH_REQUIRE_VERIFIED_EMAIL", "true")
+    monkeypatch.setattr(firebase_admin, "get_app", lambda: object())
+    monkeypatch.setattr(firebase_auth, "verify_id_token", lambda *args, **kwargs: {"uid": "u1", "email": "u@example.com"})
+    get_settings.cache_clear()
+    try:
+        with pytest.raises(HTTPException) as err:
+            _verify_firebase_token("token")
+        assert err.value.status_code == 403
+    finally:
+        get_settings.cache_clear()
+
+
 def test_auth_disabled_user_is_not_admin(monkeypatch):
     monkeypatch.setenv("ENVIRONMENT", "dev")
     monkeypatch.setenv("AUTH_REQUIRED", "false")

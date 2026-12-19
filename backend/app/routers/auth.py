@@ -14,6 +14,7 @@ def me(user: AuthUser = Depends(get_current_user)) -> dict[str, Any]:
     return {
         "uid": user.uid,
         "email": user.email,
+        "email_verified": user.email_verified,
         "is_admin": user.is_admin,
         "claims": {
             k: v

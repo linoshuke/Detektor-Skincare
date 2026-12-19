@@ -15,6 +15,7 @@ from app.config import get_settings
 class AuthUser:
     uid: str
     email: str | None = None
+    email_verified: bool = False
     claims: dict[str, Any] | None = None
     is_admin: bool = False
 
@@ -43,6 +44,7 @@ def _verify_firebase_token(token: str) -> AuthUser:
         settings.firebase_project_id
         or settings.firebase_service_account_json
         or settings.google_application_credentials
+        or settings.firebase_auth_emulator_host
     )
     if not configured:
         # Opt-in only: a bare dev fallback would accept any bearer token.
@@ -63,21 +65,26 @@ def _verify_firebase_token(token: str) -> AuthUser:
         try:
             firebase_admin.get_app()
         except ValueError:
-            raw = settings.firebase_service_account_json or settings.google_application_credentials
+            raw = "" if settings.firebase_auth_emulator_host else (
+                settings.firebase_service_account_json or settings.google_application_credentials
+            )
             cred = _firebase_credential(raw, credentials) if raw else None
             firebase_admin.initialize_app(cred, options)
 
     try:
-        decoded = firebase_auth.verify_id_token(token, check_revoked=False)
+        decoded = firebase_auth.verify_id_token(token, check_revoked=settings.firebase_check_revoked)
     except Exception as exc:
         raise HTTPException(status_code=401, detail="Invalid or expired Firebase token") from exc
 
     uid = str(decoded.get("uid") or decoded.get("sub") or "")
     if not uid:
         raise HTTPException(status_code=401, detail="Invalid Firebase token payload")
+    if settings.auth_require_verified_email and not bool(decoded.get("email_verified")):
+        raise HTTPException(status_code=403, detail="Email verification is required")
     return AuthUser(
         uid=uid,
         email=decoded.get("email"),
+        email_verified=bool(decoded.get("email_verified")),
         claims=decoded,
         is_admin=_is_admin_claims(decoded),
     )

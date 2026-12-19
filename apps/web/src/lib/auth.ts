@@ -1,3 +1,5 @@
+import { firebaseAuth } from './firebase'
+
 const DEV_TOKEN_KEY = 'detektor-skincare.dev-token'
 
 export function getDevToken() {
@@ -11,4 +13,9 @@ export function getDevToken() {
 
 export function clearDevToken() {
   localStorage.removeItem(DEV_TOKEN_KEY)
+}
+
+export async function getAuthorizationToken(forceRefresh = false) {
+  if (firebaseAuth) return firebaseAuth.currentUser?.getIdToken(forceRefresh) ?? null
+  return getDevToken()
 }
