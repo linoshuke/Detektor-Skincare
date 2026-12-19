@@ -20,6 +20,9 @@ dependencies = [
   "psycopg[binary]>=3.2",
   "alembic>=1.14",
   "firebase-admin>=6.6",
+  "pillow>=13.0",
+  "pytesseract>=0.3.13",
+  "python-multipart>=0.0.37",
   "tzdata>=2025.2; sys_platform == 'win32'",
 ]
 

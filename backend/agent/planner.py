@@ -24,6 +24,7 @@ class Planner:
         barcode = entities.get("barcode")
         name = entities.get("product_name") or entities.get("brand") or query
         brand = entities.get("brand")
+        bpom_no = entities.get("bpom_no")
 
         # compare has its own multi-product flow
         if "compare" in intents:
@@ -64,7 +65,7 @@ class Planner:
         if wants_halal:
             steps.append(Step("get_halal_status", {"query": brand or name}, "Cek status sertifikat halal (BPJPH/MUI via API)."))
         if wants_bpom:
-            steps.append(Step("get_bpom_status", {"query": name}, "Cek indikasi izin edar BPOM (sumber API publik)."))
+            steps.append(Step("get_bpom_status", {"query": bpom_no or name}, "Cek indikasi izin edar BPOM (sumber API publik)."))
         if wants_ingredients:
             steps.append(Step("analyze_ingredients", {}, "Analisis fungsi bahan dari komposisi produk."))
         if wants_expiry:

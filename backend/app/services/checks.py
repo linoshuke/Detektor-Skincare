@@ -4,6 +4,7 @@ import threading
 import uuid
 import logging
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException
@@ -17,7 +18,9 @@ from agent.tools.halal import HalalClient
 from agent.tools.ingredients import IngredientClassifier
 from agent.tools.intent import IntentClassifier
 from agent.tools.obf import OBFClient
-from app.db.models import Check, CheckEvent
+from app.config import get_settings
+from app.db.models import Check, CheckEvent, OcrScan
+from app.services.ocr import scan_upload
 from app.services.runtime_stores import api_runtime_stores
 
 logger = logging.getLogger(__name__)
@@ -160,6 +163,80 @@ def create_check(db: Session, *, query: str, user_id: str | None, user_data: dic
         raise
     finally:
         agent.close()
+
+
+def _get_ocr_scan(db: Session, scan_id: uuid.UUID, user_id: str | None) -> OcrScan:
+    scan = db.get(OcrScan, scan_id)
+    if scan is None or scan.user_id != user_id:
+        raise HTTPException(status_code=404, detail="OCR scan not found")
+    return scan
+
+
+def serialize_ocr_scan(scan: OcrScan) -> dict[str, Any]:
+    return {
+        "id": str(scan.id),
+        "check_id": str(scan.check_id) if scan.check_id else None,
+        "media_type": scan.media_type,
+        "sha256": scan.sha256,
+        "ocr_text": scan.ocr_text,
+        "extracted": scan.extracted or {},
+        "corrections": scan.corrections or {},
+        "created_at": scan.created_at.isoformat() if scan.created_at else None,
+        "updated_at": scan.updated_at.isoformat() if scan.updated_at else None,
+    }
+
+
+def create_ocr_scan(db: Session, *, user_id: str | None, raw: bytes) -> dict[str, Any]:
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Authentication required for image upload")
+    result = scan_upload(raw, settings=get_settings())
+    scan = OcrScan(
+        id=result["id"], user_id=user_id, storage_path=result["storage_path"], media_type=result["media_type"],
+        sha256=result["sha256"], ocr_text=result["ocr_text"], extracted=result["extracted"], corrections={},
+    )
+    try:
+        db.add(scan)
+        db.commit()
+        db.refresh(scan)
+    except Exception:
+        db.rollback()
+        Path(result["storage_path"]).unlink(missing_ok=True)
+        raise
+    return serialize_ocr_scan(scan)
+
+
+def correct_ocr_scan(
+    db: Session, *, scan_id: uuid.UUID, user_id: str | None, corrections: dict[str, Any]
+) -> dict[str, Any]:
+    scan = _get_ocr_scan(db, scan_id, user_id)
+    scan.corrections = {**(scan.corrections or {}), **corrections}
+    scan.updated_at = utcnow()
+    db.commit()
+    db.refresh(scan)
+    return serialize_ocr_scan(scan)
+
+
+def create_check_from_ocr_scan(db: Session, *, scan_id: uuid.UUID, user_id: str | None) -> Check:
+    scan = _get_ocr_scan(db, scan_id, user_id)
+    fields = {**(scan.extracted or {}), **(scan.corrections or {})}
+    identity = " ".join(filter(None, [str(fields.get("brand") or "").strip(), str(fields.get("product_name") or "").strip()]))
+    bpom_number = str(fields.get("bpom_number") or "").strip()
+    query = f"cek halal bpom kandungan expired {identity} {bpom_number}".strip()
+    if not identity and not bpom_number:
+        query = "cek halal bpom kandungan expired produk skincare dari foto"
+    user_data: dict[str, Any] = {"ocr_scan_id": str(scan.id), "ocr_text": scan.ocr_text}
+    if fields.get("ingredients_text"):
+        user_data["ingredients_text"] = fields["ingredients_text"]
+    if fields.get("expiry"):
+        user_data["expiry"] = fields["expiry"]
+    if fields.get("pao_months"):
+        user_data["pao"] = f"{fields['pao_months']}M"
+    check = create_check(db, query=query, user_id=user_id, user_data=user_data)
+    scan.check_id = check.id
+    scan.updated_at = utcnow()
+    add_event(db, check, "ocr_scan_used", {"ocr_scan_id": str(scan.id), "corrected": bool(scan.corrections)})
+    db.commit()
+    return check
 
 
 def get_check(db: Session, check_id: uuid.UUID, *, user_id: str | None = None, is_admin: bool = False) -> Check:

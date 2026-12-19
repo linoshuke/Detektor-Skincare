@@ -53,6 +53,22 @@ class CheckEvent(Base):
     check: Mapped[Check] = relationship(back_populates="events")
 
 
+class OcrScan(Base):
+    __tablename__ = "ocr_scans"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[str] = mapped_column(String(128), index=True)
+    check_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("checks.id", ondelete="SET NULL"), index=True, nullable=True)
+    storage_path: Mapped[str] = mapped_column(Text)
+    media_type: Mapped[str] = mapped_column(String(64))
+    sha256: Mapped[str] = mapped_column(String(64))
+    ocr_text: Mapped[str] = mapped_column(Text)
+    extracted: Mapped[dict] = mapped_column(JSONType, default=dict)
+    corrections: Mapped[dict] = mapped_column(JSONType, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
 class ExternalCache(Base):
     __tablename__ = "external_cache"
 

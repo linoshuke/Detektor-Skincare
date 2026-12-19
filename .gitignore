@@ -4,6 +4,7 @@
 .env
 backend/data/cache/*.json
 backend/data/cache/*.db
+backend/data/ocr_uploads/
 backend/logs/runs/*.jsonl
 backend/logs/api_session.json
 backend/models/*.joblib

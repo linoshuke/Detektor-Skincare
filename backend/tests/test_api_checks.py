@@ -122,3 +122,57 @@ def test_create_check_pending_hitl_then_select_candidate(monkeypatch):
     assert resumed["status"] == "completed"
     assert resumed["hitl"]["status"] == "selected"
     assert resumed["verdict"]["overall_risk"] == "low"
+
+
+def test_ocr_scan_correct_then_create_check(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            assert query == "cek halal bpom kandungan expired wardah UV Shield NA18231234567"
+            assert user_data["ingredients_text"] == "Aqua, Niacinamide"
+            assert user_data["expiry"] == "2027-06"
+            assert user_data["pao"] == "12M"
+            return AgentReport(query=query, verdict={"overall_risk": "unknown"})
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    monkeypatch.setattr(
+        "app.services.checks.scan_upload",
+        lambda raw, settings: {
+            "id": __import__("uuid").uuid4(),
+            "storage_path": "ignored.jpg",
+            "media_type": "image/jpeg",
+            "sha256": "a" * 64,
+            "ocr_text": "Wardah label",
+            "extracted": {
+                "brand": "wardah",
+                "ingredients_text": "Aqua",
+                "bpom_number": "NA18231234567",
+                "expiry": "2027-06",
+                "pao_months": 12,
+            },
+        },
+    )
+    client = _make_client(monkeypatch)
+
+    scan = client.post(
+        "/api/v1/checks/ocr-scans",
+        files={"image": ("label.jpg", b"not-read-by-fake", "image/jpeg")},
+    )
+    assert scan.status_code == 200
+    scan_id = scan.json()["id"]
+
+    corrected = client.patch(
+        f"/api/v1/checks/ocr-scans/{scan_id}",
+        json={"product_name": "UV Shield", "ingredients_text": "Aqua, Niacinamide"},
+    )
+    assert corrected.status_code == 200
+    assert corrected.json()["corrections"]["product_name"] == "UV Shield"
+
+    check = client.post(f"/api/v1/checks/ocr-scans/{scan_id}/checks")
+    assert check.status_code == 200
+    assert check.json()["status"] in {"completed", "needs_clarification"}

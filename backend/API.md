@@ -35,6 +35,9 @@ Variabel penting lain ada di `.env.example`. Nama path sudah disatukan untuk API
 | GET | `/readyz` | Cek koneksi DB (503 jika gagal) |
 | GET | `/api/v1/me` | Profil + status admin dari token |
 | POST | `/api/v1/checks` | Jalankan agent; bisa return `pending_hitl` |
+| POST | `/api/v1/checks/ocr-scans` | Upload satu JPEG/PNG/WEBP, jalankan Tesseract lokal, ekstrak field label |
+| PATCH | `/api/v1/checks/ocr-scans/{id}` | Simpan koreksi field OCR dari user |
+| POST | `/api/v1/checks/ocr-scans/{id}/checks` | Jalankan analisis dari hasil OCR/koreksi user |
 | GET | `/api/v1/checks/{id}` | Ambil check milik user |
 | GET | `/api/v1/checks/{id}/events` | Riwayat event check |
 | POST | `/api/v1/checks/{id}/select-candidate` | Lanjutkan HITL dengan `selected_barcode` |
@@ -44,6 +47,8 @@ Variabel penting lain ada di `.env.example`. Nama path sudah disatukan untuk API
 | GET | `/api/v1/admin/llm/calls?limit=50` | Admin: riwayat `llm_calls` |
 
 Semua `/api/v1/*` butuh `Authorization: Bearer <Firebase ID token>` kecuali `AUTH_REQUIRED=false`. Admin jika claim `admin=true` atau `role=admin`.
+
+Upload OCR dibatasi 8 MB, 20 megapiksel, dan 20 detik secara default. File disimpan sebagai JPEG baru tanpa EXIF di `OCR_UPLOAD_DIR`; API tidak menyajikan file gambar kembali. Hasil OCR wajib ditampilkan untuk koreksi user sebelum dijadikan bahan analisis.
 
 Rate limit (DB-backed via `rate_limit_buckets`): general 120/menit; run 6/menit, 30/jam, 100/hari; admin LLM 20/menit. `429` menyertakan header `Retry-After`. Limit inflight (2/user, 16 global) masih per-process.
 

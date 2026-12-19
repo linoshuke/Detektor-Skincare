@@ -27,6 +27,12 @@ class Settings(BaseSettings):
     logs_dir: Path = Field(default=BASE_DIR / "logs")
     cache_db_path: Path = Field(default=BASE_DIR / "data" / "cache" / "http_cache.db")
     llm_usage_db_path: Path = Field(default=BASE_DIR / "data" / "cache" / "llm_usage.db")
+    ocr_upload_dir: Path = Field(default=BASE_DIR / "data" / "ocr_uploads")
+    ocr_tesseract_cmd: str = ""
+    ocr_language: str = "eng"
+    ocr_timeout_s: float = 20.0
+    ocr_max_upload_bytes: int = 8 * 1024 * 1024
+    ocr_max_pixels: int = 20_000_000
 
     # External APIs
     obf_base_url: str = "https://world.openbeautyfacts.org"
