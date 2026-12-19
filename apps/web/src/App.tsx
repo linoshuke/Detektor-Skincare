@@ -1,20 +1,29 @@
 ﻿import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import RequireAdmin from './components/RequireAdmin'
 
 const UserHome = lazy(() => import('./pages/UserHome'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
-
-function normalizePath(pathname: string) {
-  if (!pathname) return '/'
-  return pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
-}
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function App() {
-  const path = normalizePath(window.location.pathname)
-  const isAdmin = path === '/admin' || path.startsWith('/admin/')
-
   return (
     <Suspense fallback={<div style={{ padding: 24 }}>Loading...</div>}>
-      {isAdmin ? <AdminPage /> : <UserHome />}
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<UserHome />} />
+          <Route
+            path="admin"
+            element={
+              <RequireAdmin>
+                <AdminPage />
+              </RequireAdmin>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </Suspense>
   )
 }

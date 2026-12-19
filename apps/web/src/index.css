@@ -62,6 +62,30 @@
   box-sizing: border-box;
 }
 
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--text-h);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.page-message {
+  padding: 48px 24px;
+}
+
+.page-message p + p {
+  margin-top: 16px;
+}
+
 body {
   margin: 0;
 }
