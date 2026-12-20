@@ -211,6 +211,10 @@ def test_ocr_scan_correct_then_create_check(monkeypatch):
     assert check.status_code == 200
     assert check.json()["status"] in {"completed", "needs_clarification"}
 
+    reused = client.post(f"/api/v1/checks/ocr-scans/{scan_id}/checks")
+    assert reused.status_code == 409
+    assert reused.json()["detail"] == "OCR scan already linked to a check"
+
 
 def test_cross_user_access_returns_404(monkeypatch):
     class FakeAgent:

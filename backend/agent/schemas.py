@@ -46,6 +46,7 @@ class Evidence(BaseModel):
         "unknown",
         "needs_review",
         "expired",
+        "cert_expired",
         "ok",
         "insufficient_data",
     ] = "unknown"
@@ -150,12 +151,14 @@ class ComparisonSide(BaseModel):
     risk: str = "unknown"
     confidence: str = "low"
     missing_data: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
 
 
 class ComparisonRow(BaseModel):
     attribute: str
     left: Any = None
     right: Any = None
+    values: list[Any] = Field(default_factory=list)
     status: Literal[
         "verified", "unknown", "missing", "mixed", "different", "same"
     ] = "unknown"

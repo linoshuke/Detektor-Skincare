@@ -4,8 +4,8 @@ from typing import Any
 
 from agent.context import AgentServices
 from agent.schemas import AgentReport, BpomResult, ExpiryResult, HalalResult
-from agent.support import halal_with_status, now, record_match
-from agent.tools.expiry import check_expiry
+from agent.support import halal_with_status, ingredient_status, now, record_match
+from agent.tools.expiry import check_expiry, is_expired
 from agent.tools.halal import is_public_url
 
 
@@ -15,6 +15,7 @@ def _halal_status(
     raw_url: str | None,
     match: str,
     product: Any,
+    valid_until: str | None = None,
 ) -> tuple[str, str | None, str | None]:
     url = raw_url.strip() if is_public_url(raw_url) else None
     if status != "verified":
@@ -51,6 +52,9 @@ def _halal_status(
             "Nomor sertifikat ada, tetapi API tidak memberi URL record publik "
             "yang valid; status diturunkan ke needs_review."
         )
+    elif status == "verified" and is_expired(valid_until):
+        status = "cert_expired"
+        note = "Masa berlaku sertifikat halal sudah lewat; verifikasi ulang ke sumber resmi."
     return status, note, url
 
 
@@ -77,7 +81,7 @@ def get_halal(
 
     match = record_match(product, chosen.product_name, chosen.brand)
     status, note, url = _halal_status(
-        chosen.status, chosen.note, chosen.evidence_url, match, product
+        chosen.status, chosen.note, chosen.evidence_url, match, product, chosen.valid_until
     )
 
     if product and status in ("not_found", "unknown"):
@@ -109,6 +113,7 @@ def get_halal(
             "certificate_no": chosen.certificate_no,
             "product_name": chosen.product_name,
             "match": match,
+            "valid_until": chosen.valid_until,
         },
         source=chosen.source,
         url=url,
@@ -124,7 +129,11 @@ def get_halal(
 
 
 def _bpom_review(
-    notification_no: str | None, url: str | None, product: Any, match: str
+    notification_no: str | None,
+    url: str | None,
+    product: Any,
+    match: str,
+    valid_until: str | None = None,
 ) -> tuple[str, str | None]:
     if not notification_no:
         return "needs_review", "Record BPOM tidak memuat nomor registrasi; perlu dicek manual."
@@ -158,6 +167,8 @@ def _bpom_review(
             "Record BPOM tidak memuat nama/brand yang cukup untuk "
             "dicocokkan dengan produk terpilih.",
         )
+    if is_expired(valid_until):
+        return "needs_review", "Masa berlaku izin edar sudah lewat; verifikasi ulang ke sumber resmi."
     return "verified", None
 
 
@@ -204,7 +215,8 @@ def get_bpom(
         raw_url = chosen_item.get("url") or chosen_item.get("link")
         url = str(raw_url).strip() if is_public_url(raw_url) else None
         match = record_match(product, name, brand)
-        status, note = _bpom_review(notification_no, url, product, match)
+        valid_until = chosen_item.get("valid_until") or chosen_item.get("masa_berlaku")
+        status, note = _bpom_review(notification_no, url, product, match, valid_until)
 
         bpom = BpomResult(
             status=status,
@@ -212,7 +224,7 @@ def get_bpom(
             product_name=name,
             brand=brand,
             registrant=chosen_item.get("pendaftar") or chosen_item.get("registrant"),
-            valid_until=chosen_item.get("valid_until") or chosen_item.get("masa_berlaku"),
+            valid_until=valid_until,
             source="bpom-api",
             evidence_url=url,
             note=note,
@@ -236,7 +248,11 @@ def get_bpom(
     url = bpom.evidence_url
     services.evidence.add(
         "bpom_status",
-        {"status": bpom.status, "notification_no": bpom.notification_no},
+        {
+            "status": bpom.status,
+            "notification_no": bpom.notification_no,
+            "valid_until": bpom.valid_until,
+        },
         source=bpom.source,
         url=url,
         url_kind="public_record" if url else "api_endpoint",
@@ -272,14 +288,12 @@ def get_ingredients(product: Any, report: AgentReport, services: AgentServices) 
     result = services.ingredients.analyze(text)
     report.ingredients = result
     unknown = sum(1 for item in result if item.source in ("unknown", "model_low_confidence"))
-    if not result:
-        status, confidence = "insufficient_data", 0.1
-    elif unknown == len(result):
-        status, confidence = "insufficient_data", 0.2
-    elif unknown / len(result) > 0.5:
-        status, confidence = "needs_review", 0.5
-    else:
-        status, confidence = "verified", 0.8
+    status = ingredient_status(result)
+    confidence = {
+        "insufficient_data": 0.1 if not result else 0.2,
+        "needs_review": 0.5,
+        "verified": 0.8,
+    }[status]
 
     services.evidence.add(
         "ingredient_analysis",

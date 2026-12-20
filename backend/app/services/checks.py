@@ -104,6 +104,18 @@ def _shared_services() -> dict[str, Any]:
     return _SHARED
 
 
+def close_shared_services() -> None:
+    global _SHARED
+    with _SHARED_LOCK:
+        shared, _SHARED = _SHARED, None
+    if shared is None:
+        return
+    for key in ("obf_http", "halal_http"):
+        close = getattr(shared.get(key), "close", None)
+        if callable(close):
+            close()
+
+
 def _agent() -> SkincareAgent:
     # API mode: no interactive prompts, no local report-file saving.
     shared = _shared_services()
@@ -218,6 +230,8 @@ def correct_ocr_scan(
 
 def create_check_from_ocr_scan(db: Session, *, scan_id: uuid.UUID, user_id: str | None) -> Check:
     scan = _get_ocr_scan(db, scan_id, user_id)
+    if scan.check_id is not None:
+        raise HTTPException(status_code=409, detail="OCR scan already linked to a check")
     fields = {**(scan.extracted or {}), **(scan.corrections or {})}
     identity = " ".join(filter(None, [str(fields.get("brand") or "").strip(), str(fields.get("product_name") or "").strip()]))
     bpom_number = str(fields.get("bpom_number") or "").strip()

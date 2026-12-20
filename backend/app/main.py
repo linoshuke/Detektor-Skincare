@@ -1,16 +1,25 @@
 ﻿from __future__ import annotations
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.routers import admin, auth, checks, health
+from app.services.checks import close_shared_services
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    yield
+    close_shared_services()
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
     settings.validate_security()
-    app = FastAPI(title=settings.app_name)
+    app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
     @app.middleware("http")
     async def security_headers(request, call_next):

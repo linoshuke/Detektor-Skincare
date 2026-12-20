@@ -1,10 +1,10 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import os
 import time
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 import httpx
 
@@ -18,10 +18,11 @@ def _iso_now() -> str:
 
 
 def is_public_url(url: str | None) -> bool:
-    """True only for an absolute http(s) URL with a host.
+    """Return True only for valid public HTTP(S) URLs.
 
-    A certificate number without a resolvable public record URL is not
-    verifiable, so empty/relative/placeholder strings must not count.
+    This is used as defense-in-depth before marking a certificate/registration as
+    `verified`: a record must be traceable to a public source URL, not merely a
+    guessed endpoint string.
     """
     if not isinstance(url, str):
         return False
@@ -32,14 +33,34 @@ def is_public_url(url: str | None) -> bool:
         parsed = urlparse(candidate)
     except ValueError:
         return False
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+    if parsed.scheme not in ("http", "https"):
+        return False
+    if not parsed.netloc:
+        return False
+    if any(ch.isspace() for ch in candidate):
+        return False
+    return True
+
+
+def _halal_record_url(cert_no: str | None) -> str | None:
+    if not cert_no:
+        return None
+    return f"https://bpjph.halal.go.id/cari/sertifikat?no_regis={quote(str(cert_no).strip())}"
+
+
+def _bpom_record_url(notification_no: str | None) -> str | None:
+    if not notification_no:
+        return None
+    # Public BPOM search page filtered by registration number (HTTP 200). It is a
+    # traceable public record page, but verification still depends on match checks.
+    return f"https://cekbpom.pom.go.id/all-produk?keyword={quote(str(notification_no).strip())}"
 
 
 class HalalClient:
-    """Client for the public halal/BPOM API.
+    """Client for the halal/BPOM API configured by HALAL_API_BASE.
 
-    The API may be unavailable or unauthenticated. Every failure is converted
-    into an explicit ``unknown``/``needs_review`` result instead of crashing the
+    Default upstream is https://api.ahmadsanusi.com (requires X-API-Key).
+    Handles missing key / 401 / timeout / 5xx / empty results without raising, so the
     agent or silently pretending that a product is verified.
     """
 
@@ -49,34 +70,41 @@ class HalalClient:
         api_key: str | None = None,
         timeout: float | None = None,
         retries: int | None = None,
+        request_budget_s: float | None = None,
         transport: httpx.BaseTransport | None = None,
         client: httpx.Client | None = None,
-        request_budget_s: float | None = None,
     ):
         self.base_url = (base_url or HALAL_API_BASE or "https://api.ahmadsanusi.com").rstrip("/")
-        self.api_key = api_key if api_key is not None else HALAL_API_KEY
-        self.timeout = HALAL_TIMEOUT_S if timeout is None else timeout
-        self.retries = HTTP_RETRIES if retries is None else retries
-        self.request_budget_s = REQUEST_BUDGET_S if request_budget_s is None else request_budget_s
-        # Injectable transport keeps the failure paths (401/timeout/5xx)
-        # testable offline with httpx.MockTransport.
-        self.transport = transport
-        self._client = client
-        # Eager init avoids a lazy-init race when assessment steps run in parallel.
-        self._shared_client: httpx.Client | None = (
-            None
-            if client is not None or transport is not None
-            else httpx.Client(timeout=self.timeout, headers=self._headers())
+        raw_key = HALAL_API_KEY if api_key is None else api_key
+        self.api_key = (str(raw_key).strip() or None)
+        self.timeout = timeout if timeout is not None else float(HALAL_TIMEOUT_S)
+        self.retries = retries if retries is not None else max(0, int(HTTP_RETRIES))
+        self.request_budget_s = (
+            request_budget_s if request_budget_s is not None else max(0.0, float(REQUEST_BUDGET_S))
         )
+        self._transport = transport
+        self._client = client
+        self._shared_client: httpx.Client | None = None
+        if client is not None:
+            self._shared_client = client
+        elif transport is not None:
+            self._shared_client = self._build_client()
+
+    def _build_client(self) -> httpx.Client:
+        kwargs: dict[str, Any] = {
+            "follow_redirects": True,
+            "headers": {"Accept": "application/json"},
+        }
+        if self._transport is not None:
+            kwargs["transport"] = self._transport
+        return httpx.Client(**kwargs)
 
     def _get_client(self) -> tuple[httpx.Client, bool]:
         if self._client is not None:
             return self._client, False
-        if self.transport is not None:
-            return httpx.Client(timeout=self.timeout, headers=self._headers(), transport=self.transport), True
-        if self._shared_client is None:  # only if reused after close()
-            self._shared_client = httpx.Client(timeout=self.timeout, headers=self._headers())
-        return self._shared_client, False
+        if self._shared_client is not None:
+            return self._shared_client, False
+        return self._build_client(), True
 
     def close(self) -> None:
         if self._shared_client is not None:
@@ -110,7 +138,7 @@ class HalalClient:
             client, should_close = self._get_client()
             try:
                 try:
-                    r = client.get(url, params=params, timeout=timeout)
+                    r = client.get(url, params=params, headers=self._headers(), timeout=timeout)
                 finally:
                     if should_close:
                         client.close()
@@ -218,6 +246,26 @@ class HalalClient:
         for item in items[:limit]:
             item = dict(item)
             item.setdefault("source", "bpom-api")
+            # Normalize upstream ahmadsanusi field names to the internal shape.
+            if not item.get("nomor_reg") and not item.get("nie") and not item.get("notification_no"):
+                reg = item.get("nomor_registrasi") or item.get("nomor_izin_edar")
+                if reg:
+                    item["notification_no"] = str(reg)
+            if not item.get("nama_produk") and item.get("product_name"):
+                item["nama_produk"] = item["product_name"]
+            if not item.get("merk") and item.get("merek"):
+                item["merk"] = item["merek"]
+            if not item.get("pendaftar") and item.get("nama_produsen"):
+                item["pendaftar"] = item["nama_produsen"]
+            if not item.get("valid_until") and item.get("tgl_kadaluwarsa"):
+                item["valid_until"] = item["tgl_kadaluwarsa"]
+            # Attach a public traceable record URL when missing (BPOM search page).
+            reg_no = item.get("notification_no") or item.get("nomor_reg") or item.get("nie")
+            raw_url = item.get("url") or item.get("link")
+            if not raw_url:
+                built = _bpom_record_url(str(reg_no) if reg_no else None)
+                if built:
+                    item["url"] = built
             item["_meta"] = meta
             out.append(item)
         return out
@@ -235,7 +283,17 @@ class HalalClient:
                         vv = v.get(key2)
                         if isinstance(vv, list):
                             return [x for x in vv if isinstance(x, dict)]
-            if any(k in data for k in ("nama_produk", "product_name", "no_sertifikat", "certificate_no")):
+            if any(
+                k in data
+                for k in (
+                    "nama_produk",
+                    "product_name",
+                    "no_sertifikat",
+                    "nomor_sertifikat",
+                    "certificate_no",
+                    "nomor_registrasi",
+                )
+            ):
                 return [data]
         return []
 
@@ -244,10 +302,19 @@ class HalalClient:
     ) -> HalalResult:
         meta = meta or {}
         name = it.get("product_name") or it.get("nama_produk") or it.get("name")
-        brand = it.get("brand") or it.get("merk") or it.get("produsen") or it.get("manufacturer")
+        brand = (
+            it.get("brand")
+            or it.get("merk")
+            or it.get("merek")
+            or it.get("produsen")
+            or it.get("manufacturer")
+            or it.get("nama_produsen")
+            or it.get("pelaku_usaha")
+        )
         cert = (
             it.get("certificate_no")
             or it.get("no_sertifikat")
+            or it.get("nomor_sertifikat")
             or it.get("sertifikat")
             or it.get("cert_no")
         )
@@ -258,8 +325,12 @@ class HalalClient:
             or it.get("tanggal_expired")
             or it.get("masa_berlaku")
             or it.get("exp_date")
+            or it.get("tgl_expired")
         )
         raw_url = it.get("url") or it.get("link")
+        # Build a traceable public BPJPH search URL when upstream does not provide one.
+        if not raw_url and cert:
+            raw_url = _halal_record_url(str(cert))
         public = is_public_url(raw_url)
         url = raw_url.strip() if public else None
         # Defense in depth: a certificate number without a valid public record

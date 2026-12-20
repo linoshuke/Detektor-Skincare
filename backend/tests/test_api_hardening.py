@@ -23,6 +23,7 @@ from app.db.session import get_db
 from app.main import create_app
 from app.routers.checks import CheckCreateRequest
 from app.services.cache_store import PostgresCacheStore
+from app.services import checks as checks_service
 from app.services.checks import get_check
 from app.services.rate_limit import enforce_api_limits
 from app.auth import AuthUser, get_current_user
@@ -55,6 +56,28 @@ def test_legacy_null_owner_is_admin_only():
         assert denied.value.status_code == 404
 
         assert get_check(db, check.id, user_id="someone", is_admin=True).id == check.id
+
+
+def test_close_shared_services_closes_http_clients(monkeypatch):
+    class Client:
+        def __init__(self):
+            self.closed = False
+
+        def close(self):
+            self.closed = True
+
+    obf, halal = Client(), Client()
+    monkeypatch.setattr(
+        checks_service,
+        "_SHARED",
+        {"obf_http": obf, "halal_http": halal},
+    )
+
+    checks_service.close_shared_services()
+
+    assert obf.closed is True
+    assert halal.closed is True
+    assert checks_service._SHARED is None
 
 
 def test_dev_auth_is_opt_in_and_uses_full_token_hash(monkeypatch):

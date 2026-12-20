@@ -1,6 +1,6 @@
 {
-  "n": 30,
-  "passed": 30,
+  "n": 40,
+  "passed": 40,
   "pass_rate": 1.0,
   "by_category": {
     "halal_ok": {
@@ -12,8 +12,8 @@
       "passed": 1
     },
     "halal_401": {
-      "n": 1,
-      "passed": 1
+      "n": 2,
+      "passed": 2
     },
     "halal_timeout": {
       "n": 1,
@@ -40,12 +40,12 @@
       "passed": 1
     },
     "obf_timeout": {
-      "n": 1,
-      "passed": 1
+      "n": 2,
+      "passed": 2
     },
     "obf_empty": {
-      "n": 1,
-      "passed": 1
+      "n": 2,
+      "passed": 2
     },
     "obf_malformed": {
       "n": 1,
@@ -100,8 +100,8 @@
       "passed": 1
     },
     "compare_incomplete": {
-      "n": 1,
-      "passed": 1
+      "n": 2,
+      "passed": 2
     },
     "compare_one_ref": {
       "n": 1,
@@ -120,6 +120,22 @@
       "passed": 1
     },
     "ingredient_flags": {
+      "n": 1,
+      "passed": 1
+    },
+    "typo_brand_clarify": {
+      "n": 2,
+      "passed": 2
+    },
+    "resolution_guard": {
+      "n": 2,
+      "passed": 2
+    },
+    "ingredient_missing": {
+      "n": 1,
+      "passed": 1
+    },
+    "bpom_timeout": {
       "n": 1,
       "passed": 1
     }
@@ -426,6 +442,106 @@
       "saved": true,
       "hitl": "approved",
       "checks": 4
+    },
+    {
+      "id": "S31",
+      "category": "typo_brand_clarify",
+      "query": "cek halal warda uv shield",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 10
+    },
+    {
+      "id": "S32",
+      "category": "typo_brand_clarify",
+      "query": "bpom skintifik 5x ceramide aman?",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 8
+    },
+    {
+      "id": "S33",
+      "category": "resolution_guard",
+      "query": "cek halal wardah serum",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": "pending",
+      "checks": 9
+    },
+    {
+      "id": "S34",
+      "category": "resolution_guard",
+      "query": "cek kandungan hanasui lip cream",
+      "ok": true,
+      "risk": "low",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S35",
+      "category": "ingredient_missing",
+      "query": "cek kandungan barcode 8998866200123",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S36",
+      "category": "obf_empty",
+      "query": "cek bpom wardah uv shield aqua fresh essence",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 7
+    },
+    {
+      "id": "S37",
+      "category": "obf_timeout",
+      "query": "cek bpom somethinc niacinamide serum",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S38",
+      "category": "bpom_timeout",
+      "query": "cek bpom wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S39",
+      "category": "halal_401",
+      "query": "cek halal wardah uv shield",
+      "ok": true,
+      "risk": "unknown",
+      "saved": true,
+      "hitl": "approved",
+      "checks": 6
+    },
+    {
+      "id": "S40",
+      "category": "compare_incomplete",
+      "query": "bandingkan wardah uv shield dan produk gaib xyz",
+      "ok": true,
+      "risk": "insufficient_data",
+      "saved": false,
+      "hitl": null,
+      "checks": 7
     }
   ],
   "notes": [

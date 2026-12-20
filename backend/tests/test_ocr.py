@@ -1,25 +1,48 @@
 from __future__ import annotations
 
 import io
+import threading
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from PIL import Image
 
 from app.config import Settings
-from app.services.ocr import OcrError, parse_fields, save_upload
+from app.services import ocr
+from app.services.ocr import OcrError, extract_text, parse_fields, save_upload
 
 
 def test_parse_fields_extracts_label_values():
     fields = parse_fields(
-        "Wardah\nINGREDIENTS: Aqua, Niacinamide, Glycerin\nNA 18231234567\nEXP: 2027-06\n12M"
+        "Wardah UV Shield Aqua Fresh Essence SPF 50 PA++++\n"
+        "INGREDIENTS: Aqua, Niacinamide, Glycerin\nNA 18231234567\nEXP: 2027-06\n12M"
     )
 
     assert fields["brand"] == "wardah"
+    assert fields["product_name"] == "UV Shield Aqua Fresh Essence SPF 50 PA++++"
     assert fields["ingredients_text"] == "Aqua, Niacinamide, Glycerin"
     assert fields["bpom_number"] == "NA18231234567"
     assert fields["expiry"] == "2027-06"
     assert fields["pao_months"] == 12
+
+
+def test_parse_fields_extracts_product_name_from_next_label_line():
+    fields = parse_fields(
+        "The Originote\nCeratin Moisturizer\n"
+        "INGREDIENTS: Aqua, Glycerin\nNA 18231234567"
+    )
+
+    assert fields["brand"] == "the originote"
+    assert fields["product_name"] == "Ceratin Moisturizer"
+
+
+def test_parse_fields_does_not_guess_product_name_from_label_metadata():
+    fields = parse_fields("Wardah\nINGREDIENTS: Aqua, Niacinamide\nNA 18231234567")
+
+    assert fields["brand"] == "wardah"
+    assert fields["product_name"] is None
 
 
 def _image_bytes(image_format: str = "PNG") -> bytes:
@@ -36,3 +59,32 @@ def test_save_upload_reports_format_and_pixel_limit(tmp_path):
 
     with pytest.raises(OcrError, match="Image exceeds OCR_MAX_PIXELS"):
         save_upload(_image_bytes(), upload_id=uuid.uuid4(), settings=settings)
+
+
+def test_extract_text_serializes_global_tesseract_command(tmp_path, monkeypatch):
+    image_path = tmp_path / "label.png"
+    image_path.write_bytes(_image_bytes())
+    active = 0
+    max_active = 0
+    commands: list[str] = []
+    lock = threading.Lock()
+
+    def image_to_string(*_args, **_kwargs):
+        nonlocal active, max_active
+        with lock:
+            active += 1
+            max_active = max(max_active, active)
+            commands.append(ocr.pytesseract.pytesseract.tesseract_cmd)
+        time.sleep(0.02)
+        with lock:
+            active -= 1
+        return "label"
+
+    monkeypatch.setattr(ocr.shutil, "which", lambda _command: "tesseract")
+    monkeypatch.setattr(ocr.pytesseract, "image_to_string", image_to_string)
+    settings = [Settings(ocr_tesseract_cmd=command) for command in ("tesseract-a", "tesseract-b")]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert list(pool.map(lambda item: extract_text(image_path, item), settings)) == ["label", "label"]
+
+    assert max_active == 1
+    assert set(commands) == {"tesseract-a", "tesseract-b"}

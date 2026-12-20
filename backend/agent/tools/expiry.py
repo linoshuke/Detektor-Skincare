@@ -44,6 +44,18 @@ def parse_date(text: str) -> datetime | None:
     return None
 
 
+def is_expired(expiration_date: str | None, now: datetime | None = None) -> bool | None:
+    if not expiration_date:
+        return None
+    dt = parse_date(expiration_date)
+    if not dt:
+        return None
+    now = now or datetime.now(timezone.utc)
+    if len(expiration_date.strip()) <= 7:
+        return (dt.year, dt.month) < (now.year, now.month)
+    return dt.date() < now.date()
+
+
 def check_expiry(expiration_date: str | None, period_after_opening: str | None = None, now: datetime | None = None) -> ExpiryResult:
     now = now or datetime.now(timezone.utc)
     if not expiration_date:
@@ -52,11 +64,9 @@ def check_expiry(expiration_date: str | None, period_after_opening: str | None =
             period_after_opening=period_after_opening,
             note="Tanggal expired tidak ditemukan di data produk. Cek kemasan fisik (EXP/PAO).",
         )
-    dt = parse_date(expiration_date)
-    if not dt:
+    expired = is_expired(expiration_date, now)
+    if expired is None:
         return ExpiryResult(status="needs_review", expiration_date=expiration_date, period_after_opening=period_after_opening, note="Format tanggal expired tidak dikenali; perlu cek manual.")
-    # If only month-year, treat as end-of-month approximation by comparing month.
-    expired = (dt.year, dt.month) < (now.year, now.month) if len(expiration_date) <= 7 else dt.date() < now.date()
     status = "expired" if expired else "ok"
     note = "Produk terindikasi sudah lewat tanggal expired." if expired else "Tanggal expired masih berlaku (berdasarkan data yang tersedia)."
     if period_after_opening:

@@ -49,6 +49,17 @@ def specific_tokens(text: str | None) -> set[str]:
     return {tok for tok in tokens(text) if tok not in GENERIC_PRODUCT_WORDS | MARKETING_WORDS}
 
 
+def ingredient_status(items: list[Any]) -> str:
+    if not items:
+        return "insufficient_data"
+    unknown = sum(1 for item in items if item.source in ("unknown", "model_low_confidence"))
+    if unknown == len(items):
+        return "insufficient_data"
+    if unknown / len(items) > 0.5:
+        return "needs_review"
+    return "verified"
+
+
 def record_match(product: Product | None, name: str | None, brand: str | None) -> str:
     if product is None:
         return "unknown"

@@ -4,6 +4,7 @@ from typing import Any
 
 from agent.evidence import EvidenceCollector
 from agent.schemas import AgentReport
+from agent.support import ingredient_status
 
 
 def requested_checks(report: AgentReport) -> list[str]:
@@ -35,7 +36,7 @@ def build_single_verdict(report: AgentReport, evidence: EvidenceCollector) -> di
         "halal": report.halal.status if report.halal else "unknown",
         "bpom": report.bpom.status if report.bpom else "unknown",
         "expiry": report.expiry.status if report.expiry else "unknown",
-        "ingredients": "verified" if report.ingredients else "insufficient_data",
+        "ingredients": ingredient_status(report.ingredients),
     }
     requested = requested_checks(report)
     unrequested = [key for key in statuses if key not in requested]
@@ -163,13 +164,22 @@ def build_compare_verdict(report: AgentReport, evidence: EvidenceCollector) -> d
         risk = "mixed"
 
     claims: list[dict[str, Any]] = []
+    evidence_by_id = {item.id: item for item in evidence.items}
+
+    def side_evidence_ids(side, claim: str) -> list[str]:
+        return [
+            evidence_id
+            for evidence_id in side.evidence_ids
+            if evidence_by_id.get(evidence_id) and evidence_by_id[evidence_id].claim == claim
+        ]
+
     for i, side in enumerate(sides, start=1):
         claims.append(
             {
                 "claim": f"side_{i}_product",
                 "value": side.product.name if side.product else None,
                 "status": "verified" if side.product else "not_found",
-                "evidence_ids": evidence.ids_for("product_match"),
+                "evidence_ids": side_evidence_ids(side, "product_match"),
             }
         )
         for attr, result in (
@@ -182,9 +192,17 @@ def build_compare_verdict(report: AgentReport, evidence: EvidenceCollector) -> d
                     "claim": f"side_{i}_{attr}",
                     "value": result.status if result else "missing",
                     "status": result.status if result else "insufficient_data",
-                    "evidence_ids": evidence.ids_for(f"{attr}_status"),
+                    "evidence_ids": side_evidence_ids(side, f"{attr}_status"),
                 }
             )
+        claims.append(
+            {
+                "claim": f"side_{i}_ingredients",
+                "value": ingredient_status(side.ingredients),
+                "status": ingredient_status(side.ingredients),
+                "evidence_ids": side_evidence_ids(side, "ingredient_analysis"),
+            }
+        )
 
     confidence = (
         "high"

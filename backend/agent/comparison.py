@@ -117,15 +117,20 @@ def row_status(values: list[str]) -> str:
 
 
 def comparison_rows(sides: list[ComparisonSide], services: AgentServices) -> list[ComparisonRow]:
-    evidence_ids = services.evidence.ids_for(
-        "product_match", "halal_status", "bpom_status", "expiry_status", "ingredient_analysis"
-    )
+    evidence_by_id = {evidence.id: evidence for evidence in services.evidence.items}
 
-    def pair(attribute: str, values: list[Any], status: str) -> ComparisonRow:
+    def pair(attribute: str, values: list[Any], status: str, claims: tuple[str, ...]) -> ComparisonRow:
+        evidence_ids = [
+            evidence_id
+            for side in sides
+            for evidence_id in side.evidence_ids
+            if evidence_by_id.get(evidence_id) and evidence_by_id[evidence_id].claim in claims
+        ]
         return ComparisonRow(
             attribute=attribute,
             left=values[0] if values else None,
             right=values[1] if len(values) > 1 else None,
+            values=values,
             status=status,  # type: ignore[arg-type]
             evidence_ids=evidence_ids,
         )
@@ -138,12 +143,12 @@ def comparison_rows(sides: list[ComparisonSide], services: AgentServices) -> lis
     risks = [side.risk for side in sides]
 
     return [
-        pair("product", names, "same" if len(set(names)) == 1 else ("different" if all(names) else "missing")),
-        pair("halal", halal, row_status(halal)),
-        pair("bpom", bpom, row_status(bpom)),
-        pair("expiry", expiry, row_status(expiry)),
-        pair("ingredient_flags", flags, "same" if len({tuple(x) for x in flags}) == 1 else "different"),
-        pair("risk", risks, "same" if len(set(risks)) == 1 else "different"),
+        pair("product", names, "same" if len(set(names)) == 1 else ("different" if all(names) else "missing"), ("product_match",)),
+        pair("halal", halal, row_status(halal), ("halal_status",)),
+        pair("bpom", bpom, row_status(bpom), ("bpom_status",)),
+        pair("expiry", expiry, row_status(expiry), ("expiry_status",)),
+        pair("ingredient_flags", flags, "same" if len({tuple(x) for x in flags}) == 1 else "different", ("ingredient_analysis",)),
+        pair("risk", risks, "same" if len(set(risks)) == 1 else "different", ("product_match", "halal_status", "bpom_status", "expiry_status", "ingredient_analysis")),
     ]
 
 
@@ -169,15 +174,18 @@ def run_compare(
     all_candidates: list[Product] = []
 
     for idx, ref in enumerate(refs[:3]):
+        evidence_start = len(services.evidence.items)
         product, side_missing, candidates = _resolve_side(ref, report, entities, query, services)
         all_candidates.extend(candidates)
 
         if product is None:
-            side_missing.append("produk_tidak_ditemukan")
+            if not side_missing:
+                side_missing.append("produk_tidak_ditemukan")
             sides.append(
                 ComparisonSide(
                     label=_side_label(ref, idx + 1),
                     missing_data=list(dict.fromkeys(side_missing)),
+                    evidence_ids=[evidence.id for evidence in services.evidence.items[evidence_start:]],
                 )
             )
             continue
@@ -227,6 +235,7 @@ def run_compare(
                 risk=risk.get("overall_risk", "unknown"),
                 confidence=risk.get("confidence", "low"),
                 missing_data=list(dict.fromkeys(side_missing)),
+                evidence_ids=[evidence.id for evidence in services.evidence.items[evidence_start:]],
             )
         )
 

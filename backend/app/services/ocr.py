@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import re
 import shutil
+import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,13 @@ EXPIRY_RE = re.compile(
     re.IGNORECASE,
 )
 INGREDIENTS_RE = re.compile(r"\b(?:ingredients?|inci|komposisi|composition)\s*[:.]?\s*(.+)", re.IGNORECASE)
+PRODUCT_LABEL_RE = re.compile(r"^(?:nama\s+)?produk\s*[:.-]?\s*", re.IGNORECASE)
+PRODUCT_SKIP_RE = re.compile(
+    r"^(?:ingredients?|inci|komposisi|composition|bpom|na\s*\d|exp(?:iry)?|"
+    r"kedaluwarsa|kadaluarsa|batch|cara\s+pakai|warning|peringatan|netto|isi)\b",
+    re.IGNORECASE,
+)
+_TESSERACT_LOCK = threading.Lock()
 
 
 class OcrError(ValueError):
@@ -37,17 +45,18 @@ def extract_text(image_path: Path, settings: Settings) -> str:
     command = settings.ocr_tesseract_cmd or (
         str(default_windows_cmd) if default_windows_cmd.exists() else "tesseract"
     )
-    pytesseract.pytesseract.tesseract_cmd = command
     if not shutil.which(command) and not Path(command).exists():
         raise OcrError("Tesseract is not installed or OCR_TESSERACT_CMD is invalid")
     try:
         with Image.open(image_path) as image:
-            return pytesseract.image_to_string(
-                image,
-                lang=settings.ocr_language,
-                config="--psm 6",
-                timeout=settings.ocr_timeout_s,
-            ).strip()
+            with _TESSERACT_LOCK:
+                pytesseract.pytesseract.tesseract_cmd = command
+                return pytesseract.image_to_string(
+                    image,
+                    lang=settings.ocr_language,
+                    config="--psm 6",
+                    timeout=settings.ocr_timeout_s,
+                ).strip()
     except pytesseract.TesseractNotFoundError as exc:
         raise OcrError("Tesseract is not installed or OCR_TESSERACT_CMD is invalid") from exc
     except pytesseract.TesseractError as exc:
@@ -102,14 +111,57 @@ def _ingredients(text: str) -> str | None:
     return None
 
 
+def _product_candidate(line: str, *, inline: bool) -> str | None:
+    value = PRODUCT_LABEL_RE.sub("", line).strip(" .:;,-")
+    if not value or len(value) > 100 or PRODUCT_SKIP_RE.match(value):
+        return None
+    words = re.findall(r"[A-Za-z][A-Za-z0-9+&'/-]*", value)
+    if not words:
+        return None
+    if not inline and len(words) < 2:
+        return None
+    return value
+
+
+def _product_name(text: str, brand: str | None) -> str | None:
+    if not brand:
+        return None
+    from agent.tools.entities import ALIAS_TO_BRAND, ALIASES_SORTED
+
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    for index, line in enumerate(lines):
+        alias = next(
+            (
+                item
+                for item in ALIASES_SORTED
+                if ALIAS_TO_BRAND[item] == brand
+                and re.search(rf"(?<!\w){re.escape(item)}(?!\w)", line, re.IGNORECASE)
+            ),
+            None,
+        )
+        if not alias:
+            continue
+        suffix = re.split(rf"(?<!\w){re.escape(alias)}(?!\w)", line, maxsplit=1, flags=re.IGNORECASE)[1]
+        candidate = _product_candidate(suffix, inline=True)
+        if candidate:
+            return candidate
+        for next_line in lines[index + 1 : index + 3]:
+            candidate = _product_candidate(next_line, inline=False)
+            if candidate:
+                return candidate
+    return None
+
+
 def parse_fields(text: str) -> dict[str, str | int | None]:
     from agent.tools.entities import extract_brand
 
     bpom = BPOM_RE.search(text)
     pao = PAO_RE.search(text)
     expiry = EXPIRY_RE.search(text)
+    brand = extract_brand(text)
     return {
-        "brand": extract_brand(text),
+        "brand": brand,
+        "product_name": _product_name(text, brand),
         "ingredients_text": _ingredients(text),
         "bpom_number": re.sub(r"\s+", "", bpom.group(0)).upper() if bpom else None,
         "expiry": expiry.group(1) if expiry else None,

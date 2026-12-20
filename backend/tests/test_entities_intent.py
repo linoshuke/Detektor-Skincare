@@ -20,6 +20,24 @@ def test_clarify_when_vague():
     assert e["needs_clarification"] is True
 
 
+def test_fuzzy_brand_suggests_three_word_alias_without_asserting_brand():
+    e = extract_entities("cek glad 2 glw serum halal ga")
+
+    assert "brand" not in e
+    assert e["brand_suggestion"] == {
+        "brand": "glad2glow",
+        "alias": "glad 2 glow",
+        "matched": "glad 2 glw",
+        "ratio": 0.9524,
+    }
+    assert e["needs_clarification"] is True
+
+
+def test_fuzzy_brand_keeps_short_brand_and_distant_text_exact_only():
+    assert "brand_suggestion" not in extract_entities("cek viva sunscreen")
+    assert "brand_suggestion" not in extract_entities("cek glad my gloom serum")
+
+
 def test_intent_compare():
     c = IntentClassifier()
     assert "compare" in c.predict("bandingkan skintific dan azarine sunscreen")

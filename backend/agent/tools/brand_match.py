@@ -36,6 +36,7 @@ MIN_RATIO = 0.88
 MAX_LEN_DELTA = 2
 
 _BLOCKED = STOPWORDS | FILLER_WORDS | GENERIC_PRODUCT_WORDS | INGREDIENT_TERMS
+_MAX_ALIAS_WORDS = max(len(alias.split()) for alias in ALIASES_SORTED)
 
 
 @dataclass(frozen=True)
@@ -50,12 +51,12 @@ def _candidate_spans(text: str) -> list[str]:
     tokens = [t for t in _norm(text).split() if t]
     spans: list[str] = []
     for i, tok in enumerate(tokens):
-        if len(tok) >= MIN_ALIAS_LEN and tok not in _BLOCKED:
-            spans.append(tok)
-        if i + 1 < len(tokens):
-            pair = f"{tok} {tokens[i + 1]}"
-            if len(pair.replace(" ", "")) >= MIN_ALIAS_LEN and tok not in _BLOCKED:
-                spans.append(pair)
+        if tok in _BLOCKED:
+            continue
+        for width in range(1, _MAX_ALIAS_WORDS + 1):
+            span = " ".join(tokens[i : i + width])
+            if len(span.replace(" ", "")) >= MIN_ALIAS_LEN:
+                spans.append(span)
     return spans
 
 

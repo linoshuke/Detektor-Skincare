@@ -127,6 +127,48 @@ def test_compare_two_identical_products_is_blocked():
     assert agent._can_save(report)[0] is False
 
 
+def test_compare_tracks_evidence_per_side_and_keeps_third_row_value():
+    agent = _agent()
+    report = agent.run(
+        "bandingkan wardah uv shield, azarine hydrasoothe, dan carasun solar smart",
+        auto_approve=True,
+    )
+
+    comparison = report.comparison
+    assert comparison is not None
+    assert len(comparison.sides) == 3
+    first_ids = set(comparison.sides[0].evidence_ids)
+    second_ids = set(comparison.sides[1].evidence_ids)
+    assert first_ids
+    assert second_ids
+    assert first_ids.isdisjoint(second_ids)
+
+    rows = {row.attribute: row for row in comparison.rows}
+    assert rows["product"].values == [side.product.name for side in comparison.sides]
+    assert rows["product"].left == rows["product"].values[0]
+    assert rows["product"].right == rows["product"].values[1]
+    assert len(rows["product"].values) == 3
+
+    claims = {claim["claim"]: claim for claim in report.verdict["claims"]}
+    assert claims["side_1_product"]["evidence_ids"]
+    assert set(claims["side_1_product"]["evidence_ids"]).issubset(first_ids)
+    assert set(claims["side_1_product"]["evidence_ids"]).isdisjoint(second_ids)
+    assert claims["side_1_ingredients"]["status"] == "verified"
+
+
+def test_compare_keeps_specific_missing_reason():
+    agent = _agent()
+    report = AgentReport(query="bandingkan barcode tidak ada", intents=["compare"])
+    comparison = agent._run_compare(
+        [{"raw": "barcode tidak ada", "barcode": "0000000"}, {"raw": "wardah", "product_name": "wardah"}],
+        report,
+        {},
+        report.query,
+    )
+
+    assert comparison.sides[0].missing_data == ["barcode_tidak_ditemukan"]
+
+
 # --------------------------------------------------------------------- Bug 3
 def test_halal_verified_without_url_is_downgraded_in_core():
     agent = _agent(halal=FakeHalal(halal_mode="no_url"))

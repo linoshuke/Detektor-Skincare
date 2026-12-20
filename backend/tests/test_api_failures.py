@@ -10,6 +10,8 @@ import httpx
 import pytest
 
 import agent.cache as cache_mod
+from agent.assessments import _bpom_review, _halal_status
+from agent.schemas import Product
 from agent.tools.halal import HalalClient
 from agent.tools.obf import OBFClient
 
@@ -65,7 +67,7 @@ def test_halal_empty_is_not_found():
     assert res[0].status == "not_found"
 
 
-def test_halal_record_without_url_is_needs_review():
+def test_halal_record_without_url_builds_public_bpjph_url():
     def handler(request):
         return httpx.Response(
             200,
@@ -81,13 +83,13 @@ def test_halal_record_without_url_is_needs_review():
         )
 
     res = _client(handler).search("wardah")
-    assert res[0].status == "needs_review"
+    assert res[0].status == "verified"
     assert res[0].certificate_no == "IDM0001"
-    assert res[0].evidence_url is None
+    assert res[0].evidence_url == "https://bpjph.halal.go.id/cari/sertifikat?no_regis=IDM0001"
     assert res[0].evidence is not None
-    assert res[0].evidence.status == "needs_review"
-    assert res[0].evidence.url is None
-    assert res[0].evidence.url_kind == "api_endpoint"
+    assert res[0].evidence.status == "verified"
+    assert res[0].evidence.url == res[0].evidence_url
+    assert res[0].evidence.url_kind == "public_record"
 
 
 def test_halal_record_with_invalid_url_is_needs_review():
@@ -145,7 +147,7 @@ def test_halal_without_key_skips_request():
 
     client = HalalClient(
         base_url="https://api.test",
-        api_key=None,
+        api_key="",
         retries=0,
         transport=httpx.MockTransport(handler),
     )
@@ -155,6 +157,68 @@ def test_halal_without_key_skips_request():
     assert calls == []
 
 
+def test_halal_ahmadsanusi_shape_builds_public_url():
+    def handler(request):
+        assert request.headers.get("X-API-Key") == "test-key"
+        return httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "meta": {"source": "bpjph", "cache_hit": False},
+                "data": [
+                    {
+                        "nomor_sertifikat": "ID00410012292710923",
+                        "nama_produk": "Wardah Staylock Lip Matte 16 Prune",
+                        "nama_produsen": "A&H INTERNATIONAL COSMETICS CO., LTD.",
+                        "tgl_terbit": "2026-09-05",
+                        "status": "AKTIF",
+                        "source_provider": "bpjph",
+                    }
+                ],
+            },
+        )
+
+    res = _client(handler).search("wardah")
+    assert res[0].status == "verified"
+    assert res[0].certificate_no == "ID00410012292710923"
+    assert res[0].brand == "A&H INTERNATIONAL COSMETICS CO., LTD."
+    assert res[0].evidence_url == (
+        "https://bpjph.halal.go.id/cari/sertifikat?no_regis=ID00410012292710923"
+    )
+
+
+def test_bpom_ahmadsanusi_shape_normalizes_fields():
+    def handler(request):
+        assert request.headers.get("X-API-Key") == "test-key"
+        return httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "meta": {"source": "cekbpom.pom.go.id"},
+                "data": [
+                    {
+                        "nomor_registrasi": "NA18260301358",
+                        "nama_produk": "W Skin Mimic Foundation Tint 11C Pink Fair",
+                        "merek": "WARDAH",
+                        "nama_produsen": "PARAGON TECHNOLOGY AND INNOVATION, PT",
+                        "kategori": "Kosmetika",
+                        "tgl_terbit": "2026-11-03",
+                        "tgl_kadaluwarsa": "2029-11-02",
+                        "status": "Berlaku",
+                    }
+                ],
+            },
+        )
+
+    items = _client(handler).search_bpom("wardah")
+    assert items[0]["notification_no"] == "NA18260301358"
+    assert items[0]["nama_produk"] == "W Skin Mimic Foundation Tint 11C Pink Fair"
+    assert items[0]["merk"] == "WARDAH"
+    assert items[0]["pendaftar"] == "PARAGON TECHNOLOGY AND INNOVATION, PT"
+    assert items[0]["valid_until"] == "2029-11-02"
+    assert items[0]["url"] == "https://cekbpom.pom.go.id/all-produk?keyword=NA18260301358"
+
+
 def test_bpom_401_is_unknown():
     def handler(request):
         return httpx.Response(401, json={"error": "unauthorized"})
@@ -162,6 +226,45 @@ def test_bpom_401_is_unknown():
     items = _client(handler).search_bpom("wardah")
     assert items[0]["status"] == "unknown"
     assert "401" in items[0]["note"]
+
+
+def test_expired_halal_and_bpom_records_need_review():
+    product = Product(name="Wardah UV Shield", brand="Wardah")
+    status, note, url = _halal_status(
+        "verified",
+        None,
+        "https://halal.example/IDM0001",
+        "product",
+        product,
+        "2000-01-01",
+    )
+    assert status == "cert_expired"
+    assert note and "sudah lewat" in note
+    assert url == "https://halal.example/IDM0001"
+
+    bpom_status, bpom_note = _bpom_review(
+        "NA123456789",
+        "https://bpom.example/NA123456789",
+        product,
+        "product",
+        "2000-01-01",
+    )
+    assert bpom_status == "needs_review"
+    assert bpom_note and "sudah lewat" in bpom_note
+
+
+def test_future_or_unparseable_valid_until_does_not_downgrade_verified_record():
+    product = Product(name="Wardah UV Shield", brand="Wardah")
+    for valid_until in ("2099-12-31", "unparseable"):
+        status, _note, _url = _halal_status(
+            "verified",
+            None,
+            "https://halal.example/IDM0001",
+            "product",
+            product,
+            valid_until,
+        )
+        assert status == "verified"
 
 
 def test_obf_timeout_returns_empty_and_records_error():

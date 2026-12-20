@@ -7,7 +7,8 @@ import io
 from rich.console import Console
 
 from agent.core import SkincareAgent
-from agent.schemas import AgentReport, ExpiryResult, HalalResult, Product
+from agent.schemas import AgentReport, ExpiryResult, HalalResult, IngredientAnalysis, Product
+from agent.tools.expiry import is_expired
 from agent.tools.entities import extract_entities
 from tests.fakes import FakeHalal, FakeIngredients, FakeOBF
 
@@ -92,6 +93,31 @@ def test_no_product_is_insufficient_data():
     )
     verdict = agent._build_single_verdict(report)
     assert verdict["overall_risk"] == "insufficient_data"
+
+
+def test_unknown_ingredients_are_not_marked_verified():
+    agent = _agent()
+    report = AgentReport(
+        query="cek kandungan wardah",
+        intents=["check_product", "check_ingredients"],
+        product=_product(),
+        ingredients=[IngredientAnalysis(name="Unknown INCI", source="unknown")],
+    )
+
+    verdict = agent._build_single_verdict(report)
+
+    assert verdict["overall_risk"] == "unknown"
+    assert verdict["critical_unknown"] == ["ingredients"]
+    assert verdict["claims"][-1]["status"] == "insufficient_data"
+
+
+def test_is_expired_handles_known_and_unknown_dates():
+    now = __import__("datetime").datetime(2026, 12, 20)
+
+    assert is_expired("2000-01-01", now) is True
+    assert is_expired("2099-12-31", now) is False
+    assert is_expired("2026-11", now) is True
+    assert is_expired("not-a-date", now) is None
 
 
 def test_generic_query_does_not_resolve_to_unrelated_product():
