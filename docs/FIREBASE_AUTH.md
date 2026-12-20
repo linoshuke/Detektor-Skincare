@@ -18,6 +18,10 @@ Di Firebase Console, aktifkan **Authentication → Sign-in method → Email/Pass
 Tambahkan `localhost` dan domain deploy di **Authentication → Settings → Authorized
 domains**. URL reset password juga harus memakai domain yang diizinkan.
 
+Pendaftaran mengirim email verifikasi lalu langsung sign out. User harus membuka link
+verifikasi dan masuk kembali sebelum dapat memakai API karena backend secara default
+mewajibkan email terverifikasi (`AUTH_REQUIRE_VERIFIED_EMAIL=true`).
+
 ## API backend
 
 Backend menerima `Authorization: Bearer <Firebase ID token>` lalu memverifikasi token
@@ -35,8 +39,10 @@ Alternatif deployment: simpan seluruh JSON service account di secret manager lal
 atau nilai secret.
 
 `FIREBASE_CHECK_REVOKED=true` melakukan pemeriksaan revocation tambahan. Aktifkan hanya
-jika kebijakan keamanan memerlukannya karena menambah validasi jaringan. Set
-`AUTH_REQUIRE_VERIFIED_EMAIL=true` bila akun yang belum verifikasi email harus ditolak.
+jika kebijakan keamanan memerlukannya karena menambah validasi jaringan per request.
+Dengan default `false`, token yang dicabut atau akun yang dinonaktifkan tetap berlaku
+sampai ID token kedaluwarsa (maksimal ~1 jam). `AUTH_REQUIRE_VERIFIED_EMAIL` default
+`true`; akun yang belum memverifikasi email ditolak dengan `403`.
 
 ## Admin
 

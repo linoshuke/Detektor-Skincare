@@ -77,7 +77,7 @@ Respons daftar:
 
 Upload OCR dibatasi 8 MB, 20 megapiksel, dan 20 detik secara default. File disimpan sebagai JPEG baru tanpa EXIF di `OCR_UPLOAD_DIR`; API tidak menyajikan file gambar kembali. Hasil OCR wajib ditampilkan untuk koreksi user sebelum dijadikan bahan analisis.
 
-Rate limit (DB-backed via `rate_limit_buckets`): general 120/menit; run 6/menit, 30/jam, 100/hari; admin LLM 20/menit. `429` menyertakan header `Retry-After`. Limit inflight (2/user, 16 global) masih per-process.
+Rate limit (DB-backed via `rate_limit_buckets`): general 120/menit; run 6/menit, 30/jam, 100/hari per user plus bucket global 60/menit untuk semua user; admin LLM 20/menit. `429` menyertakan header `Retry-After`. Limit inflight (2/user, 16 global) masih per-process.
 
 ## CLI
 

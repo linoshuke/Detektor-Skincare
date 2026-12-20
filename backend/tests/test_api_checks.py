@@ -2,6 +2,7 @@
 
 import os
 import tempfile
+import uuid
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -209,3 +210,72 @@ def test_ocr_scan_correct_then_create_check(monkeypatch):
     check = client.post(f"/api/v1/checks/ocr-scans/{scan_id}/checks")
     assert check.status_code == 200
     assert check.json()["status"] in {"completed", "needs_clarification"}
+
+
+def test_cross_user_access_returns_404(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(
+                query=query,
+                intents=["check_halal"],
+                entities={"brand": "wardah"},
+                hitl=HitlEvent(
+                    status="pending",
+                    candidates=[HitlCandidate(index=1, name="Wardah A", brand="Wardah", barcode="111")],
+                    note="ambiguous",
+                ),
+                verdict={"overall_risk": "insufficient_data"},
+            )
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    monkeypatch.setattr(
+        "app.services.checks.scan_upload",
+        lambda raw, settings: {
+            "id": uuid.uuid4(),
+            "storage_path": "ignored.jpg",
+            "media_type": "image/jpeg",
+            "sha256": "a" * 64,
+            "ocr_text": "Wardah label",
+            "extracted": {"brand": "wardah", "product_name": "UV Shield"},
+        },
+    )
+    client = _make_client(monkeypatch)
+
+    check = client.post("/api/v1/checks", json={"query": "cek wardah"})
+    assert check.status_code == 200
+    check_id = check.json()["id"]
+    assert check.json()["status"] == "pending_hitl"
+
+    scan = client.post(
+        "/api/v1/checks/ocr-scans",
+        files={"image": ("label.jpg", b"not-read-by-fake", "image/jpeg")},
+    )
+    assert scan.status_code == 200
+    scan_id = scan.json()["id"]
+
+    client.app.dependency_overrides[get_current_user] = lambda: AuthUser(
+        uid="other-user", is_admin=False, claims={}
+    )
+    assert client.get(f"/api/v1/checks/{check_id}").status_code == 404
+    assert client.get(f"/api/v1/checks/{check_id}/events").status_code == 404
+    assert (
+        client.post(
+            f"/api/v1/checks/{check_id}/select-candidate",
+            json={"selected_barcode": "111"},
+        ).status_code
+        == 404
+    )
+    assert (
+        client.patch(
+            f"/api/v1/checks/ocr-scans/{scan_id}",
+            json={"product_name": "Other"},
+        ).status_code
+        == 404
+    )
+    assert client.post(f"/api/v1/checks/ocr-scans/{scan_id}/checks").status_code == 404

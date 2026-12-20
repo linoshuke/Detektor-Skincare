@@ -88,3 +88,39 @@ def test_rate_limit_returns_429(monkeypatch):
     assert limited.status_code == 429
     assert "Retry-After" in limited.headers
     get_settings.cache_clear()  # type: ignore[attr-defined]
+
+
+def test_run_global_limit_blocks_second_user(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(
+                query=query,
+                intents=["check_halal"],
+                entities={},
+                verdict={"overall_risk": "unknown"},
+            )
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    monkeypatch.setenv("RATE_LIMIT_RUN_GLOBAL_PER_MINUTE", "1")
+    monkeypatch.setenv("RATE_LIMIT_RUN_PER_MINUTE", "10")
+    monkeypatch.setenv("RATE_LIMIT_RUN_PER_HOUR", "100")
+    monkeypatch.setenv("RATE_LIMIT_RUN_PER_DAY", "100")
+    monkeypatch.setenv("RATE_LIMIT_GENERAL_PER_MINUTE", "100")
+    get_settings.cache_clear()  # type: ignore[attr-defined]
+
+    client = _make_client(monkeypatch, user=AuthUser(uid="u-a"))
+    first = client.post("/api/v1/checks", json={"query": "cek wardah"})
+    assert first.status_code == 200
+    assert first.json()["status"] == "completed"
+
+    client.app.dependency_overrides[get_current_user] = lambda: AuthUser(uid="u-b")
+    second = client.post("/api/v1/checks", json={"query": "cek wardah"})
+    assert second.status_code == 429
+    assert "Retry-After" in second.headers
+    get_settings.cache_clear()  # type: ignore[attr-defined]

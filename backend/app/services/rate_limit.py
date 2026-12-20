@@ -124,18 +124,26 @@ def check_and_increment(
 def enforce_api_limits(db: Session, *, subject: str, scope: str) -> None:
     cleanup_old_buckets(db)
     settings = get_settings()
-    rules = [RateLimitRule("general_per_minute", settings.rate_limit_general_per_minute, 60)]
+    rules: list[tuple[str, RateLimitRule]] = [
+        (subject, RateLimitRule("general_per_minute", settings.rate_limit_general_per_minute, 60))
+    ]
     if scope == "run":
         rules.extend(
             [
-                RateLimitRule("run_per_minute", settings.rate_limit_run_per_minute, 60),
-                RateLimitRule("run_per_hour", settings.rate_limit_run_per_hour, 3600),
-                RateLimitRule("run_per_day", settings.rate_limit_run_per_day, 86400),
+                (subject, RateLimitRule("run_per_minute", settings.rate_limit_run_per_minute, 60)),
+                (subject, RateLimitRule("run_per_hour", settings.rate_limit_run_per_hour, 3600)),
+                (subject, RateLimitRule("run_per_day", settings.rate_limit_run_per_day, 86400)),
+                (
+                    "global",
+                    RateLimitRule(
+                        "run_global_per_minute", settings.rate_limit_run_global_per_minute, 60
+                    ),
+                ),
             ]
         )
     # Wrap all rule checks in a single savepoint so a rejection on run_per_minute
-    # rolls back the general_per_minute increment from this request.
+    # rolls back earlier increments from this request.
     with db.begin_nested():
-        for rule in rules:
-            check_and_increment(db, subject=subject, rule=rule, commit=False)
+        for rule_subject, rule in rules:
+            check_and_increment(db, subject=rule_subject, rule=rule, commit=False)
     db.commit()

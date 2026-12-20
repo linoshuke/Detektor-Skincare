@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import logging
+import os
 import threading
 from dataclasses import dataclass
 from typing import Any
@@ -9,6 +11,8 @@ from typing import Any
 from fastapi import Depends, Header, HTTPException
 
 from app.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -26,6 +30,13 @@ _FIREBASE_INIT_LOCK = threading.Lock()
 def _is_admin_claims(claims: dict[str, Any] | None) -> bool:
     claims = claims or {}
     return bool(claims.get("admin") is True or claims.get("role") == "admin")
+
+
+def _export_firebase_emulator_host(settings) -> None:
+    """Propagate the .env emulator setting to the Admin SDK (development only)."""
+    host = settings.firebase_auth_emulator_host.strip() if settings.firebase_auth_emulator_host else ""
+    if settings.is_dev() and host:
+        os.environ["FIREBASE_AUTH_EMULATOR_HOST"] = host
 
 
 def _firebase_credential(raw: str, credentials):
@@ -53,28 +64,44 @@ def _verify_firebase_token(token: str) -> AuthUser:
             return AuthUser(uid=f"local:{uid}", is_admin=False, claims={"local": True})
         raise HTTPException(status_code=500, detail="Firebase auth is not configured")
 
+    _export_firebase_emulator_host(settings)
+
     try:
         import firebase_admin
         from firebase_admin import auth as firebase_auth
         from firebase_admin import credentials
     except Exception as exc:  # pragma: no cover - depends on env
-        raise HTTPException(status_code=500, detail=f"Firebase admin SDK unavailable: {exc}") from exc
+        logger.exception("Firebase Admin SDK import failed")
+        raise HTTPException(status_code=503, detail="Authentication service unavailable") from exc
 
     options = {"projectId": settings.firebase_project_id} if settings.firebase_project_id else None
     with _FIREBASE_INIT_LOCK:
         try:
-            firebase_admin.get_app()
-        except ValueError:
-            raw = "" if settings.firebase_auth_emulator_host else (
-                settings.firebase_service_account_json or settings.google_application_credentials
-            )
-            cred = _firebase_credential(raw, credentials) if raw else None
-            firebase_admin.initialize_app(cred, options)
+            try:
+                firebase_admin.get_app()
+            except ValueError:
+                raw = "" if settings.firebase_auth_emulator_host else (
+                    settings.firebase_service_account_json or settings.google_application_credentials
+                )
+                cred = _firebase_credential(raw, credentials) if raw else None
+                firebase_admin.initialize_app(cred, options)
+        except Exception as exc:
+            logger.exception("Firebase Admin SDK initialization failed")
+            raise HTTPException(status_code=503, detail="Authentication service unavailable") from exc
 
     try:
         decoded = firebase_auth.verify_id_token(token, check_revoked=settings.firebase_check_revoked)
-    except Exception as exc:
+    except (
+        firebase_auth.InvalidIdTokenError,
+        firebase_auth.ExpiredIdTokenError,
+        firebase_auth.RevokedIdTokenError,
+        firebase_auth.UserDisabledError,
+        ValueError,
+    ) as exc:
         raise HTTPException(status_code=401, detail="Invalid or expired Firebase token") from exc
+    except Exception as exc:
+        logger.exception("Firebase token verification failed")
+        raise HTTPException(status_code=503, detail="Authentication service unavailable") from exc
 
     uid = str(decoded.get("uid") or decoded.get("sub") or "")
     if not uid:

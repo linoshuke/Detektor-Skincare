@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
@@ -57,7 +58,12 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     },
     async register(email, password) {
       if (!firebaseAuth) throw new Error('Pendaftaran Firebase tidak aktif pada mode development.')
-      await createUserWithEmailAndPassword(firebaseAuth, email, password)
+      const credential = await createUserWithEmailAndPassword(firebaseAuth, email, password)
+      try {
+        await sendEmailVerification(credential.user)
+      } finally {
+        await signOut(firebaseAuth)
+      }
     },
     async resetPassword(email) {
       if (!firebaseAuth) throw new Error('Reset kata sandi Firebase tidak aktif pada mode development.')

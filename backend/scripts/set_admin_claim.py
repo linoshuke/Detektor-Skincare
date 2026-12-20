@@ -11,17 +11,18 @@ import argparse
 import firebase_admin
 from firebase_admin import auth, credentials
 
-from app.auth import _firebase_credential
+from app.auth import _export_firebase_emulator_host, _firebase_credential
 from app.config import get_settings
 
 
 def _initialize() -> None:
+    settings = get_settings()
+    _export_firebase_emulator_host(settings)
     try:
         firebase_admin.get_app()
         return
     except ValueError:
         pass
-    settings = get_settings()
     if not settings.firebase_project_id:
         raise RuntimeError("FIREBASE_PROJECT_ID is required")
     if settings.firebase_auth_emulator_host:

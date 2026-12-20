@@ -1,24 +1,25 @@
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { authErrorMessage } from '../lib/authErrors'
 
 export default function RegisterPage() {
   const { status, register } = useAuth()
-  const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  if (status === 'authenticated') return <Navigate to="/" replace />
+  if (status === 'authenticated' && !busy && !notice) return <Navigate to="/" replace />
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     setBusy(true)
     setError(null)
+    setNotice(null)
     try {
       await register(String(form.get('email') || ''), String(form.get('password') || ''))
-      navigate('/', { replace: true })
+      setNotice('Akun dibuat. Cek email untuk verifikasi, lalu masuk.')
     } catch (cause) {
       setError(authErrorMessage(cause))
     } finally {
@@ -31,6 +32,7 @@ export default function RegisterPage() {
       <form className="auth-card" onSubmit={submit} aria-labelledby="register-title">
         <h1 id="register-title">Buat akun</h1>
         {error && <p role="alert" className="auth-error">{error}</p>}
+        {notice && <p role="status" className="auth-success">{notice}</p>}
         <label htmlFor="register-email">Email</label>
         <input id="register-email" name="email" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required enterKeyHint="next" />
         <label htmlFor="register-password">Kata sandi</label>

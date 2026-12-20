@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,7 +15,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from agent.cache import hash_cache_key, make_cache_key
-from app.auth import _verify_firebase_token
+from app.auth import _export_firebase_emulator_host, _is_admin_claims, _verify_firebase_token
 from app.config import Settings, get_settings
 from app.db.base import Base
 from app.db.models import Check, CheckEvent, ExternalCache, RateLimitBucket
@@ -300,3 +301,265 @@ def test_cors_allows_ocr_correction_and_exposes_retry_after():
     assert "PATCH" in response.headers["access-control-allow-methods"]
     actual = client.get("/healthz", headers={"Origin": "http://localhost:5173"})
     assert actual.headers["access-control-expose-headers"] == "Retry-After"
+
+
+def test_auth_header_parsing(monkeypatch):
+    monkeypatch.setenv("AUTH_REQUIRED", "true")
+    get_settings.cache_clear()
+    try:
+        for header in (None, "Basic abc", "Bearer", "Bearer   "):
+            with pytest.raises(HTTPException) as err:
+                get_current_user(authorization=header)
+            assert err.value.status_code == 401
+
+        monkeypatch.setattr(
+            "app.auth._verify_firebase_token",
+            lambda token: AuthUser(uid="u1", claims={"token": token}),
+        )
+        user = get_current_user(authorization="bearer   token-123")
+        assert user.uid == "u1"
+        assert user.claims == {"token": "token-123"}
+    finally:
+        get_settings.cache_clear()
+
+
+def test_admin_claims_parsing():
+    assert _is_admin_claims({"admin": True})
+    assert _is_admin_claims({"role": "admin"})
+    assert not _is_admin_claims({"admin": "true"})
+    assert not _is_admin_claims({"admin": False, "role": "user"})
+    assert not _is_admin_claims({})
+    assert not _is_admin_claims(None)
+
+
+def test_emulator_host_settings_exported_for_sdk(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("FIREBASE_AUTH_EMULATOR_HOST", raising=False)
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
+    get_settings.cache_clear()
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "ENVIRONMENT=dev\n"
+        "FIREBASE_PROJECT_ID=demo-project\n"
+        "FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099\n",
+        encoding="utf-8",
+    )
+    try:
+        settings = Settings(_env_file=env_file)
+        settings.validate_security()
+        from firebase_admin import _auth_utils
+
+        assert settings.firebase_auth_emulator_host == "127.0.0.1:9099"
+        assert "FIREBASE_AUTH_EMULATOR_HOST" not in os.environ
+        assert _auth_utils.is_emulated() is False
+        _export_firebase_emulator_host(settings)
+        assert os.environ["FIREBASE_AUTH_EMULATOR_HOST"] == "127.0.0.1:9099"
+        assert _auth_utils.is_emulated() is True
+    finally:
+        os.environ.pop("FIREBASE_AUTH_EMULATOR_HOST", None)
+        get_settings.cache_clear()
+
+
+def test_verify_token_exports_emulator_host_before_sdk(monkeypatch):
+    import firebase_admin
+    from firebase_admin import auth as firebase_auth
+
+    monkeypatch.delenv("FIREBASE_AUTH_EMULATOR_HOST", raising=False)
+    settings = Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_project_id="demo-project",
+        firebase_auth_emulator_host="127.0.0.1:9999",
+        auth_require_verified_email=False,
+    )
+    monkeypatch.setattr("app.auth.get_settings", lambda: settings)
+    monkeypatch.setattr(firebase_admin, "get_app", lambda: object())
+
+    def fake_verify(token, check_revoked=False):
+        assert os.environ.get("FIREBASE_AUTH_EMULATOR_HOST") == "127.0.0.1:9999"
+        assert token == "emulator-token"
+        return {"uid": "emu-user", "email": "emu@example.com", "email_verified": True}
+
+    monkeypatch.setattr(firebase_auth, "verify_id_token", fake_verify)
+    try:
+        user = _verify_firebase_token("emulator-token")
+        assert user.uid == "emu-user"
+        assert user.email == "emu@example.com"
+        assert user.email_verified is True
+    finally:
+        os.environ.pop("FIREBASE_AUTH_EMULATOR_HOST", None)
+
+
+def test_dev_emulator_requires_project_id_and_host_port():
+    missing_project = Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_auth_emulator_host="127.0.0.1:9099",
+    )
+    with pytest.raises(RuntimeError, match="FIREBASE_PROJECT_ID"):
+        missing_project.validate_security()
+
+    bad_host = Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_project_id="demo-project",
+        firebase_auth_emulator_host="http://127.0.0.1:9099",
+    )
+    with pytest.raises(RuntimeError, match="host:port"):
+        bad_host.validate_security()
+
+    Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_project_id="demo-project",
+        firebase_auth_emulator_host="127.0.0.1:9099",
+    ).validate_security()
+
+
+def test_validate_security_checks_credential_sources(tmp_path: Path):
+    missing = Settings(
+        _env_file=None,
+        environment="dev",
+        google_application_credentials=str(tmp_path / "missing.json"),
+    )
+    with pytest.raises(RuntimeError, match="GOOGLE_APPLICATION_CREDENTIALS"):
+        missing.validate_security()
+
+    broken = tmp_path / "broken.json"
+    broken.write_text("{not-json", encoding="utf-8")
+    invalid_json = Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_service_account_json=str(broken),
+    )
+    with pytest.raises(RuntimeError, match="FIREBASE_SERVICE_ACCOUNT_JSON"):
+        invalid_json.validate_security()
+
+    inline_bad = Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_service_account_json="{not-json",
+    )
+    with pytest.raises(RuntimeError, match="FIREBASE_SERVICE_ACCOUNT_JSON"):
+        inline_bad.validate_security()
+
+    array_file = tmp_path / "array.json"
+    array_file.write_text("[]", encoding="utf-8")
+    not_object = Settings(
+        _env_file=None,
+        environment="dev",
+        firebase_service_account_json=str(array_file),
+    )
+    with pytest.raises(RuntimeError, match="JSON object"):
+        not_object.validate_security()
+
+    valid_file = tmp_path / "service-account.json"
+    valid_file.write_text(
+        json.dumps({"type": "service_account", "project_id": "demo"}),
+        encoding="utf-8",
+    )
+    valid = Settings(
+        _env_file=None,
+        environment="production",
+        firebase_project_id="demo-project",
+        google_application_credentials=str(valid_file),
+    )
+    valid.validate_security()
+
+
+def test_production_rejects_wildcard_cors_origin():
+    with_wildcard = Settings(
+        _env_file=None,
+        environment="production",
+        firebase_project_id="real-skincare",
+        cors_origins="*",
+    )
+    with pytest.raises(RuntimeError, match="CORS_ORIGINS"):
+        with_wildcard.validate_security()
+
+    explicit = Settings(
+        _env_file=None,
+        environment="production",
+        firebase_project_id="real-skincare",
+        cors_origins="https://app.example.com",
+    )
+    explicit.validate_security()
+
+
+def test_verified_email_required_by_default():
+    assert Settings.model_fields["auth_require_verified_email"].default is True
+    assert Settings.model_fields["firebase_check_revoked"].default is False
+
+
+def test_firebase_init_error_returns_503_without_leaking_details(monkeypatch):
+    import firebase_admin
+
+    monkeypatch.setenv("ENVIRONMENT", "dev")
+    monkeypatch.setenv("FIREBASE_PROJECT_ID", "test-project")
+    monkeypatch.delenv("FIREBASE_AUTH_EMULATOR_HOST", raising=False)
+    monkeypatch.delenv("FIREBASE_SERVICE_ACCOUNT_JSON", raising=False)
+    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
+    get_settings.cache_clear()
+
+    def fail_get_app():
+        raise ValueError("no app")
+
+    def fail_initialize(*args, **kwargs):
+        raise RuntimeError("secret-path")
+
+    monkeypatch.setattr(firebase_admin, "get_app", fail_get_app)
+    monkeypatch.setattr(firebase_admin, "initialize_app", fail_initialize)
+    try:
+        app = create_app()
+        response = TestClient(app).get(
+            "/api/v1/me", headers={"Authorization": "Bearer token"}
+        )
+        assert response.status_code == 503
+        assert response.json()["detail"] == "Authentication service unavailable"
+        assert "secret-path" not in response.text
+    finally:
+        get_settings.cache_clear()
+
+
+def test_firebase_verify_errors_map_to_401_or_503(monkeypatch):
+    import firebase_admin
+    from firebase_admin import auth as firebase_auth
+
+    monkeypatch.setenv("ENVIRONMENT", "dev")
+    monkeypatch.setenv("FIREBASE_PROJECT_ID", "test-project")
+    monkeypatch.delenv("FIREBASE_AUTH_EMULATOR_HOST", raising=False)
+    get_settings.cache_clear()
+    monkeypatch.setattr(firebase_admin, "get_app", lambda: object())
+    try:
+        token_errors = (
+            firebase_auth.InvalidIdTokenError("bad"),
+            firebase_auth.ExpiredIdTokenError("expired", None),
+            firebase_auth.RevokedIdTokenError("revoked"),
+            firebase_auth.UserDisabledError("disabled"),
+            ValueError("bad token"),
+        )
+        for exc in token_errors:
+            def _raise_token(*args, _exc=exc, **kwargs):
+                raise _exc
+
+            monkeypatch.setattr(firebase_auth, "verify_id_token", _raise_token)
+            with pytest.raises(HTTPException) as err:
+                _verify_firebase_token("token")
+            assert err.value.status_code == 401
+            assert err.value.detail == "Invalid or expired Firebase token"
+
+        service_errors = (
+            firebase_auth.CertificateFetchError("fetch failed", None),
+            RuntimeError("secret-dsn"),
+        )
+        for exc in service_errors:
+            def _raise_service(*args, _exc=exc, **kwargs):
+                raise _exc
+
+            monkeypatch.setattr(firebase_auth, "verify_id_token", _raise_service)
+            with pytest.raises(HTTPException) as err:
+                _verify_firebase_token("token")
+            assert err.value.status_code == 503
+            assert err.value.detail == "Authentication service unavailable"
+            assert "secret" not in err.value.detail
+    finally:
+        get_settings.cache_clear()

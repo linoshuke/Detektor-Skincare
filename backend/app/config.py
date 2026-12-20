@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -8,6 +9,28 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+
+
+def _validate_credential_source(field_name: str, raw: str) -> None:
+    value = raw.strip()
+    if not value:
+        return
+    if value.startswith("{"):
+        source = value
+    else:
+        path = Path(value)
+        if not path.is_file():
+            raise RuntimeError(f"{field_name} credentials file does not exist")
+        try:
+            source = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise RuntimeError(f"{field_name} credentials file is not readable") from exc
+    try:
+        parsed = json.loads(source)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"{field_name} is not valid JSON") from exc
+    if not isinstance(parsed, dict):
+        raise RuntimeError(f"{field_name} must contain a JSON object")
 
 
 class Settings(BaseSettings):
@@ -49,7 +72,7 @@ class Settings(BaseSettings):
     google_application_credentials: str = ""
     firebase_auth_emulator_host: str = ""
     firebase_check_revoked: bool = False
-    auth_require_verified_email: bool = False
+    auth_require_verified_email: bool = True
     auth_required: bool = True
     allow_dev_auth: bool = False
 
@@ -67,6 +90,7 @@ class Settings(BaseSettings):
     rate_limit_run_per_minute: int = 6
     rate_limit_run_per_hour: int = 30
     rate_limit_run_per_day: int = 100
+    rate_limit_run_global_per_minute: int = 60
     rate_limit_admin_llm_per_minute: int = 20
 
     # CORS
@@ -80,7 +104,23 @@ class Settings(BaseSettings):
 
     def validate_security(self) -> None:
         """Fail fast on auth settings that would silently open production."""
+        _validate_credential_source("FIREBASE_SERVICE_ACCOUNT_JSON", self.firebase_service_account_json)
+        _validate_credential_source("GOOGLE_APPLICATION_CREDENTIALS", self.google_application_credentials)
         if self.is_dev():
+            if self.firebase_auth_emulator_host:
+                if not self.firebase_project_id:
+                    raise RuntimeError("FIREBASE_PROJECT_ID is required when FIREBASE_AUTH_EMULATOR_HOST is set")
+                host = self.firebase_auth_emulator_host.strip()
+                hostname, sep, port = host.rpartition(":")
+                if (
+                    "://" in host
+                    or any(ch.isspace() for ch in host)
+                    or not sep
+                    or not hostname
+                    or not port.isdigit()
+                    or not 1 <= int(port) <= 65535
+                ):
+                    raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST must be a host:port value")
             return
         if not self.auth_required:
             raise RuntimeError("AUTH_REQUIRED=false is only allowed in dev/local/test")
@@ -88,6 +128,8 @@ class Settings(BaseSettings):
             raise RuntimeError("ALLOW_DEV_AUTH=true is only allowed in dev/local/test")
         if self.firebase_auth_emulator_host:
             raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST is only allowed in dev/local/test")
+        if "*" in self.cors_origin_list():
+            raise RuntimeError("CORS_ORIGINS wildcard is not allowed outside dev/local/test")
         if not (
             self.firebase_project_id
             or self.firebase_service_account_json
