@@ -1,0 +1,1095 @@
+{
+  "run_id": "detektor-skincare_c682",
+  "run_name": "detektor-skincare_c682",
+  "start_time": "2026-12-21T08:49:05.875330+00:00",
+  "end_time": null,
+  "status": "running",
+  "auth_mode": "api_key",
+  "targets_info": [
+    {
+      "type": "local_code",
+      "details": {
+        "target_path": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\opencode\\pentest-target\\detektor-skincare",
+        "workspace_subdir": "detektor-skincare"
+      },
+      "original": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\opencode\\pentest-target\\detektor-skincare"
+    }
+  ],
+  "llm_usage": {
+    "requests": 40,
+    "input_tokens": 1481298,
+    "input_tokens_details": [
+      {
+        "cache_write_tokens": 0,
+        "cached_tokens": 1252931
+      }
+    ],
+    "output_tokens": 2664,
+    "output_tokens_details": [
+      {
+        "reasoning_tokens": 470
+      }
+    ],
+    "total_tokens": 1483962,
+    "request_usage_entries": [
+      {
+        "input_tokens": 69632,
+        "output_tokens": 655,
+        "total_tokens": 70287,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 71816,
+        "output_tokens": 74,
+        "total_tokens": 71890,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 65314
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 71992,
+        "output_tokens": 77,
+        "total_tokens": 72069,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 69387
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 72347,
+        "output_tokens": 62,
+        "total_tokens": 72409,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 69378
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 72617,
+        "output_tokens": 87,
+        "total_tokens": 72704,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 69370
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 73767,
+        "output_tokens": 25,
+        "total_tokens": 73792,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 69364
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 81133,
+        "output_tokens": 101,
+        "total_tokens": 81234,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 73461
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 81279,
+        "output_tokens": 36,
+        "total_tokens": 81315,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 77534
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 82742,
+        "output_tokens": 36,
+        "total_tokens": 82778,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 77529
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 84469,
+        "output_tokens": 38,
+        "total_tokens": 84507,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 81606
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 87240,
+        "output_tokens": 38,
+        "total_tokens": 87278,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 81607
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 91806,
+        "output_tokens": 38,
+        "total_tokens": 91844,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 85694
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 92710,
+        "output_tokens": 58,
+        "total_tokens": 92768,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 89769
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 100181,
+        "output_tokens": 277,
+        "total_tokens": 100458,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 69409
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 100534,
+        "output_tokens": 281,
+        "total_tokens": 100815,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 97985
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 72774,
+        "output_tokens": 527,
+        "total_tokens": 73301,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 24500
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 470
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 73450,
+        "output_tokens": 25,
+        "total_tokens": 73475,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 61254
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 100809,
+        "output_tokens": 229,
+        "total_tokens": 101038,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 89770
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    ],
+    "cost": 0.18482205,
+    "observed_cost": 0.18482205,
+    "providers": {},
+    "agents": [
+      {
+        "requests": 2,
+        "input_tokens": 72774,
+        "input_tokens_details": [
+          {
+            "cache_write_tokens": 0,
+            "cached_tokens": 24500
+          }
+        ],
+        "output_tokens": 527,
+        "output_tokens_details": [
+          {
+            "reasoning_tokens": 470
+          }
+        ],
+        "total_tokens": 73301,
+        "request_usage_entries": [
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 72774,
+            "output_tokens": 527,
+            "total_tokens": 73301,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 24500
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 470
+            }
+          }
+        ],
+        "agent_id": "57e08bb9",
+        "agent_name": "Auth & Authz Specialist",
+        "model": "gemini/gemini-3-flash-preview",
+        "cost": 0.026943,
+        "estimated_cost": 0.026943
+      },
+      {
+        "requests": 6,
+        "input_tokens": 73450,
+        "input_tokens_details": [
+          {
+            "cache_write_tokens": 0,
+            "cached_tokens": 61254
+          }
+        ],
+        "output_tokens": 25,
+        "output_tokens_details": [
+          {
+            "reasoning_tokens": 0
+          }
+        ],
+        "total_tokens": 73475,
+        "request_usage_entries": [
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 73450,
+            "output_tokens": 25,
+            "total_tokens": 73475,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 61254
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        ],
+        "agent_id": "b42548a1",
+        "agent_name": "SSRF & Injection Specialist",
+        "model": "gemini/gemini-3-flash-preview",
+        "cost": 0.0092357,
+        "estimated_cost": 0.0092357
+      },
+      {
+        "requests": 32,
+        "input_tokens": 1335074,
+        "input_tokens_details": [
+          {
+            "cache_write_tokens": 0,
+            "cached_tokens": 1167177
+          }
+        ],
+        "output_tokens": 2112,
+        "output_tokens_details": [
+          {
+            "reasoning_tokens": 0
+          }
+        ],
+        "total_tokens": 1337186,
+        "request_usage_entries": [
+          {
+            "input_tokens": 69632,
+            "output_tokens": 655,
+            "total_tokens": 70287,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 71816,
+            "output_tokens": 74,
+            "total_tokens": 71890,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 65314
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 71992,
+            "output_tokens": 77,
+            "total_tokens": 72069,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 69387
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 72347,
+            "output_tokens": 62,
+            "total_tokens": 72409,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 69378
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 72617,
+            "output_tokens": 87,
+            "total_tokens": 72704,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 69370
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 73767,
+            "output_tokens": 25,
+            "total_tokens": 73792,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 69364
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 81133,
+            "output_tokens": 101,
+            "total_tokens": 81234,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 73461
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 81279,
+            "output_tokens": 36,
+            "total_tokens": 81315,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 77534
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 82742,
+            "output_tokens": 36,
+            "total_tokens": 82778,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 77529
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 84469,
+            "output_tokens": 38,
+            "total_tokens": 84507,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 81606
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 87240,
+            "output_tokens": 38,
+            "total_tokens": 87278,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 81607
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 91806,
+            "output_tokens": 38,
+            "total_tokens": 91844,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 85694
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 92710,
+            "output_tokens": 58,
+            "total_tokens": 92768,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 89769
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 100181,
+            "output_tokens": 277,
+            "total_tokens": 100458,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 69409
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 100534,
+            "output_tokens": 281,
+            "total_tokens": 100815,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 97985
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 100809,
+            "output_tokens": 229,
+            "total_tokens": 101038,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 89770
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        ],
+        "agent_id": "cd4c27e4",
+        "agent_name": "Root Agent",
+        "model": "gemini/gemini-3-flash-preview",
+        "cost": 0.14864335,
+        "estimated_cost": 0.14864335
+      }
+    ]
+  },
+  "scan_mode": "standard",
+  "instruction": "AUTHORIZATION AND SCOPE\nThis is the project owner's own local repository (a competition project called \"Detektor Skincare\"), provided as a local directory copy for a white-box penetration test. You are authorized to read all files in the target and run local, non-destructive tests inside the sandbox. Do NOT attack any external internet host: Open Beauty Facts, api.ahmadsanusi.com, Firebase/Google, and other third-party services are OUT OF SCOPE. Only assess how this codebase talks to them (e.g., SSRF, injection into outgoing URLs, secret leakage). No destructive changes; do not modify the target files except for throwaway PoC scripts kept in /tmp.\n\nWHAT THIS APP IS\n- backend/: Python FastAPI API (backend/app) + an agent pipeline (backend/agent) that looks up skincare products via Open Beauty Facts and a halal-certificate API, uses OCR (Tesseract), Firebase Authentication (Firebase Admin SDK ID-token verification), SQLAlchemy (Postgres in prod, SQLite in tests), DB-backed rate limits, admin LLM diagnostics endpoints. Entry: backend/app/main.py. API documented in backend/API.md and backend/.env.example (real .env was excluded deliberately).\n- apps/web/: React + Vite + TypeScript SPA using Firebase JS SDK (email/password auth), talks to the API with Bearer ID tokens. Entry: apps/web/src.\n- docs/: design and security notes. backend/tests/: pytest suite describing expected behavior.\n\nFOCUS AREAS (white-box, prioritize exploitable issues)\n1. Authentication/authorization: Firebase token verification in backend/app/auth.py, admin claim checks, dev-only bypasses (ALLOW_DEV_AUTH, AUTH_REQUIRED), config.validate_security fail-fast, ownership checks (IDOR) on checks, events, OCR scans, select-candidate; admin router endpoints.\n2. Input validation & injection: query/user_data/OCR correction inputs, path/URL handling, SQL construction, SSRF via OBF barcode/product search and halal API query building (backend/agent/tools/obf.py, halal.py), URL validation, header injection, log injection.\n3. File upload / OCR: backend/app/services/ocr.py and routers/checks.py (content-type trust, decompression bombs, image parsing, stored-file handling, DoS, error leakage).\n4. Rate limiting, resource exhaustion, inflight limits, concurrency races in rate_limit.py, checks.py (create-check / select-candidate state machine), quota/cache stores.\n5. Secret / sensitive data exposure: API responses (e.g. /api/v1/me claims), error messages, admin diagnostics (agent/llm/diagnostics.py, config.masked_dict()), logs, frontend bundle/env usage.\n6. Frontend: apps/web/src — XSS (dangerouslySetInnerHTML etc.), open redirects, token storage, auth gating (RequireAdmin, AdminPage), Firebase config handling, postMessage/target=_blank.\n7. CLI and API client: backend/main.py, backend/app/api_client.py (session token storage permissions, argument handling, URL handling).\n\nREPORTING\nOnly report findings you can justify with concrete code evidence (file:line, data flow, preconditions) and, where possible, a working local proof-of-concept (you can write throwaway Python/pytest scripts in /tmp and run them against the code, e.g. via FastAPI TestClient with dependency overrides, or unit-level PoCs without network). Clearly separate validated vulnerabilities from hardening notes. For each finding give: severity, affected file/endpoint, root cause, preconditions, PoC/requests, impact, and concrete remediation. Also list what you examined and what could not be tested in the sandbox.",
+  "user_instruction": "AUTHORIZATION AND SCOPE\nThis is the project owner's own local repository (a competition project called \"Detektor Skincare\"), provided as a local directory copy for a white-box penetration test. You are authorized to read all files in the target and run local, non-destructive tests inside the sandbox. Do NOT attack any external internet host: Open Beauty Facts, api.ahmadsanusi.com, Firebase/Google, and other third-party services are OUT OF SCOPE. Only assess how this codebase talks to them (e.g., SSRF, injection into outgoing URLs, secret leakage). No destructive changes; do not modify the target files except for throwaway PoC scripts kept in /tmp.\n\nWHAT THIS APP IS\n- backend/: Python FastAPI API (backend/app) + an agent pipeline (backend/agent) that looks up skincare products via Open Beauty Facts and a halal-certificate API, uses OCR (Tesseract), Firebase Authentication (Firebase Admin SDK ID-token verification), SQLAlchemy (Postgres in prod, SQLite in tests), DB-backed rate limits, admin LLM diagnostics endpoints. Entry: backend/app/main.py. API documented in backend/API.md and backend/.env.example (real .env was excluded deliberately).\n- apps/web/: React + Vite + TypeScript SPA using Firebase JS SDK (email/password auth), talks to the API with Bearer ID tokens. Entry: apps/web/src.\n- docs/: design and security notes. backend/tests/: pytest suite describing expected behavior.\n\nFOCUS AREAS (white-box, prioritize exploitable issues)\n1. Authentication/authorization: Firebase token verification in backend/app/auth.py, admin claim checks, dev-only bypasses (ALLOW_DEV_AUTH, AUTH_REQUIRED), config.validate_security fail-fast, ownership checks (IDOR) on checks, events, OCR scans, select-candidate; admin router endpoints.\n2. Input validation & injection: query/user_data/OCR correction inputs, path/URL handling, SQL construction, SSRF via OBF barcode/product search and halal API query building (backend/agent/tools/obf.py, halal.py), URL validation, header injection, log injection.\n3. File upload / OCR: backend/app/services/ocr.py and routers/checks.py (content-type trust, decompression bombs, image parsing, stored-file handling, DoS, error leakage).\n4. Rate limiting, resource exhaustion, inflight limits, concurrency races in rate_limit.py, checks.py (create-check / select-candidate state machine), quota/cache stores.\n5. Secret / sensitive data exposure: API responses (e.g. /api/v1/me claims), error messages, admin diagnostics (agent/llm/diagnostics.py, config.masked_dict()), logs, frontend bundle/env usage.\n6. Frontend: apps/web/src — XSS (dangerouslySetInnerHTML etc.), open redirects, token storage, auth gating (RequireAdmin, AdminPage), Firebase config handling, postMessage/target=_blank.\n7. CLI and API client: backend/main.py, backend/app/api_client.py (session token storage permissions, argument handling, URL handling).\n\nREPORTING\nOnly report findings you can justify with concrete code evidence (file:line, data flow, preconditions) and, where possible, a working local proof-of-concept (you can write throwaway Python/pytest scripts in /tmp and run them against the code, e.g. via FastAPI TestClient with dependency overrides, or unit-level PoCs without network). Clearly separate validated vulnerabilities from hardening notes. For each finding give: severity, affected file/endpoint, root cause, preconditions, PoC/requests, impact, and concrete remediation. Also list what you examined and what could not be tested in the sandbox.",
+  "non_interactive": true,
+  "local_sources": [
+    {
+      "source_path": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\opencode\\pentest-target\\detektor-skincare",
+      "workspace_subdir": "detektor-skincare",
+      "protect_metadata": true,
+      "read_only": false
+    }
+  ],
+  "workspace_files": [],
+  "workspace_mount": null,
+  "diff_scope": {
+    "active": false,
+    "mode": "full"
+  },
+  "scope_mode": "full",
+  "diff_base": null,
+  "skills": []
+}

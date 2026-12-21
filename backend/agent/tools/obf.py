@@ -1,7 +1,9 @@
 ﻿from __future__ import annotations
 
+import re
 import time
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 
@@ -213,7 +215,11 @@ class OBFClient:
         return results, list(getattr(self, "last_queries_tried", []))
 
     def get_by_barcode(self, barcode: str) -> Product | None:
-        url = f"{self.base_url}/api/v2/product/{barcode}.json"
+        barcode = str(barcode or "").strip()
+        if not barcode or len(barcode) > 64 or not re.fullmatch(r"[A-Za-z0-9_-]+", barcode):
+            self.last_error = "invalid barcode"
+            return None
+        url = f"{self.base_url}/api/v2/product/{quote(barcode, safe='')}.json"
         params = {
             "fields": (
                 "code,product_name,product_name_en,brands,ingredients_text,ingredients_text_en,"

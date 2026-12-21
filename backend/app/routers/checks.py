@@ -84,7 +84,7 @@ class OcrCorrectionInput(BaseModel):
 
 
 class SelectCandidateRequest(BaseModel):
-    selected_barcode: str = Field(min_length=1, max_length=64)
+    selected_barcode: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
 
 
 @router.post("")

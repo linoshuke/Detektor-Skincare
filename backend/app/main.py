@@ -19,7 +19,16 @@ async def lifespan(_app: FastAPI):
 def create_app() -> FastAPI:
     settings = get_settings()
     settings.validate_security()
-    app = FastAPI(title=settings.app_name, lifespan=lifespan)
+    docs_url = "/docs" if settings.is_dev() else None
+    redoc_url = "/redoc" if settings.is_dev() else None
+    openapi_url = "/openapi.json" if settings.is_dev() else None
+    app = FastAPI(
+        title=settings.app_name,
+        lifespan=lifespan,
+        docs_url=docs_url,
+        redoc_url=redoc_url,
+        openapi_url=openapi_url,
+    )
 
     @app.middleware("http")
     async def security_headers(request, call_next):
