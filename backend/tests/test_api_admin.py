@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -107,3 +109,46 @@ def test_admin_llm_calls_from_db(monkeypatch):
     assert len(items) == 1
     assert items[0]["model"] == "gemini-test"
     assert items[0]["total_tokens"] == 7
+
+
+def test_admin_users_lists_register_login_methods(monkeypatch):
+    page = SimpleNamespace(
+        users=[
+            SimpleNamespace(
+                uid="u1",
+                email="a@example.com",
+                provider_data=[SimpleNamespace(provider_id="password")],
+                user_metadata=SimpleNamespace(
+                    creation_timestamp=1700000000000, last_sign_in_timestamp=1700001000000
+                ),
+            ),
+            SimpleNamespace(
+                uid="u2",
+                email=None,
+                provider_data=[SimpleNamespace(provider_id="anonymous")],
+                user_metadata=SimpleNamespace(creation_timestamp=1700002000000, last_sign_in_timestamp=None),
+            ),
+        ],
+        next_page_token="next",
+    )
+    monkeypatch.setattr(
+        "app.routers.admin._ensure_firebase_app",
+        lambda settings: (None, SimpleNamespace(list_users=lambda **kw: page), None),
+    )
+    client, _ = _make_client(monkeypatch, is_admin=True)
+
+    res = client.get("/api/v1/admin/users?limit=10")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["next_page_token"] == "next"
+    assert body["items"][0]["method"] == "Email/Password"
+    assert body["items"][1]["method"] == "Anonymous"
+    assert body["items"][1]["last_sign_in_at_ms"] is None
+    assert "password_hash" not in body["items"][0]
+
+
+def test_admin_users_forbidden_for_non_admin(monkeypatch):
+    client, _ = _make_client(monkeypatch, is_admin=False)
+
+    res = client.get("/api/v1/admin/users")
+    assert res.status_code == 403

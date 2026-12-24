@@ -61,6 +61,49 @@ def test_save_upload_reports_format_and_pixel_limit(tmp_path):
         save_upload(_image_bytes(), upload_id=uuid.uuid4(), settings=settings)
 
 
+def test_save_upload_compresses_photo_to_jpeg_within_limits(tmp_path):
+    source = Image.effect_noise((3000, 2000), 100).convert("RGB")
+    raw = io.BytesIO()
+    source.save(raw, format="JPEG", quality=90)
+    settings = Settings(ocr_upload_dir=tmp_path)
+
+    saved = save_upload(raw.getvalue(), upload_id=uuid.uuid4(), settings=settings)
+
+    assert saved["media_type"] == "image/jpeg"
+    assert saved["original_bytes"] == len(raw.getvalue())
+    assert saved["stored_bytes"] == saved["path"].stat().st_size
+    assert saved["stored_bytes"] <= 1_572_864
+    assert saved["stored_bytes"] < saved["original_bytes"]
+    assert max(saved["width"], saved["height"]) <= 2048
+    with Image.open(saved["path"]) as result:
+        assert result.format == "JPEG"
+        assert result.size == (saved["width"], saved["height"])
+
+
+def test_save_upload_honors_stored_byte_cap_and_flattens_alpha_to_white(tmp_path):
+    noise = Image.effect_noise((256, 256), 100).convert("RGB")
+    raw = io.BytesIO()
+    noise.save(raw, format="PNG")
+    tight = Settings(
+        ocr_upload_dir=tmp_path,
+        ocr_max_dimension=256,
+        ocr_jpeg_quality=85,
+        ocr_max_stored_bytes=16_000,
+    )
+    saved = save_upload(raw.getvalue(), upload_id=uuid.uuid4(), settings=tight)
+    assert max(saved["width"], saved["height"]) <= 256
+    assert saved["stored_bytes"] <= 16_000
+
+    transparent = io.BytesIO()
+    Image.new("RGBA", (32, 32), (255, 0, 0, 0)).save(transparent, format="PNG")
+    flattened = save_upload(
+        transparent.getvalue(), upload_id=uuid.uuid4(), settings=Settings(ocr_upload_dir=tmp_path)
+    )
+    with Image.open(flattened["path"]) as result:
+        red, green, blue = result.getpixel((16, 16))
+        assert min(red, green, blue) > 240
+
+
 def test_extract_text_serializes_global_tesseract_command(tmp_path, monkeypatch):
     image_path = tmp_path / "label.png"
     image_path.write_bytes(_image_bytes())

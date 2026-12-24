@@ -1,13 +1,32 @@
 ﻿from __future__ import annotations
 
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 from app.auth import AuthUser, get_current_user
+from app.db.base import Base
+from app.db.session import get_db
 from app.main import create_app
 
 
-def test_me_endpoint(monkeypatch):
+def _app():
+    engine = create_engine(
+        "sqlite+pysqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+        future=True,
+    )
+    SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+    Base.metadata.create_all(bind=engine)
     app = create_app()
+    app.dependency_overrides[get_db] = lambda: SessionLocal()
+    return app
+
+
+def test_me_endpoint(monkeypatch):
+    app = _app()
     app.dependency_overrides[get_current_user] = lambda: AuthUser(
         uid="u-me", email="u@example.com", email_verified=True, is_admin=True, claims={"admin": True, "role": "admin"}
     )
@@ -19,11 +38,12 @@ def test_me_endpoint(monkeypatch):
     assert data["email"] == "u@example.com"
     assert data["email_verified"] is True
     assert data["is_admin"] is True
+    assert data["is_guest"] is False
     assert data["claims"]["admin"] is True
 
 
 def test_me_filters_non_whitelisted_claims():
-    app = create_app()
+    app = _app()
     app.dependency_overrides[get_current_user] = lambda: AuthUser(
         uid="u-me",
         email="u@example.com",

@@ -283,3 +283,107 @@ def test_cross_user_access_returns_404(monkeypatch):
         == 404
     )
     assert client.post(f"/api/v1/checks/ocr-scans/{scan_id}/checks").status_code == 404
+
+
+def test_history_source_marker_scanned_vs_searched(monkeypatch):
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(query=query, verdict={"overall_risk": "unknown"})
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    monkeypatch.setattr(
+        "app.services.checks.scan_upload",
+        lambda raw, settings: {
+            "id": uuid.uuid4(),
+            "storage_path": "ignored.jpg",
+            "media_type": "image/jpeg",
+            "sha256": "a" * 64,
+            "ocr_text": "Wardah label",
+            "extracted": {"brand": "wardah"},
+        },
+    )
+    client = _make_client(monkeypatch)
+
+    scan = client.post(
+        "/api/v1/checks/ocr-scans",
+        files={"image": ("label.jpg", b"not-read-by-fake", "image/jpeg")},
+    ).json()
+    scanned = client.post(f"/api/v1/checks/ocr-scans/{scan['id']}/checks").json()
+    searched = client.post("/api/v1/checks", json={"query": "cek wardah"}).json()
+
+    items = {item["id"]: item["source"] for item in client.get("/api/v1/checks").json()["items"]}
+    assert items[scanned["id"]] == "scanned"
+    assert items[searched["id"]] == "searched"
+    assert client.get(f"/api/v1/checks/{scanned['id']}").json()["source"] == "scanned"
+    assert client.get(f"/api/v1/checks/{searched['id']}").json()["source"] == "searched"
+
+
+def test_history_filter_halal_status(monkeypatch):
+    verdicts = {
+        "v": {"halal": "verified"},
+        "n": {"halal": "not_found"},
+        "u": {"halal": "unknown"},
+        "c": {"scope": "compare", "halal": "per_side"},
+        "e": {"overall_risk": "low"},
+    }
+
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(query=query, verdict=verdicts[query])
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    client = _make_client(monkeypatch)
+    ids = {}
+    for query in verdicts:
+        ids[query] = client.post("/api/v1/checks", json={"query": query}).json()["id"]
+
+    for status, expected in (("verified", "v"), ("not_found", "n"), ("unknown", "u")):
+        res = client.get(f"/api/v1/checks?halal_status={status}")
+        assert res.status_code == 200
+        assert [item["id"] for item in res.json()["items"]] == [ids[expected]]
+
+    assert len(client.get("/api/v1/checks").json()["items"]) == len(verdicts)
+    assert client.get("/api/v1/checks?halal_status=per_side").status_code == 422
+    assert client.get("/api/v1/checks?halal_status=bogus").status_code == 422
+
+
+def test_history_filter_pagination_and_owner_scope(monkeypatch):
+    verdicts = {"v1": {"halal": "verified"}, "v2": {"halal": "verified"}, "n": {"halal": "not_found"}}
+
+    class FakeAgent:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def evaluate(self, query, user_data=None, selected_barcode=None):
+            return AgentReport(query=query, verdict=verdicts[query])
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("app.services.checks.SkincareAgent", FakeAgent)
+    client = _make_client(monkeypatch)
+    ids = {}
+    for query in verdicts:
+        ids[query] = client.post("/api/v1/checks", json={"query": query}).json()["id"]
+
+    page1 = client.get("/api/v1/checks?halal_status=verified&limit=1&offset=0").json()
+    assert len(page1["items"]) == 1
+    assert page1["next_offset"] == 1
+    page2 = client.get("/api/v1/checks?halal_status=verified&limit=1&offset=1").json()
+    assert page2["next_offset"] is None
+    assert {page1["items"][0]["id"], page2["items"][0]["id"]} == {ids["v1"], ids["v2"]}
+
+    client.app.dependency_overrides[get_current_user] = lambda: AuthUser(uid="other-user", is_admin=False, claims={})
+    assert client.get("/api/v1/checks?halal_status=verified").json()["items"] == []

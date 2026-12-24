@@ -1,21 +1,39 @@
-import { firebaseAuth } from './firebase'
+import { signInAnonymously, signOut, type User } from 'firebase/auth'
+import { firebaseAuth, guestAuth } from './firebase'
 
-const DEV_TOKEN_KEY = 'detektor-skincare.dev-token'
+let guestSessionPromise: Promise<User> | null = null
 
-export function getDevToken() {
-  const saved = localStorage.getItem(DEV_TOKEN_KEY)
-  if (saved) return saved
-
-  const token = crypto.randomUUID()
-  localStorage.setItem(DEV_TOKEN_KEY, token)
-  return token
+export function hasGuestSession() {
+  return Boolean(guestAuth?.currentUser)
 }
 
-export function clearDevToken() {
-  localStorage.removeItem(DEV_TOKEN_KEY)
+export async function ensureGuestSession() {
+  if (!guestAuth) return null
+  if (guestAuth.currentUser) return guestAuth.currentUser
+  if (!guestSessionPromise) {
+    guestSessionPromise = signInAnonymously(guestAuth)
+      .then((credential) => credential.user)
+      .finally(() => {
+        guestSessionPromise = null
+      })
+  }
+  return guestSessionPromise
+}
+
+export async function getAuthTokenContext(forceRefresh = false) {
+  if (firebaseAuth?.currentUser) {
+    return { token: await firebaseAuth.currentUser.getIdToken(forceRefresh), isGuest: false }
+  }
+  const guest = await ensureGuestSession()
+  return { token: guest ? await guest.getIdToken(forceRefresh) : null, isGuest: Boolean(guest) }
 }
 
 export async function getAuthorizationToken(forceRefresh = false) {
-  if (firebaseAuth) return firebaseAuth.currentUser?.getIdToken(forceRefresh) ?? null
-  return getDevToken()
+  return (await getAuthTokenContext(forceRefresh)).token
+}
+
+export async function signOutGuest() {
+  if (!guestAuth?.currentUser) return
+  await signOut(guestAuth)
+  guestSessionPromise = null
 }

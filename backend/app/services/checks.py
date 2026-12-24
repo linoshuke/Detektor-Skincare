@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import io
 import threading
 import uuid
 import logging
@@ -8,9 +9,11 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException
+from rich.console import Console
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
+from agent.conversation import apply_inherited_provenance, product_from_report
 from agent.core import SkincareAgent
 from agent.schemas import AgentReport
 from agent.settings import LOGS_DIR, OBF_BASE_URL, USER_AGENT
@@ -19,8 +22,15 @@ from agent.tools.ingredients import IngredientClassifier
 from agent.tools.intent import IntentClassifier
 from agent.tools.obf import OBFClient
 from app.config import get_settings
-from app.db.models import Check, CheckEvent, OcrScan
+from app.db.models import ChatSession, Check, CheckEvent, OcrScan
+from app.services.guest_claims import ensure_guest_active
 from app.services.ocr import scan_upload
+from app.services.ocr_storage import (
+    ensure_upload_allowed,
+    get_upload_quota,
+    lock_and_check_upload,
+    maybe_cleanup_ocr_files,
+)
 from app.services.runtime_stores import api_runtime_stores
 
 logger = logging.getLogger(__name__)
@@ -125,12 +135,15 @@ def _agent() -> SkincareAgent:
         ingredients=shared["ingredients"],
         intent_clf=shared["intent_clf"],
         interactive=False,
+        # API responses carry the report; keep query text out of stdout/logs.
+        console=Console(file=io.StringIO(), force_terminal=False, color_system=None),
         save_reports=False,
         save_dir=LOGS_DIR / "runs",
     )
 
 
 def create_check(db: Session, *, query: str, user_id: str | None, user_data: dict[str, Any] | None) -> Check:
+    ensure_guest_active(db, user_id)
     check = Check(
         user_id=user_id,
         status="running",
@@ -193,6 +206,12 @@ def serialize_ocr_scan(scan: OcrScan) -> dict[str, Any]:
         "ocr_text": scan.ocr_text,
         "extracted": scan.extracted or {},
         "corrections": scan.corrections or {},
+        "image": {
+            "width": int(scan.width or 0),
+            "height": int(scan.height or 0),
+            "original_bytes": int(scan.original_bytes or 0),
+            "stored_bytes": int(scan.stored_bytes or 0),
+        },
         "created_at": scan.created_at.isoformat() if scan.created_at else None,
         "updated_at": scan.updated_at.isoformat() if scan.updated_at else None,
     }
@@ -201,12 +220,22 @@ def serialize_ocr_scan(scan: OcrScan) -> dict[str, Any]:
 def create_ocr_scan(db: Session, *, user_id: str | None, raw: bytes) -> dict[str, Any]:
     if not user_id:
         raise HTTPException(status_code=401, detail="Authentication required for image upload")
-    result = scan_upload(raw, settings=get_settings())
+    settings = get_settings()
+    maybe_cleanup_ocr_files(db)
+    ensure_upload_allowed(db, user_id=user_id, limit=settings.ocr_upload_daily_limit)
+    db.rollback()  # release read transaction before slow OCR
+    result = scan_upload(raw, settings=settings)
     scan = OcrScan(
         id=result["id"], user_id=user_id, storage_path=result["storage_path"], media_type=result["media_type"],
         sha256=result["sha256"], ocr_text=result["ocr_text"], extracted=result["extracted"], corrections={},
+        original_bytes=int(result.get("original_bytes") or 0),
+        stored_bytes=int(result.get("stored_bytes") or 0),
+        width=int(result.get("width") or 0),
+        height=int(result.get("height") or 0),
     )
     try:
+        ensure_guest_active(db, user_id)
+        lock_and_check_upload(db, user_id=user_id, limit=settings.ocr_upload_daily_limit)
         db.add(scan)
         db.commit()
         db.refresh(scan)
@@ -214,12 +243,15 @@ def create_ocr_scan(db: Session, *, user_id: str | None, raw: bytes) -> dict[str
         db.rollback()
         Path(result["storage_path"]).unlink(missing_ok=True)
         raise
-    return serialize_ocr_scan(scan)
+    data = serialize_ocr_scan(scan)
+    data["quota"] = get_upload_quota(db, user_id=user_id, limit=settings.ocr_upload_daily_limit)
+    return data
 
 
 def correct_ocr_scan(
     db: Session, *, scan_id: uuid.UUID, user_id: str | None, corrections: dict[str, Any]
 ) -> dict[str, Any]:
+    ensure_guest_active(db, user_id)
     scan = _get_ocr_scan(db, scan_id, user_id)
     scan.corrections = {**(scan.corrections or {}), **corrections}
     scan.updated_at = utcnow()
@@ -258,7 +290,11 @@ def get_check(db: Session, check_id: uuid.UUID, *, user_id: str | None = None, i
     if check is None:
         raise HTTPException(status_code=404, detail="Check not found")
     # Legacy imported rows with NULL owner are admin-only, not public.
-    if not is_admin and (check.user_id is None or check.user_id != user_id):
+    # Owned rows (including chat turns) remain private even to admins.
+    if check.user_id is None:
+        if not is_admin:
+            raise HTTPException(status_code=404, detail="Check not found")
+    elif check.user_id != user_id:
         raise HTTPException(status_code=404, detail="Check not found")
     return check
 
@@ -269,13 +305,15 @@ def list_checks(
     user_id: str | None,
     limit: int,
     offset: int,
+    halal_status: str | None = None,
 ) -> tuple[list[Check], bool]:
     """Return one user's history only; unowned legacy rows are never listed."""
+    stmt = select(Check).where(Check.user_id == user_id)
+    if halal_status is not None:
+        stmt = stmt.where(Check.verdict["halal"].as_string() == halal_status)
     rows = list(
         db.scalars(
-            select(Check)
-            .where(Check.user_id == user_id)
-            .order_by(Check.created_at.desc(), Check.id.desc())
+            stmt.order_by(Check.created_at.desc(), Check.id.desc())
             .offset(offset)
             .limit(limit + 1)
         ).all()
@@ -297,6 +335,7 @@ def select_candidate(
     user_id: str | None = None,
     is_admin: bool = False,
 ) -> Check:
+    ensure_guest_active(db, user_id)
     check = get_check(db, check_id, user_id=user_id, is_admin=is_admin)
     resumable = {"pending_hitl", "needs_clarification", "completed"}
     if check.status not in resumable:
@@ -323,6 +362,13 @@ def select_candidate(
     check.status = "running"
     check.updated_at = now
     add_event(db, check, "candidate_selected", {"selected_barcode": str(selected_barcode)})
+    if check.session_id is not None:
+        db.execute(update(ChatSession).where(ChatSession.id == check.session_id).values(updated_at=now))
+    context_product = None
+    context_check_id = check.context_check_id
+    if context_check_id is not None:
+        source = db.get(Check, context_check_id)
+        context_product = product_from_report(source.report) if source else None
     db.commit()
     db.refresh(check)
     # End the read transaction before slow external calls; otherwise the
@@ -331,8 +377,22 @@ def select_candidate(
 
     agent = _agent()
     try:
+        kwargs: dict[str, Any] = {
+            "query": check.query,
+            "user_data": check.user_data or {},
+            "selected_barcode": str(selected_barcode),
+        }
+        if context_product is not None:
+            kwargs["context_product"] = context_product
+            kwargs["context_check_id"] = str(context_check_id) if context_check_id else None
         with api_runtime_stores(db):
-            report = agent.evaluate(query=check.query, user_data=check.user_data or {}, selected_barcode=str(selected_barcode))
+            report = agent.evaluate(**kwargs)
+        if context_product is not None:
+            apply_inherited_provenance(
+                report,
+                context_check_id=str(context_check_id) if context_check_id else None,
+                product=context_product,
+            )
         # Mark HITL as selected explicitly (evaluate() re-runs deterministically).
         if report.hitl is None:
             from agent.schemas import HitlEvent
@@ -343,6 +403,10 @@ def select_candidate(
             report.hitl.selected_by = report.hitl.selected_by or "user"
         _apply_report(check, report)
         add_event(db, check, "check_resumed", {"status": check.status, "selected_barcode": str(selected_barcode)})
+        if check.session_id is not None:
+            db.execute(
+                update(ChatSession).where(ChatSession.id == check.session_id).values(updated_at=utcnow())
+            )
         db.commit()
         db.refresh(check)
         return check
@@ -352,6 +416,10 @@ def select_candidate(
         check.error = "Check evaluation failed"
         check.updated_at = utcnow()
         add_event(db, check, "check_failed", {"error": check.error, "during": "select_candidate"})
+        if check.session_id is not None:
+            db.execute(
+                update(ChatSession).where(ChatSession.id == check.session_id).values(updated_at=utcnow())
+            )
         db.commit()
         db.refresh(check)
         raise
@@ -359,11 +427,17 @@ def select_candidate(
         agent.close()
 
 
+def check_source(check: Check) -> str:
+    """OCR-origin checks carry a server-injected ocr_scan_id; all others are searched."""
+    return "scanned" if (check.user_data or {}).get("ocr_scan_id") else "searched"
+
+
 def serialize_check(check: Check, *, include_report: bool = True) -> dict[str, Any]:
     data: dict[str, Any] = {
         "id": str(check.id),
         "user_id": check.user_id,
         "status": check.status,
+        "source": check_source(check),
         "query": check.query,
         "intents": check.intents or [],
         "entities": check.entities or {},
@@ -384,6 +458,7 @@ def serialize_check_summary(check: Check) -> dict[str, Any]:
     return {
         "id": str(check.id),
         "status": check.status,
+        "source": check_source(check),
         "query": check.query,
         "intents": check.intents or [],
         "verdict": check.verdict,

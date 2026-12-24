@@ -191,5 +191,6 @@ class AgentReport(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
     hitl: Optional[HitlEvent] = None
     comparison: Optional[ComparisonReport] = None
+    inherited_context: Optional[dict[str, Any]] = None
     data_quality: dict[str, Any] = Field(default_factory=dict)
     created_at: str = Field(default_factory=_now)

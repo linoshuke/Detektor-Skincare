@@ -2,7 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 
 export default function Layout() {
-  const { status, profile, user, logout } = useAuth()
+  const { status, profile, user, logout, guestClaimPending, retryGuestClaim } = useAuth()
   const email = user?.email ?? profile?.email
 
   return (
@@ -23,6 +23,14 @@ export default function Layout() {
           ) : null}
         </nav>
       </header>
+      {guestClaimPending && (
+        <div className="page-message" role="status">
+          Riwayat guest belum berhasil dipindahkan ke akun ini.{' '}
+          <button type="button" onClick={() => void retryGuestClaim()}>
+            Coba lagi
+          </button>
+        </div>
+      )}
       <Outlet />
     </>
   )

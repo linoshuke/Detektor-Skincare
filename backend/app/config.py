@@ -56,6 +56,11 @@ class Settings(BaseSettings):
     ocr_timeout_s: float = 20.0
     ocr_max_upload_bytes: int = 8 * 1024 * 1024
     ocr_max_pixels: int = 20_000_000
+    ocr_max_dimension: int = 2048
+    ocr_jpeg_quality: int = 85
+    ocr_max_stored_bytes: int = 1_572_864
+    ocr_upload_daily_limit: int = 10
+    ocr_file_retention_days: int = 30
 
     # External APIs
     obf_base_url: str = "https://world.openbeautyfacts.org"

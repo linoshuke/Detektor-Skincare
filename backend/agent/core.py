@@ -15,6 +15,11 @@ from rich.panel import Panel
 from rich.table import Table
 
 from agent import assessments, comparison, resolution, support, verdict
+from agent.conversation import (
+    apply_inherited_provenance,
+    effective_intents,
+    inherit_entities,
+)
 from agent.context import AgentServices
 from agent.evidence import EvidenceCollector
 from agent.planner import Planner
@@ -129,17 +134,22 @@ class SkincareAgent:
         query: str,
         user_data: dict[str, Any] | None = None,
         selected_barcode: str | None = None,
+        context_product: Product | None = None,
+        context_check_id: str | None = None,
     ) -> AgentReport:
         """Run the agent and return a report without persisting it.
 
         This is the API/headless entry point. CLI continues to use ``run()``
-        which adds the interactive save prompt.
+        which adds the interactive save prompt. ``context_product`` carries only
+        product identity from a previous turn in the same chat session.
         """
         self._ev = EvidenceCollector()
         self._user_data = dict(user_data or {})
         self.last_saved_path = None
-        intents = self.intent_clf.predict(query)
-        entities = extract_entities(query)
+        intents = effective_intents(
+            query, self.intent_clf.predict(query), context_product, self.intent_clf
+        )
+        entities = inherit_entities(query, extract_entities(query), context_product)
         if selected_barcode:
             entities = dict(entities)
             entities["barcode"] = str(selected_barcode).strip()
@@ -289,6 +299,10 @@ class SkincareAgent:
         if not report.verdict:
             report.verdict = self._build_verdict(report)
         report.evidence = self._ev.items
+        if context_product is not None:
+            apply_inherited_provenance(
+                report, context_check_id=context_check_id, product=context_product
+            )
         report.data_quality = self._data_quality(report)
         return report
 

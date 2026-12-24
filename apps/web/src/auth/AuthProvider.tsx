@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
 } from 'firebase/auth'
 import { getMe } from '../lib/api'
-import { clearDevToken } from '../lib/auth'
+import { hasGuestSession } from '../lib/auth'
 import { firebaseAuth } from '../lib/firebase'
+import { claimGuestHistory } from '../lib/guest'
 import type { User } from 'firebase/auth'
 import type { Me } from '../lib/types'
 import { AuthContext, type AuthContextValue, type AuthStatus } from './context'
@@ -27,6 +30,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [profile, setProfile] = useState<Me | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [guestClaimPending, setGuestClaimPending] = useState(false)
 
   useEffect(() => {
     if (!firebaseAuth) {
@@ -37,24 +41,61 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       return undefined
     }
 
-    return onAuthStateChanged(firebaseAuth, async (nextUser) => {
+    return onAuthStateChanged(firebaseAuth, (nextUser) => {
       setUser(nextUser)
-      setProfile(nextUser ? await profileOrNull() : null)
-      setStatus(nextUser ? 'authenticated' : 'unauthenticated')
+      if (!nextUser) {
+        setProfile(null)
+        setGuestClaimPending(false)
+        setStatus('unauthenticated')
+        return
+      }
+
+      setStatus('authenticated')
+      profileOrNull().then((value) => setProfile(value))
+      if (hasGuestSession()) {
+        void claimGuestHistory().then(
+          (result) => setGuestClaimPending(Boolean(result && !result.guest_account_deleted)),
+          () => setGuestClaimPending(true),
+        )
+      } else {
+        setGuestClaimPending(false)
+      }
     }, () => {
       setError('Sesi tidak dapat dimuat.')
       setStatus('error')
     })
   }, [])
 
+  async function retryGuestClaim() {
+    if (!hasGuestSession()) {
+      setGuestClaimPending(false)
+      return
+    }
+    try {
+      const result = await claimGuestHistory()
+      setGuestClaimPending(Boolean(result && !result.guest_account_deleted))
+    } catch {
+      setGuestClaimPending(true)
+    }
+  }
+
   const value = useMemo<AuthContextValue>(() => ({
     status,
     user,
     profile,
     error,
+    guestClaimPending,
     async login(email, password) {
       if (!firebaseAuth) throw new Error('Login Firebase tidak aktif pada mode development.')
       await signInWithEmailAndPassword(firebaseAuth, email, password)
+      await retryGuestClaim()
+    },
+    async loginWithGoogle() {
+      if (!firebaseAuth) throw new Error('Login Firebase tidak aktif pada mode development.')
+      const provider = new GoogleAuthProvider()
+      provider.setCustomParameters({ prompt: 'select_account' })
+      await signInWithPopup(firebaseAuth, provider)
+      await retryGuestClaim()
     },
     async register(email, password) {
       if (!firebaseAuth) throw new Error('Pendaftaran Firebase tidak aktif pada mode development.')
@@ -71,7 +112,6 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     },
     async logout() {
       if (firebaseAuth) await signOut(firebaseAuth)
-      else clearDevToken()
       setProfile(null)
       setStatus('unauthenticated')
     },
@@ -79,8 +119,8 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       if (firebaseAuth?.currentUser) await firebaseAuth.currentUser.getIdToken(true)
       setProfile(await profileOrNull())
     },
-  }), [error, profile, status, user])
+    retryGuestClaim,
+  }), [error, guestClaimPending, profile, status, user])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
-

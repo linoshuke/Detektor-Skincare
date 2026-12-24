@@ -15,7 +15,12 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from agent.cache import hash_cache_key, make_cache_key
-from app.auth import _export_firebase_emulator_host, _is_admin_claims, _verify_firebase_token
+from app.auth import (
+    _export_firebase_emulator_host,
+    _is_admin_claims,
+    _reset_firebase_state_for_tests,
+    _verify_firebase_token,
+)
 from app.config import Settings, get_settings
 from app.db.base import Base
 from app.db.models import Check, CheckEvent, ExternalCache, RateLimitBucket
@@ -31,6 +36,13 @@ from app.routers.checks import SelectCandidateRequest
 from agent.assessments import get_bpom
 from agent.schemas import AgentReport, Product
 from scripts.migrate_legacy_data import import_http_cache, import_runs
+
+
+@pytest.fixture(autouse=True)
+def _reset_firebase_cache():
+    _reset_firebase_state_for_tests()
+    yield
+    _reset_firebase_state_for_tests()
 
 
 def _memory_engine():

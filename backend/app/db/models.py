@@ -12,11 +12,30 @@ from app.db.base import Base
 JSONType = JSON().with_variant(JSONB, "postgresql")
 
 
+class ChatSession(Base):
+    __tablename__ = "chat_sessions"
+    __table_args__ = (Index("ix_chat_sessions_user_updated", "user_id", "updated_at", "id"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[str] = mapped_column(String(128), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class Check(Base):
     __tablename__ = "checks"
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     user_id: Mapped[str | None] = mapped_column(String(128), index=True, nullable=True)
+    session_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("chat_sessions.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    context_check_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("checks.id", ondelete="SET NULL"), index=True, nullable=True
+    )
     status: Mapped[str] = mapped_column(String(32), index=True, default="running")
     query: Mapped[str] = mapped_column(Text)
     normalized_query: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -55,6 +74,7 @@ class CheckEvent(Base):
 
 class OcrScan(Base):
     __tablename__ = "ocr_scans"
+    __table_args__ = (Index("ix_ocr_scans_user_created", "user_id", "created_at"),)
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     user_id: Mapped[str] = mapped_column(String(128), index=True)
@@ -65,6 +85,10 @@ class OcrScan(Base):
     ocr_text: Mapped[str] = mapped_column(Text)
     extracted: Mapped[dict] = mapped_column(JSONType, default=dict)
     corrections: Mapped[dict] = mapped_column(JSONType, default=dict)
+    original_bytes: Mapped[int] = mapped_column(Integer, default=0)
+    stored_bytes: Mapped[int] = mapped_column(Integer, default=0)
+    width: Mapped[int] = mapped_column(Integer, default=0)
+    height: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
@@ -95,6 +119,14 @@ class LlmCall(Base):
     status: Mapped[str] = mapped_column(String(32), index=True)
     latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ClaimedGuestUid(Base):
+    __tablename__ = "claimed_guest_uids"
+
+    guest_uid: Mapped[str] = mapped_column(String(128), primary_key=True)
+    account_uid: Mapped[str] = mapped_column(String(128), index=True)
+    claimed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class RateLimitBucket(Base):

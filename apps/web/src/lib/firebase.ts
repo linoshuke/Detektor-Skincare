@@ -25,14 +25,25 @@ if (authMode === 'firebase' && missingConfig.length > 0) {
   throw new Error(`Firebase web configuration is incomplete: ${missingConfig.join(', ')}`)
 }
 
-export const firebaseAuth = (() => {
+function createAuth(appName?: string) {
   if (authMode !== 'firebase') return null
 
-  const app = getApps().length ? getApp() : initializeApp(config)
+  const app = appName
+    ? getApps().some((item) => item.name === appName)
+      ? getApp(appName)
+      : initializeApp(config, appName)
+    : getApps().length
+      ? getApp()
+      : initializeApp(config)
   const auth = getAuth(app)
   const emulatorHost = import.meta.env.VITE_FIREBASE_AUTH_EMULATOR_HOST
   if (emulatorHost && import.meta.env.DEV) {
     connectAuthEmulator(auth, `http://${emulatorHost}`, { disableWarnings: true })
   }
   return auth
-})()
+}
+
+// Separate Firebase apps keep separate auth persistence so an anonymous guest session
+// survives registration, email verification, login, and logout until its history is claimed.
+export const firebaseAuth = createAuth()
+export const guestAuth = createAuth('guest')

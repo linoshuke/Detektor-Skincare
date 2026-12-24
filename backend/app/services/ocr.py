@@ -6,6 +6,7 @@ import shutil
 import threading
 import uuid
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -65,13 +66,51 @@ def extract_text(image_path: Path, settings: Settings) -> str:
         raise OcrError("OCR timed out") from exc
 
 
-def save_upload(raw: bytes, *, upload_id: uuid.UUID, settings: Settings) -> tuple[Path, str, str]:
+def _flatten_rgb(image: Image.Image) -> Image.Image:
+    if image.mode in {"RGBA", "LA"} or (image.mode == "P" and "transparency" in image.info):
+        rgba = image.convert("RGBA")
+        background = Image.new("RGB", rgba.size, "white")
+        background.paste(rgba, mask=rgba.getchannel("A"))
+        return background
+    return image.convert("RGB")
+
+
+def _encode_jpeg(image: Image.Image, *, quality: int) -> bytes:
+    buffer = BytesIO()
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+    return buffer.getvalue()
+
+
+def _compress_image(image: Image.Image, settings: Settings) -> tuple[bytes, int, int]:
+    max_dim = max(1, settings.ocr_max_dimension)
+    if max(image.size) > max_dim:
+        scale = max_dim / max(image.size)
+        size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
+        image = image.resize(size, Image.Resampling.LANCZOS)
+    quality = min(95, max(1, settings.ocr_jpeg_quality))
+    max_bytes = max(1, settings.ocr_max_stored_bytes)
+    qualities = sorted({quality, 82, 78, 74, 70}, reverse=True)
+    data = b""
+    for candidate in qualities:
+        data = _encode_jpeg(image, quality=min(quality, candidate))
+        if len(data) <= max_bytes:
+            return data, image.width, image.height
+    while len(data) > max_bytes and min(image.size) > 64:
+        image = image.resize(
+            (max(1, round(image.width * 0.85)), max(1, round(image.height * 0.85))),
+            Image.Resampling.LANCZOS,
+        )
+        data = _encode_jpeg(image, quality=min(quality, 70))
+    if len(data) > max_bytes:
+        raise OcrError("Image exceeds OCR_MAX_STORED_BYTES")
+    return data, image.width, image.height
+
+
+def save_upload(raw: bytes, *, upload_id: uuid.UUID, settings: Settings) -> dict[str, Any]:
     if not raw:
         raise OcrError("Image is empty")
     if len(raw) > settings.ocr_max_upload_bytes:
         raise OcrError("Image exceeds OCR_MAX_UPLOAD_BYTES")
-    from io import BytesIO
-
     try:
         with Image.open(BytesIO(raw)) as source:
             image_format = source.format
@@ -81,7 +120,7 @@ def save_upload(raw: bytes, *, upload_id: uuid.UUID, settings: Settings) -> tupl
                 raise OcrError("Only JPEG, PNG, and WEBP images are allowed")
             if source.width * source.height > settings.ocr_max_pixels:
                 raise OcrError("Image exceeds OCR_MAX_PIXELS")
-            image = ImageOps.exif_transpose(source).convert("RGB")
+            image = _flatten_rgb(ImageOps.exif_transpose(source))
     except Image.DecompressionBombError as exc:
         raise OcrError("Image exceeds OCR_MAX_PIXELS") from exc
     except OcrError:
@@ -89,10 +128,19 @@ def save_upload(raw: bytes, *, upload_id: uuid.UUID, settings: Settings) -> tupl
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise OcrError("Invalid image") from exc
 
+    data, width, height = _compress_image(image, settings)
     settings.ocr_upload_dir.mkdir(parents=True, exist_ok=True)
     path = settings.ocr_upload_dir / f"{upload_id}.jpg"
-    image.save(path, format="JPEG", quality=92, optimize=True)
-    return path, ALLOWED_FORMATS[image_format], hashlib.sha256(raw).hexdigest()
+    path.write_bytes(data)
+    return {
+        "path": path,
+        "media_type": ALLOWED_FORMATS[image_format],
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "original_bytes": len(raw),
+        "stored_bytes": len(data),
+        "width": width,
+        "height": height,
+    }
 
 
 def _ingredients(text: str) -> str | None:
@@ -171,7 +219,8 @@ def parse_fields(text: str) -> dict[str, str | int | None]:
 
 def scan_upload(raw: bytes, *, settings: Settings) -> dict[str, Any]:
     scan_id = uuid.uuid4()
-    path, media_type, sha256 = save_upload(raw, upload_id=scan_id, settings=settings)
+    saved = save_upload(raw, upload_id=scan_id, settings=settings)
+    path = saved["path"]
     try:
         text = extract_text(path, settings)
     except Exception:
@@ -180,8 +229,12 @@ def scan_upload(raw: bytes, *, settings: Settings) -> dict[str, Any]:
     return {
         "id": scan_id,
         "storage_path": str(path),
-        "media_type": media_type,
-        "sha256": sha256,
+        "media_type": saved["media_type"],
+        "sha256": saved["sha256"],
+        "original_bytes": saved["original_bytes"],
+        "stored_bytes": saved["stored_bytes"],
+        "width": saved["width"],
+        "height": saved["height"],
         "ocr_text": text,
         "extracted": parse_fields(text),
     }

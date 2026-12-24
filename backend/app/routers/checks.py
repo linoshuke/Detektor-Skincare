@@ -1,9 +1,8 @@
 ﻿from __future__ import annotations
 
 import json
-import threading
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -13,35 +12,11 @@ from app.auth import AuthUser, get_current_user
 from app.config import get_settings
 from app.db.session import get_db
 from app.services import checks as checks_service
+from app.services.inflight import inflight_guard
+from app.services.ocr_storage import get_upload_quota
 from app.services.rate_limit import enforce_api_limits
 
 router = APIRouter(prefix="/checks", tags=["checks"])
-
-# Inflight limiter remains process-local; request quotas are DB-backed.
-_RATE_LOCK = threading.Lock()
-_INFLIGHT: dict[str, int] = {}
-_GLOBAL_INFLIGHT = 0
-
-
-def _acquire_inflight(key: str, per_user_limit: int, global_limit: int) -> None:
-    global _GLOBAL_INFLIGHT
-    with _RATE_LOCK:
-        current = _INFLIGHT.get(key, 0)
-        if _GLOBAL_INFLIGHT >= global_limit or current >= per_user_limit:
-            raise HTTPException(status_code=429, detail="Too many concurrent requests")
-        _INFLIGHT[key] = current + 1
-        _GLOBAL_INFLIGHT += 1
-
-
-def _release_inflight(key: str) -> None:
-    global _GLOBAL_INFLIGHT
-    with _RATE_LOCK:
-        current = _INFLIGHT.get(key, 0)
-        if current <= 1:
-            _INFLIGHT.pop(key, None)
-        else:
-            _INFLIGHT[key] = current - 1
-        _GLOBAL_INFLIGHT = max(0, _GLOBAL_INFLIGHT - 1)
 
 
 class UserDataInput(BaseModel):
@@ -96,27 +71,29 @@ def create_check(
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
     enforce_api_limits(db, subject=subject, scope="run")
-    _acquire_inflight(subject, settings.max_inflight_per_user, settings.max_inflight_global)
-    try:
+    with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         check = checks_service.create_check(
             db, query=payload.query, user_id=user.uid,
             user_data=payload.user_data.model_dump(exclude_none=True) if payload.user_data else None,
         )
         return checks_service.serialize_check(check, include_report=True)
-    finally:
-        _release_inflight(subject)
 
 
 @router.get("")
 def list_checks(
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    halal_status: Literal[
+        "verified", "label_only", "not_found", "unknown", "needs_review", "cert_expired"
+    ] | None = Query(default=None),
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     subject = f"user:{user.uid}" if user.uid else "anon"
     enforce_api_limits(db, subject=subject, scope="general")
-    checks, has_more = checks_service.list_checks(db, user_id=user.uid, limit=limit, offset=offset)
+    checks, has_more = checks_service.list_checks(
+        db, user_id=user.uid, limit=limit, offset=offset, halal_status=halal_status
+    )
     return {
         "items": [checks_service.serialize_check_summary(check) for check in checks],
         "limit": limit,
@@ -134,8 +111,7 @@ def create_ocr_scan(
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
     enforce_api_limits(db, subject=subject, scope="run")
-    _acquire_inflight(subject, settings.max_inflight_per_user, settings.max_inflight_global)
-    try:
+    with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         if image.content_type not in {"image/jpeg", "image/jpg", "image/png", "image/webp"}:
             raise HTTPException(status_code=415, detail="Only JPEG, PNG, and WEBP images are allowed")
         raw = image.file.read(settings.ocr_max_upload_bytes + 1)
@@ -143,8 +119,19 @@ def create_ocr_scan(
             return checks_service.create_ocr_scan(db, user_id=user.uid, raw=raw)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
-    finally:
-        _release_inflight(subject)
+
+
+@router.get("/ocr-scans/quota")
+def get_ocr_scan_quota(
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    if not user.uid:
+        raise HTTPException(status_code=401, detail="Authentication required for image upload")
+    enforce_api_limits(db, subject=f"user:{user.uid}", scope="general")
+    return get_upload_quota(
+        db, user_id=user.uid, limit=get_settings().ocr_upload_daily_limit
+    )
 
 
 @router.patch("/ocr-scans/{scan_id}")
@@ -170,12 +157,9 @@ def create_check_from_ocr_scan(
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
     enforce_api_limits(db, subject=subject, scope="run")
-    _acquire_inflight(subject, settings.max_inflight_per_user, settings.max_inflight_global)
-    try:
+    with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         check = checks_service.create_check_from_ocr_scan(db, scan_id=scan_id, user_id=user.uid)
         return checks_service.serialize_check(check, include_report=True)
-    finally:
-        _release_inflight(subject)
 
 
 @router.get("/{check_id}")
@@ -213,8 +197,7 @@ def select_candidate(
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
     enforce_api_limits(db, subject=subject, scope="run")
-    _acquire_inflight(subject, settings.max_inflight_per_user, settings.max_inflight_global)
-    try:
+    with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         check = checks_service.select_candidate(
             db,
             check_id=check_id,
@@ -223,5 +206,3 @@ def select_candidate(
             is_admin=user.is_admin,
         )
         return checks_service.serialize_check(check, include_report=True)
-    finally:
-        _release_inflight(subject)
