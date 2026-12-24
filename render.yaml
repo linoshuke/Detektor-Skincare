@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: detektor-skincare-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AUTH_REQUIRED
+        value: "true"
+      - key: ALLOW_DEV_AUTH
+        value: "false"
+      - key: MAX_INFLIGHT_GLOBAL
+        value: "2"
+      - key: MAX_INFLIGHT_PER_USER
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: HALAL_API_KEY
+        sync: false
+      - key: USER_AGENT
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

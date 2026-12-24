@@ -196,11 +196,12 @@ class IngredientKB:
 class IngredientClassifier:
     def __init__(
         self,
-        model_path: str | Path = "models/ingredient_clf.joblib",
-        kb_path: str | Path = "data/ingredients_kb.json",
+        model_path: str | Path | None = None,
+        kb_path: str | Path | None = None,
         min_model_confidence: float = 0.25,
     ):
-        self.model_path = Path(model_path)
+        self.model_path = MODELS_DIR / "ingredient_clf.joblib" if model_path is None else Path(model_path)
+        kb_path = DATA_DIR / "ingredients_kb.json" if kb_path is None else kb_path
         self.kb = IngredientKB.load(kb_path)
         self.pipeline = None
         self.labels: list[str] = []

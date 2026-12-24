@@ -8,7 +8,6 @@ backend/data/ocr_uploads/
 backend/logs/runs/*.json
 backend/logs/runs/*.jsonl
 backend/logs/api_session.json
-backend/models/*.joblib
 backend/models/metrics.json
 .DS_Store
 

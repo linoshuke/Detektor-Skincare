@@ -1,6 +1,8 @@
 ﻿from __future__ import annotations
 
+from agent.settings import DATA_DIR, MODELS_DIR
 from agent.tools.entities import extract_entities
+from agent.tools.ingredients import IngredientClassifier
 from agent.tools.intent import IntentClassifier
 
 
@@ -46,3 +48,11 @@ def test_intent_compare():
 def test_intent_clarify():
     c = IntentClassifier()
     assert c.predict("cek") == ["clarify"]
+
+
+def test_ingredient_classifier_uses_configured_default_paths():
+    classifier = IngredientClassifier()
+
+    assert classifier.model_path == MODELS_DIR / "ingredient_clf.joblib"
+    assert classifier.kb.by_name
+    assert (DATA_DIR / "ingredients_kb.json").is_file()
