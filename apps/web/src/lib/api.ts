@@ -1,6 +1,14 @@
 import { firebaseAuth } from './firebase'
 import { getAuthTokenContext, signOutGuest } from './auth'
-import type { AdminUsersResponse, Me, OcrQuota, OcrScanUploadResponse } from './types'
+import type {
+  AdminUsersResponse,
+  ChatDetail,
+  ChatListResponse,
+  ChatTurnResponse,
+  Me,
+  OcrQuota,
+  OcrScanUploadResponse,
+} from './types'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
 
@@ -98,6 +106,35 @@ export function getAdminUsers(limit = 50, pageToken?: string | null) {
   const query = new URLSearchParams({ limit: String(limit) })
   if (pageToken) query.set('page_token', pageToken)
   return apiFetch<AdminUsersResponse>(`/api/v1/admin/users?${query}`)
+}
+
+export function createChat(query: string) {
+  return apiFetch<ChatTurnResponse>('/api/v1/chats', {
+    method: 'POST',
+    body: JSON.stringify({ query }),
+  })
+}
+
+export function listChats(limit = 30, offset = 0) {
+  const query = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+  return apiFetch<ChatListResponse>(`/api/v1/chats?${query}`)
+}
+
+export function getChat(sessionId: string) {
+  return apiFetch<ChatDetail>(`/api/v1/chats/${sessionId}`)
+}
+
+export function sendChatMessage(sessionId: string, query: string) {
+  return apiFetch<ChatTurnResponse>(`/api/v1/chats/${sessionId}/messages`, {
+    method: 'POST',
+    body: JSON.stringify({ query }),
+  })
+}
+
+export function deleteChat(sessionId: string) {
+  return apiFetch<{ deleted: Record<string, number> }>(`/api/v1/chats/${sessionId}`, {
+    method: 'DELETE',
+  })
 }
 
 export function getOcrQuota() {

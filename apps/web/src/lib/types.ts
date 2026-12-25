@@ -20,6 +20,50 @@ export type AdminUsersResponse = {
   next_page_token: string | null
 }
 
+export type ChatTurn = {
+  id: string
+  session_id: string | null
+  context_check_id: string | null
+  status: string
+  source: 'scanned' | 'searched'
+  query: string
+  intents: string[]
+  verdict: Record<string, unknown>
+  missing_data: string[]
+  hitl: unknown
+  error: string | null
+  reply: string
+  follow_ups: string[]
+  created_at: string | null
+  updated_at: string | null
+  completed_at: string | null
+  report?: Record<string, unknown>
+}
+
+export type ChatSession = {
+  id: string
+  title: string
+  created_at: string | null
+  updated_at: string | null
+  last_turn?: ChatTurn
+}
+
+export type ChatDetail = ChatSession & {
+  turns: ChatTurn[]
+}
+
+export type ChatListResponse = {
+  items: ChatSession[]
+  limit: number
+  offset: number
+  next_offset: number | null
+}
+
+export type ChatTurnResponse = {
+  session: ChatSession
+  turn: ChatTurn
+}
+
 export type OcrQuota = {
   limit: number
   used: number

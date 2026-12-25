@@ -193,4 +193,7 @@ class AgentReport(BaseModel):
     comparison: Optional[ComparisonReport] = None
     inherited_context: Optional[dict[str, Any]] = None
     data_quality: dict[str, Any] = Field(default_factory=dict)
+    reply: str = ""
+    reply_source: Literal["llm", "template"] = "template"
+    follow_ups: list[str] = Field(default_factory=list)
     created_at: str = Field(default_factory=_now)

@@ -3,7 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import RequireAdmin from './components/RequireAdmin'
 
-const UserHome = lazy(() => import('./pages/UserHome'))
+const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
@@ -15,7 +15,9 @@ function App() {
     <Suspense fallback={<div style={{ padding: 24 }}>Loading...</div>}>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<UserHome />} />
+          <Route index element={<ChatPage />} />
+          <Route path="chat" element={<ChatPage />} />
+          <Route path="chat/:sessionId" element={<ChatPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />

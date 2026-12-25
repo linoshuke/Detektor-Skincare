@@ -122,6 +122,10 @@ def test_create_chat_creates_session_with_first_turn(monkeypatch):
     assert session["title"] == "Cek halal Wardah Purifying Facial Wash"
     assert turn["status"] == "completed"
     assert turn["report"]["verdict"]["overall_risk"] == "low"
+    assert turn["reply"]
+    assert turn["report"]["reply"] == turn["reply"]
+    assert turn["report"]["reply_source"] == "template"
+    assert isinstance(turn["follow_ups"], list)
     assert turn["context_check_id"] is None
     assert len(RecordingAgent.calls) == 1
     assert RecordingAgent.calls[0]["context_product"] is None
@@ -145,6 +149,7 @@ def test_recent_chats_and_detail_shape(monkeypatch):
     assert len(data["items"]) == 1
     assert data["items"][0]["id"] == second["session"]["id"]
     assert data["items"][0]["last_turn"]["query"] == "Cek BPOM Emina B"
+    assert data["items"][0]["last_turn"]["reply"]
     assert "report" not in data["items"][0]["last_turn"]
 
     page2 = client.get("/api/v1/chats?limit=1&offset=1").json()
@@ -155,6 +160,7 @@ def test_recent_chats_and_detail_shape(monkeypatch):
     assert detail.status_code == 200
     turns = detail.json()["turns"]
     assert len(turns) == 1
+    assert turns[0]["reply"]
     assert "report" not in turns[0]
     full = client.get(f"/api/v1/checks/{turns[0]['id']}")
     assert full.status_code == 200

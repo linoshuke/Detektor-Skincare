@@ -1,8 +1,10 @@
 # Gemini Free Tier (Opsional)
 
 Modul ini menambahkan konfigurasi + client + quota guard untuk Gemini API.
-**Pipeline inti detektor skincare tetap tanpa LLM**. Tidak ada panggilan Gemini
-dari `SkincareAgent`, planner, verdict, atau eval. Default: `GEMINI_ENABLED=0`.
+**Pipeline inti detektor skincare tetap tanpa LLM**: planner, verdict, evidence,
+dan eval deterministik. Saat `GEMINI_ENABLED=1`, Gemini dipakai untuk menulis
+`reply` narasi chat dari JSON report (`agent/narrative.py`, kind `narrative`),
+dengan fallback template bila gagal. Default: `GEMINI_ENABLED=0`.
 
 ## Cara pakai
 
@@ -89,8 +91,7 @@ Perilaku:
 
 ## Batasan desain
 
-- Modul ini belum dipakai untuk menjawab query user. Kalau nanti dipakai,
-  harus opt-in, punya fallback ke rule-based, dan tidak boleh memengaruhi
-  status halal/BPOM/verdict berbasis bukti.
+- Modul ini dipakai untuk narasi `reply` (opt-in, fallback ke template) dan
+  tidak boleh memengaruhi status halal/BPOM/verdict berbasis bukti.
 - `GeminiClient` memakai `httpx` langsung (tanpa SDK) agar testable offline
   dengan `httpx.MockTransport`, konsisten dengan client API yang sudah ada.

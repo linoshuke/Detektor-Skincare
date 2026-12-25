@@ -22,6 +22,7 @@ from agent.conversation import (
 )
 from agent.context import AgentServices
 from agent.evidence import EvidenceCollector
+from agent.narrative import compose_narrative
 from agent.planner import Planner
 from agent.schemas import (
     AgentReport,
@@ -304,6 +305,7 @@ class SkincareAgent:
                 report, context_check_id=context_check_id, product=context_product
             )
         report.data_quality = self._data_quality(report)
+        compose_narrative(report)
         return report
 
     def _score_candidates(

@@ -8,6 +8,7 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from agent.conversation import apply_inherited_provenance, product_from_report
+from agent.narrative import narrative_fields
 from agent.schemas import Product
 from agent.tools.entities import extract_entities, has_specific_product
 from app.db.models import ChatSession, Check, CheckEvent, OcrScan
@@ -40,6 +41,7 @@ def serialize_session(session: ChatSession, last_turn: dict[str, Any] | None = N
 
 
 def serialize_turn(check: Check, *, include_report: bool = False) -> dict[str, Any]:
+    reply, follow_ups = narrative_fields(check.report)
     data: dict[str, Any] = {
         "id": str(check.id),
         "session_id": str(check.session_id) if check.session_id else None,
@@ -52,6 +54,8 @@ def serialize_turn(check: Check, *, include_report: bool = False) -> dict[str, A
         "missing_data": check.missing_data or [],
         "hitl": check.hitl,
         "error": check.error,
+        "reply": reply,
+        "follow_ups": follow_ups,
         "created_at": check.created_at.isoformat() if check.created_at else None,
         "updated_at": check.updated_at.isoformat() if check.updated_at else None,
         "completed_at": check.completed_at.isoformat() if check.completed_at else None,

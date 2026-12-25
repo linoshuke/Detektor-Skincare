@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from agent.conversation import apply_inherited_provenance, product_from_report
 from agent.core import SkincareAgent
+from agent.narrative import ensure_narrative, narrative_fields
 from agent.schemas import AgentReport
 from agent.settings import LOGS_DIR, OBF_BASE_URL, USER_AGENT
 from agent.tools.halal import HalalClient
@@ -76,6 +77,7 @@ def add_event(db: Session, check: Check, event_type: str, payload: dict[str, Any
 
 
 def _apply_report(check: Check, report: AgentReport) -> None:
+    ensure_narrative(report)
     check.report = report.model_dump(mode="json")
     check.verdict = report.verdict
     check.missing_data = list(report.missing_data or [])
@@ -433,6 +435,7 @@ def check_source(check: Check) -> str:
 
 
 def serialize_check(check: Check, *, include_report: bool = True) -> dict[str, Any]:
+    reply, follow_ups = narrative_fields(check.report)
     data: dict[str, Any] = {
         "id": str(check.id),
         "user_id": check.user_id,
@@ -445,6 +448,8 @@ def serialize_check(check: Check, *, include_report: bool = True) -> dict[str, A
         "missing_data": check.missing_data or [],
         "hitl": check.hitl,
         "error": check.error,
+        "reply": reply,
+        "follow_ups": follow_ups,
         "created_at": check.created_at.isoformat() if check.created_at else None,
         "updated_at": check.updated_at.isoformat() if check.updated_at else None,
         "completed_at": check.completed_at.isoformat() if check.completed_at else None,
@@ -455,6 +460,7 @@ def serialize_check(check: Check, *, include_report: bool = True) -> dict[str, A
 
 
 def serialize_check_summary(check: Check) -> dict[str, Any]:
+    reply, _ = narrative_fields(check.report)
     return {
         "id": str(check.id),
         "status": check.status,
@@ -463,6 +469,7 @@ def serialize_check_summary(check: Check) -> dict[str, Any]:
         "intents": check.intents or [],
         "verdict": check.verdict,
         "missing_data": check.missing_data or [],
+        "reply": reply,
         "created_at": check.created_at.isoformat() if check.created_at else None,
         "updated_at": check.updated_at.isoformat() if check.updated_at else None,
         "completed_at": check.completed_at.isoformat() if check.completed_at else None,

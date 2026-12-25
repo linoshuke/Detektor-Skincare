@@ -139,6 +139,15 @@ Semua endpoint chat (dan detail check milik user lain, termasuk untuk admin) men
 
 Follow-up tanpa nama produk/brand/barcode/BPOM baru mewarisi **identitas produk saja** dari check `completed` terakhir di session yang bukan `compare` (`context_check_id`, `report.inherited_context`, dan `entities.product_identity_source = "conversation_context"`). Verdict, evidence, dan event lama tidak disalin; tool yang diminta dijalankan ulang. Pesan yang menyebut produk baru tidak mewarisi konteks. Konteks juga dipulihkan saat `POST /api/v1/checks/{turn.id}/select-candidate` pada turn chat.
 
+### Narrative reply
+
+Setiap turn/check menyertakan `reply` (teks jawaban percakapan) di level atas serializer, plus `follow_ups` (maks. 3 saran chip) dan di dalam `report`: `reply`, `reply_source` (`"llm"` atau `"template"`), `follow_ups`. Field ini selalu ada di check detail dan turn chat (lengkap); daftar ringkas memuat `reply` tanpa `report`.
+
+- Verdict, evidence, dan status halal/BPOM tetap deterministik; LLM hanya membungkus hasil.
+- `GEMINI_ENABLED=1` + key valid → `agent/narrative.py` meminta Gemini menulis 2–4 kalimat dari JSON report (kind `narrative`, kuota guard yang sama dengan admin LLM).
+- Gemini nonaktif, error, kuota habis, atau output tidak lolos guard (kosong, >700 karakter, frasa terlarang seperti "dijamin"/"menyembuhkan"/"100% aman") → fallback ke template deterministik; request tidak gagal.
+- Report lama tanpa `reply` dihitung fallback saat serialisasi.
+
 Upload OCR dibatasi 8 MB, 20 megapiksel, dan 20 detik secara default. Server resize ke sisi terpanjang 2048 px, flatten alpha ke latar putih, lalu menyimpan JPEG q85 tanpa EXIF di `OCR_UPLOAD_DIR`; jika hasil > 1,5 MB kualitas/dimensi diturunkan bertahap (hard cap `OCR_MAX_STORED_BYTES`). Respons upload menyertakan `image` (`width`, `height`, `original_bytes`, `stored_bytes`) dan `quota`. API tidak menyajikan file gambar kembali. Hasil OCR wajib ditampilkan untuk koreksi user sebelum dijadikan bahan analisis.
 
 Kuota upload foto: maksimal `OCR_UPLOAD_DAILY_LIMIT` (default 10) upload sukses per user per hari kalender WIB. Upload gagal (format salah, gambar invalid, OCR error) tidak dihitung. Upload ke-(limit+1) mengembalikan `429` dengan `Retry-After` detik menuju 00:00 WIB. `GET /api/v1/checks/ocr-scans/quota` mengembalikan `{limit, used, remaining, reset_at}`. Scan guest yang diklaim ke akun ikut dihitung.
