@@ -77,7 +77,7 @@ def main() -> None:
     known = data["by_ingredient"]
 
     kb_clf = FamilyClassifier()
-    rules_clf = FamilyClassifier()
+    rules_clf = FamilyClassifier(use_overlay=False)
     rules_clf.by_ingredient = {}
     rules_clf.aliases = {}
 
@@ -101,39 +101,61 @@ def main() -> None:
             alias_misses.append({"alias": alias, "canonical": canonical, "want": sorted(want), "got": sorted(got)})
 
     # OOV / abstention on the hand-curated INCI corpus.
-    oov_rows: list[dict] = []
-    if INCI_CORPUS.exists():
-        with INCI_CORPUS.open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                name = normalize_name(row.get("ingredient") or row.get("name") or row.get("inci") or "")
-                if name:
-                    oov_rows.append({"name": name, "kind": row.get("stratum", "")})
-    oov_res = [(row, kb_clf.classify(row["name"])) for row in oov_rows]
-    oov_unknown = [row["name"] for row, res in oov_res if res.source == "unknown"]
-    oov_families = Counter(f for _r, res in oov_res for f in res.families)
+    def _corpus_metrics(clf: FamilyClassifier) -> tuple[dict, dict]:
+        oov_rows: list[dict] = []
+        if INCI_CORPUS.exists():
+            with INCI_CORPUS.open(encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    name = normalize_name(
+                        row.get("ingredient") or row.get("name") or row.get("inci") or ""
+                    )
+                    if name:
+                        oov_rows.append({"name": name, "kind": row.get("stratum", "")})
+        oov_res = [(row, clf.classify(row["name"])) for row in oov_rows]
+        oov_unknown = [row["name"] for row, res in oov_res if res.source == "unknown"]
+        oov_families = Counter(f for _r, res in oov_res for f in res.families)
 
-    # OBF Indonesia ingredient corpus coverage.
-    obf_unknown: list[str] = []
-    obf_total = 0
-    obf_with_family = 0
-    obf_families = Counter()
-    if OBF_CORPUS.exists():
-        from agent.tools.ingredients import IngredientClassifier
+        obf_unknown: list[str] = []
+        obf_total = 0
+        obf_with_family = 0
+        obf_families = Counter()
+        if OBF_CORPUS.exists():
+            from agent.tools.ingredients import IngredientClassifier
 
-        parser = IngredientClassifier()
-        with OBF_CORPUS.open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                text = row.get("ingredients_text") or ""
-                if not text:
-                    continue
-                for name in parser.split_ingredients(text):
-                    obf_total += 1
-                    res = kb_clf.classify(name)
-                    if res.source == "unknown":
-                        obf_unknown.append(name)
-                    else:
-                        obf_with_family += 1
-                        obf_families.update(res.families)
+            parser = IngredientClassifier()
+            with OBF_CORPUS.open(encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    text = row.get("ingredients_text") or ""
+                    if not text:
+                        continue
+                    for name in parser.split_ingredients(text):
+                        obf_total += 1
+                        res = clf.classify(name)
+                        if res.source == "unknown":
+                            obf_unknown.append(name)
+                        else:
+                            obf_with_family += 1
+                            obf_families.update(res.families)
+
+        oov = {
+            "n": len(oov_rows),
+            "abstained": len(oov_unknown),
+            "abstention_rate": round(len(oov_unknown) / max(len(oov_rows), 1), 4),
+            "families": dict(oov_families.most_common()),
+            "unknown_examples": oov_unknown[:20],
+        }
+        obf = {
+            "unique_ingredient_mentions": obf_total,
+            "determined": obf_with_family,
+            "determined_rate": round(obf_with_family / max(obf_total, 1), 4),
+            "families": dict(obf_families.most_common()),
+            "unknown_examples": sorted(set(obf_unknown))[:30],
+        }
+        return oov, obf
+
+    base_clf = FamilyClassifier(use_overlay=False)
+    oov_base, obf_base = _corpus_metrics(base_clf)
+    oov_overlay, obf_overlay = _corpus_metrics(kb_clf)
 
     report = {
         "labels": labels,
@@ -159,18 +181,24 @@ def main() -> None:
             "misses": alias_misses,
         },
         "oov_corpus": {
-            "n": len(oov_rows),
-            "abstained": len(oov_unknown),
-            "abstention_rate": round(len(oov_unknown) / max(len(oov_rows), 1), 4),
-            "families": dict(oov_families.most_common()),
-            "unknown_examples": oov_unknown[:20],
+            **oov_base,
+            "tier": "baseline_no_overlay",
+            "note": "Abstention on the INCI corpus without CureSkin/EU overlays.",
         },
         "obf_corpus": {
-            "unique_ingredient_mentions": obf_total,
-            "determined": obf_with_family,
-            "determined_rate": round(obf_with_family / max(obf_total, 1), 4),
-            "families": dict(obf_families.most_common()),
-            "unknown_examples": sorted(set(obf_unknown))[:30],
+            **obf_base,
+            "tier": "baseline_no_overlay",
+            "note": "OBF Indonesia corpus coverage without CureSkin/EU overlays.",
+        },
+        "oov_corpus_overlay": {
+            **oov_overlay,
+            "tier": "overlay_enabled",
+            "note": "Overlay-enabled run; includes CureSkin/EU flags, not a behoss benchmark score.",
+        },
+        "obf_corpus_overlay": {
+            **obf_overlay,
+            "tier": "overlay_enabled",
+            "note": "Overlay-enabled run; includes CureSkin/EU flags, not a behoss benchmark score.",
         },
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -63,6 +63,7 @@ class RecordingAgent:
         selected_barcode: str | None = None,
         context_product: Product | None = None,
         context_check_id: str | None = None,
+        pending_compare: bool = False,
     ) -> AgentReport:
         self.calls.append(
             {
@@ -70,6 +71,7 @@ class RecordingAgent:
                 "selected_barcode": selected_barcode,
                 "context_product": context_product,
                 "context_check_id": context_check_id,
+                "pending_compare": pending_compare,
             }
         )
         brand = context_product.brand if context_product else "Wardah"
@@ -200,6 +202,75 @@ def test_follow_up_inherits_only_product_identity(monkeypatch):
     assert other.status_code == 201
     assert other.json()["turn"]["context_check_id"] is None
     assert RecordingAgent.calls[-1]["context_product"] is None
+
+
+def test_chat_compare_clarification_continues_with_second_product(monkeypatch):
+    class CompareAgent(RecordingAgent):
+        def evaluate(
+            self,
+            query,
+            user_data=None,
+            selected_barcode=None,
+            context_product=None,
+            context_check_id=None,
+            pending_compare=False,
+        ):
+            self.calls.append(
+                {
+                    "query": query,
+                    "context_product": context_product,
+                    "pending_compare": pending_compare,
+                }
+            )
+            if pending_compare:
+                return AgentReport(
+                    query=query,
+                    intents=["compare"],
+                    entities={"compare_refs": [{"brand": "Wardah"}, {"brand": "Azarine"}]},
+                    comparison={"sides": [], "rows": [], "conclusion": "ok", "confidence": "low"},
+                    verdict={"overall_risk": "low"},
+                )
+            if "bandingkan" in query.lower():
+                base = context_product.model_dump() if context_product else {}
+                return AgentReport(
+                    query=query,
+                    intents=["compare"],
+                    entities={"compare_base_ref": {
+                        "raw": base.get("name"),
+                        "brand": base.get("brand"),
+                        "product_name": base.get("name"),
+                        "barcode": base.get("barcode"),
+                    }},
+                    comparison={"sides": [], "rows": [], "conclusion": "?", "confidence": "low"},
+                    missing_data=["compare_butuh_produk_pembanding"],
+                    clarifications=["Mau bandingkan Wardah dengan produk apa?"],
+                    verdict={"overall_risk": "insufficient_data"},
+                )
+            return super().evaluate(
+                query, user_data, selected_barcode, context_product, context_check_id, pending_compare
+            )
+
+    CompareAgent.calls = []
+    monkeypatch.setattr("app.services.checks.SkincareAgent", CompareAgent)
+    client, _ = _make_client(monkeypatch)
+
+    first = client.post("/api/v1/chats", json={"query": "Cek halal Wardah A"}).json()
+    sid = first["session"]["id"]
+
+    ask = client.post(f"/api/v1/chats/{sid}/messages", json={"query": "Bandingkan dengan produk lain"})
+    assert ask.status_code == 201
+    ask_turn = ask.json()["turn"]
+    assert ask_turn["intents"] == ["compare"]
+    assert ask_turn["reply"] == "Mau bandingkan Wardah dengan produk apa?"
+    assert CompareAgent.calls[-1]["pending_compare"] is False
+    assert CompareAgent.calls[-1]["context_product"].brand == "Wardah"
+
+    answer = client.post(f"/api/v1/chats/{sid}/messages", json={"query": "Azarine sunscreen"})
+    assert answer.status_code == 201
+    assert CompareAgent.calls[-1]["pending_compare"] is True
+    assert CompareAgent.calls[-1]["context_product"].brand == "Wardah"
+    assert answer.json()["turn"]["intents"] == ["compare"]
+    assert answer.json()["turn"]["reply"].startswith("Hasil bandingnya:")
 
 
 def test_chat_ownership_is_strict_including_admin(monkeypatch):

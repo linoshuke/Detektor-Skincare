@@ -7,10 +7,10 @@ from fastapi import HTTPException
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
-from agent.conversation import apply_inherited_provenance, product_from_report
+from agent.conversation import apply_inherited_provenance, product_from_ref, product_from_report
 from agent.narrative import narrative_fields
 from agent.schemas import Product
-from agent.tools.entities import extract_entities, has_specific_product
+from agent.tools.entities import extract_entities, has_specific_product, is_compare_request
 from app.db.models import ChatSession, Check, CheckEvent, OcrScan
 from app.services import checks as checks_service
 from app.services.guest_claims import ensure_guest_active
@@ -128,6 +128,36 @@ def _active_product(
     return None, None
 
 
+def _same_product(left: Product | None, right: Product | None) -> bool:
+    if left is None or right is None:
+        return False
+    if left.barcode and right.barcode:
+        return left.barcode == right.barcode
+    return (
+        (left.brand or "").lower() == (right.brand or "").lower()
+        and (left.name or "").lower() == (right.name or "").lower()
+    )
+
+
+def _pending_compare(db: Session, session_id: uuid.UUID) -> tuple[bool, Product | None]:
+    """Whether the latest completed turn is still asking for a compare side."""
+    latest = db.scalars(
+        select(Check)
+        .where(Check.session_id == session_id, Check.status == "completed")
+        .order_by(Check.completed_at.desc(), Check.created_at.desc(), Check.id.desc())
+        .limit(1)
+    ).first()
+    report = latest.report if latest is not None and isinstance(latest.report, dict) else {}
+    missing = report.get("missing_data") or []
+    if not any(
+        marker in missing
+        for marker in ("compare_butuh_dua_produk", "compare_butuh_produk_pembanding")
+    ):
+        return False, None
+    entities = report.get("entities") if isinstance(report.get("entities"), dict) else {}
+    return True, product_from_ref(entities.get("compare_base_ref"))
+
+
 def _start_turn(
     db: Session,
     *,
@@ -135,11 +165,28 @@ def _start_turn(
     user_id: str | None,
     query: str,
     user_data: dict[str, Any] | None = None,
-) -> tuple[Check, Product | None, uuid.UUID | None]:
+) -> tuple[Check, Product | None, uuid.UUID | None, bool]:
     """Stage a running turn in the current transaction, without committing."""
-    context_product, context_check_id = _active_product(db, session_id)
-    if has_specific_product(query, extract_entities(query)):
-        context_product, context_check_id = None, None
+    active_product, active_check_id = _active_product(db, session_id)
+    fresh = extract_entities(query)
+    specific = has_specific_product(query, fresh)
+    compare_request = is_compare_request(query)
+    pending_compare, pending_base = _pending_compare(db, session_id)
+    # A pending compare only continues when the user names a product or repeats
+    # a compare request; an unrelated follow-up ("cek halal") cancels it.
+    if pending_compare and not (specific or compare_request):
+        pending_compare, pending_base = False, None
+
+    context_product, context_check_id = active_product, active_check_id
+    if pending_compare:
+        context_product = pending_base or active_product
+        if context_product is not None and not _same_product(context_product, active_product):
+            context_check_id = None
+    elif specific:
+        refs = fresh.get("compare_refs") or fresh.get("product_refs") or []
+        # Compare with one new product needs the active product as side one.
+        if not (compare_request and len(refs) <= 1):
+            context_product, context_check_id = None, None
     check = Check(
         user_id=user_id,
         session_id=session_id,
@@ -160,7 +207,7 @@ def _start_turn(
         .where(ChatSession.id == session_id)
         .values(updated_at=checks_service.utcnow())
     )
-    return check, context_product, context_check_id
+    return check, context_product, context_check_id, pending_compare
 
 
 def _run_turn_agent(
@@ -170,6 +217,7 @@ def _run_turn_agent(
     context_product: Product | None,
     context_check_id: uuid.UUID | None,
     user_data: dict[str, Any] | None,
+    pending_compare: bool = False,
 ) -> None:
     agent = checks_service._agent()
     try:
@@ -177,6 +225,8 @@ def _run_turn_agent(
         if context_product is not None:
             kwargs["context_product"] = context_product
             kwargs["context_check_id"] = str(context_check_id) if context_check_id else None
+        if pending_compare:
+            kwargs["pending_compare"] = True
         with checks_service.api_runtime_stores(db):
             report = agent.evaluate(**kwargs)
         if context_product is not None:
@@ -227,7 +277,7 @@ def create_turn(
 ) -> Check:
     """Append one check (turn) to an existing chat session and run the agent."""
     ensure_guest_active(db, user_id)
-    check, context_product, context_check_id = _start_turn(
+    check, context_product, context_check_id, pending_compare = _start_turn(
         db, session_id=session_id, user_id=user_id, query=query, user_data=user_data
     )
     db.commit()
@@ -239,6 +289,7 @@ def create_turn(
         context_product=context_product,
         context_check_id=context_check_id,
         user_data=user_data,
+        pending_compare=pending_compare,
     )
     return check
 
@@ -255,7 +306,7 @@ def create_session_with_turn(
     session = ChatSession(user_id=user_id, title=_title_from_query(query))
     db.add(session)
     db.flush()
-    check, context_product, context_check_id = _start_turn(
+    check, context_product, context_check_id, pending_compare = _start_turn(
         db, session_id=session.id, user_id=user_id, query=query, user_data=user_data
     )
     db.commit()
@@ -268,6 +319,7 @@ def create_session_with_turn(
         context_product=context_product,
         context_check_id=context_check_id,
         user_data=user_data,
+        pending_compare=pending_compare,
     )
     db.refresh(session)
     return session, check

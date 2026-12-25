@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-13T12:26:02.625748Z",
+    "generated_at": "2026-12-25T00:00:00Z",
     "source": "Skincare ingredients decoded",
     "source_url": "https://behoss.github.io/skincare-ingredients/",
     "updated": "2026-11-20",
@@ -8,7 +8,11 @@
     "repo_licence": "MIT",
     "known_ingredients": 630,
     "flagged_ingredients": 97,
-    "note": "Family labels are sparse (98 positives across 12 families), so the runtime family layer is deterministic KB + alias + INCI-pattern matching with abstention, not a supervised multi-label model."
+    "overlay_families": [
+      "fungal-acne",
+      "pregnancy-caution"
+    ],
+    "note": "Family labels are sparse (98 positives across 12 behoss families), so the runtime family layer is deterministic KB + alias + INCI-pattern + overlay flags with abstention, not a supervised multi-label model. Overlay families are source-tagged evidence, not medical verdicts."
   },
   "families": [
     {
@@ -94,6 +98,22 @@
       "free_from_label": "Mineral filters only",
       "what": "Organic sunscreen filters such as avobenzone, octocrylene and homosalate.",
       "why_it_matters": "Very sensitive skin, and people who want a mineral-only sunscreen, check for these."
+    },
+    {
+      "id": "fungal-acne",
+      "label": "Fungal acne triggers (source flag)",
+      "free_from_label": "No fungal-acne trigger flag",
+      "what": "Ingredients flagged by CureSkin as Malassezia/fungal-acne triggers.",
+      "why_it_matters": "Source flag only, not a diagnosis; discuss with a clinician instead of treating it as medical certainty.",
+      "source": "cureskin-overlay"
+    },
+    {
+      "id": "pregnancy-caution",
+      "label": "Pregnancy caution (source flag)",
+      "free_from_label": "No pregnancy caution flag",
+      "what": "Ingredients flagged by CureSkin with a pregnancy caution note.",
+      "why_it_matters": "Source flag only, not medical advice; consult a clinician for pregnancy use.",
+      "source": "cureskin-overlay"
     }
   ],
   "by_ingredient": {

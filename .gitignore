@@ -2,6 +2,7 @@
 *.pyc
 .venv/
 .env
+backend/data/raw/
 backend/data/cache/*.json
 backend/data/cache/*.db
 backend/data/ocr_uploads/

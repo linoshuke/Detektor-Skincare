@@ -11,7 +11,9 @@
     "formaldehyde-releasers",
     "mineral-oil",
     "lanolin",
-    "chemical-uv-filters"
+    "chemical-uv-filters",
+    "fungal-acne",
+    "pregnancy-caution"
   ],
   "kb_consistency": {
     "n": 630,
@@ -135,6 +137,24 @@
         "precision": 0.9091,
         "recall": 1.0,
         "f1": 0.9524
+      },
+      "fungal-acne": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pregnancy-caution": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
       }
     },
     "coverage": 0.1333,
@@ -182,12 +202,14 @@
       "aerah mata",
       "ents water",
       "dopropyl betaine"
-    ]
+    ],
+    "tier": "baseline_no_overlay",
+    "note": "Abstention on the INCI corpus without CureSkin/EU overlays."
   },
   "obf_corpus": {
-    "unique_ingredient_mentions": 672,
-    "determined": 470,
-    "determined_rate": 0.6994,
+    "unique_ingredient_mentions": 673,
+    "determined": 473,
+    "determined_rate": 0.7028,
     "families": {
       "fragrance": 22,
       "sulfates": 12,
@@ -231,6 +253,100 @@
       "c1 77499",
       "c1 77891",
       "c12-20 alkyl glucoside"
-    ]
+    ],
+    "tier": "baseline_no_overlay",
+    "note": "OBF Indonesia corpus coverage without CureSkin/EU overlays."
+  },
+  "oov_corpus_overlay": {
+    "n": 200,
+    "abstained": 37,
+    "abstention_rate": 0.185,
+    "families": {
+      "eu-allergens": 9,
+      "chemical-uv-filters": 8,
+      "sulfates": 3,
+      "parabens": 2,
+      "drying-alcohol": 2,
+      "fragrance": 2,
+      "fungal-acne": 2,
+      "silicones": 2,
+      "formaldehyde-releasers": 1
+    },
+    "unknown_examples": [
+      "rh 180",
+      "isoamyl p-methoxycinnamate",
+      "methylene bis-benzotriazolyl tetramethylbutylphenol",
+      "excipients",
+      "aqua water",
+      "alcoho denat ethylhexyl salicylate",
+      "bis-ethylhexyloxyphenol methoxyphen triazine glycerin",
+      "oxidized starch acetate",
+      "tocopherol hydroxyacetophenone",
+      "drometrizole trisiloxane alde barbadensis leaf juice",
+      "acrylates copolymer acrylates c10-30 alkyl acrylate crosspolymer",
+      "citric potassium sorbate",
+      "bis-ethylhexyl - oxyphenol methoxyphenyl triazine",
+      "micro - crystalline cellulose",
+      "diisostearoyl polyglyceryl-3 dimer dilinoleate",
+      "alnus alnifolia bark extract",
+      "bilas hinggd dersi lsin",
+      "aerah mata",
+      "ents water",
+      "dopropyl betaine"
+    ],
+    "tier": "overlay_enabled",
+    "note": "Overlay-enabled run; includes CureSkin/EU flags, not a behoss benchmark score."
+  },
+  "obf_corpus_overlay": {
+    "unique_ingredient_mentions": 673,
+    "determined": 478,
+    "determined_rate": 0.7103,
+    "families": {
+      "fragrance": 22,
+      "eu-allergens": 14,
+      "sulfates": 12,
+      "silicones": 11,
+      "chemical-uv-filters": 10,
+      "fungal-acne": 9,
+      "essential-oils": 7,
+      "drying-alcohol": 5,
+      "mineral-oil": 5,
+      "parabens": 4,
+      "formaldehyde-releasers": 2
+    },
+    "unknown_examples": [
+      "2-hexanediol",
+      "245g",
+      "400g",
+      "500ml",
+      "90",
+      "acacia decurrens flower extract",
+      "acrylate",
+      "acrylates beheneth-25 methacrylate copolymer",
+      "acrylates ethylhexyl acrylate copolymer",
+      "acryloyldimethyl",
+      "actinida polygama fruit extract",
+      "aerah mata",
+      "ah dan leher",
+      "aliantoin",
+      "alkohol",
+      "aloe thick leaf extract",
+      "astrocaryum murumuru seed butter",
+      "avs",
+      "bahan-bahan",
+      "be",
+      "bha bra membersihan be oos care pokal busakan dengan adan produk dengan memat care perlahan",
+      "bilas hinggd dersi lsin",
+      "bis hinge 992946 534782 rala coy o 2 20m",
+      "broken",
+      "butyrospermum",
+      "c1 77491",
+      "c1 77492",
+      "c1 77499",
+      "c1 77891",
+      "c12-20 alkyl glucoside"
+    ],
+    "tier": "overlay_enabled",
+    "note": "Overlay-enabled run; includes CureSkin/EU flags, not a behoss benchmark score."
   }
 }

@@ -160,9 +160,20 @@ def run_compare(
     services: AgentServices,
 ) -> ComparisonReport:
     if len(refs) < 2:
-        message = "Butuh minimal dua produk untuk dibandingkan. Sebutkan dua nama produk/brand."
+        if refs:
+            ref = refs[0]
+            label = ref.get("product_name") or ref.get("raw") or "produk itu"
+            message = (
+                f"Mau bandingkan {label} dengan produk apa? "
+                "Sebutkan nama/brand atau barcode produk kedua."
+            )
+            report.missing_data.append("compare_butuh_produk_pembanding")
+            report.entities["compare_base_ref"] = dict(ref)
+            entities["compare_base_ref"] = dict(ref)
+        else:
+            message = "Butuh minimal dua produk untuk dibandingkan. Sebutkan dua nama produk/brand."
+            report.missing_data.append("compare_butuh_dua_produk")
         report.clarifications.append(message)
-        report.missing_data.append("compare_butuh_dua_produk")
         comp = ComparisonReport(conclusion=message, confidence="low")
         report.comparison = comp
         return comp

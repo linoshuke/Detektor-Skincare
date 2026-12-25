@@ -1,0 +1,37 @@
+{
+  "duplicates_dropped": 10,
+  "fields": [
+    "register",
+    "name",
+    "brand",
+    "form",
+    "package",
+    "registrar",
+    "manufacturer",
+    "status",
+    "valid_until",
+    "source_product_id",
+    "source_url"
+  ],
+  "filter": "product_register starts with NA",
+  "licence": "CC0-1.0 (Kaggle metadata; verify cekbpom.pom.go.id terms)",
+  "limitations": [
+    "Source rows with NA prefix contain no ingredient text; ingredients are never inferred here.",
+    "valid_until is the BPOM registration validity date (product_expired), not packaging expiry or PAO.",
+    "Duplicate registration numbers in the source are dropped deterministically (first row kept)."
+  ],
+  "outputs": {
+    "data/bpom_cosmetics.jsonl.gz": "47f02f0bfee1e658b57a9f1bf39d079f725e7d1b9946bcbc243274a27d1e0dc7"
+  },
+  "raw_bytes": 92211635,
+  "raw_file": "data/raw/bpom/bpom_data.csv",
+  "raw_sha256": "6bbf5b296cc416b81a6924598b065ac800f8466ea59a9754ac8d432c858de450",
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "row_source_url": "https://cekbpom.pom.go.id/",
+  "rows_out": 53430,
+  "rows_raw_na": 53440,
+  "source": "BPOM Indonesia Product Registry (Kaggle: israhabibi/bpom-indonesia-product-registry)",
+  "source_registry": "https://cekbpom.pom.go.id/",
+  "source_url": "https://www.kaggle.com/datasets/israhabibi/bpom-indonesia-product-registry",
+  "unique_registers": 53430
+}

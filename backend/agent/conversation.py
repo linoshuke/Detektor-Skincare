@@ -32,6 +32,79 @@ def product_from_report(report: dict[str, Any] | None) -> Product | None:
     return product
 
 
+def ref_from_product(product: Product) -> dict[str, Any]:
+    """Build a compare ref from an active single-product snapshot."""
+    return {
+        "raw": product.name or product.brand or product.barcode or "produk tadi",
+        "brand": product.brand,
+        "product_name": product.name or product.brand,
+        "barcode": product.barcode,
+    }
+
+
+def ref_from_entities(entities: dict[str, Any], query: str) -> dict[str, Any] | None:
+    barcode = entities.get("barcode")
+    brand = entities.get("brand")
+    name = entities.get("product_name") or entities.get("brand")
+    if not any((barcode, brand, name)):
+        return None
+    return {
+        "raw": query,
+        "brand": brand,
+        "product_name": name,
+        "barcode": barcode,
+    }
+
+
+def product_from_ref(ref: Any) -> Product | None:
+    if not isinstance(ref, dict):
+        return None
+    try:
+        product = Product(
+            barcode=ref.get("barcode"),
+            name=ref.get("product_name") or ref.get("raw"),
+            brand=ref.get("brand"),
+        )
+    except ValidationError:
+        return None
+    if not any((product.barcode, product.name, product.brand)):
+        return None
+    return product
+
+
+def _same_ref(left: dict[str, Any], right: dict[str, Any]) -> bool:
+    if left.get("barcode") and right.get("barcode"):
+        return str(left["barcode"]) == str(right["barcode"])
+    left_name = str(left.get("product_name") or left.get("raw") or "").strip().lower()
+    right_name = str(right.get("product_name") or right.get("raw") or "").strip().lower()
+    return bool(left_name and left_name == right_name)
+
+
+def compare_refs_for_turn(
+    query: str,
+    fresh_entities: dict[str, Any],
+    entities: dict[str, Any],
+    context_product: Product | None,
+) -> list[dict[str, Any]]:
+    """Resolve explicit compare refs against the active product in the session.
+
+    "Bandingkan dengan produk lain" has zero refs, "bandingkan Azarine" has one
+    ref, and an in-progress compare clarification receives the second product
+    on the next turn. In all three cases the active product is side one.
+    """
+    refs = list(entities.get("compare_refs") or entities.get("product_refs") or [])
+    if not refs and has_specific_product(query, fresh_entities):
+        ref = ref_from_entities(fresh_entities, query)
+        if ref is not None:
+            refs = [ref]
+    base = ref_from_product(context_product) if context_product is not None else None
+    if len(refs) == 1 and base is not None and not _same_ref(refs[0], base):
+        return [base, refs[0]]
+    if not refs and base is not None:
+        return [base]
+    return refs
+
+
 def inherit_entities(query: str, entities: dict[str, Any], product: Product | None) -> dict[str, Any]:
     """Carry only product identity into a follow-up that names no product.
 

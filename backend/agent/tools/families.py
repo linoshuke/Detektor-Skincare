@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from agent.settings import DATA_DIR
+from agent.tools.ingredient_overlays import IngredientOverlays
 from agent.tools.ingredients import IngredientKB, normalize_name
 
 FAMILIES_PATH = str(DATA_DIR / "ingredient_families.json")
@@ -96,6 +97,7 @@ class FamilyClassifier:
         self,
         kb: IngredientKB | None = None,
         path: str | Path = FAMILIES_PATH,
+        use_overlay: bool = True,
     ) -> None:
         self.kb = kb or IngredientKB.load()
         self.path = Path(path)
@@ -105,6 +107,10 @@ class FamilyClassifier:
             data = json.loads(self.path.read_text(encoding="utf-8"))
             self.by_ingredient = data.get("by_ingredient") or {}
             self.aliases = data.get("aliases") or {}
+        if not use_overlay:
+            self.overlays = None
+        else:
+            self.overlays = self.kb.overlays or IngredientOverlays.load()
 
     # ------------------------------------------------------------- public API
     def classify(self, name: str) -> FamilyResult:
@@ -123,23 +129,33 @@ class FamilyClassifier:
                 evidence=[f"behoss entry for {canon}"],
             )
 
+        overlay = self._overlay_families(name, canon)
         rules = self._pattern(canon)
-        if rules:
+        if rules or overlay:
+            families = sorted(rules | set(overlay))
+            evidence = [f"INCI pattern: {f}" for f in sorted(rules)]
+            evidence += [f"Overlay flag: {f}" for f in overlay]
+            source = "pattern" if not overlay else ("overlay" if not rules else "pattern+overlay")
+            confidence = (0.9 if len(rules) == 1 else 0.85) if rules else 0.85
             return FamilyResult(
-                families=sorted(rules),
-                confidence=0.9 if len(rules) == 1 else 0.85,
-                source="pattern",
-                evidence=[f"INCI pattern: {f}" for f in sorted(rules)],
+                families=families,
+                confidence=confidence,
+                source=source,
+                evidence=evidence,
             )
 
         funcs = self._functions(canon)
         mapped = self._from_functions(canon, funcs)
-        if mapped:
+        if mapped or overlay:
+            families = sorted(mapped | set(overlay))
+            evidence = [f"OBF function: {f}" for f in funcs]
+            evidence += [f"Overlay flag: {f}" for f in overlay]
+            source = "overlay" if not mapped else ("function" if not overlay else "function+overlay")
             return FamilyResult(
-                families=sorted(mapped),
-                confidence=0.7,
-                source="function",
-                evidence=[f"OBF function: {f}" for f in funcs],
+                families=families,
+                confidence=0.85 if overlay else 0.7,
+                source=source,
+                evidence=evidence,
             )
 
         return FamilyResult(source="unknown", evidence=["no KB entry, pattern, or function match"])
@@ -153,6 +169,19 @@ class FamilyClassifier:
         if alias:
             return alias
         return canon
+
+    def _overlay_families(self, name: str, canon: str) -> list[str]:
+        if self.overlays is None:
+            return []
+        found: set[str] = set()
+        keys = (normalize_name(name), canon, self.kb.synonyms.get(normalize_name(name), ""))
+        for key in keys:
+            if not key:
+                continue
+            found.update(self.overlays.flags_for(key))
+            if self.overlays.is_eu_allergen(key):
+                found.add("eu-allergens")
+        return sorted(found)
 
     def _functions(self, name: str) -> list[str]:
         entry = self.kb.lookup(name)

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:54:24.549914Z",
+  "generated_at": "2026-12-25T13:25:43.992344Z",
   "ok": true,
   "commands": [
     {
@@ -33,7 +33,7 @@
       ],
       "exit_code": 0,
       "ok": true,
-      "tail": "        \"potas e\"\n      ]\n    }\n  },\n  \"token_lexicon_size\": 13286,\n  \"kb_size\": 22286,\n  \"note\": \"Exact KB coverage is measured against the local KB built from the OBF taxonomy. The obf_cache stratum is deliberately messy; a low score there is expected and is the reason the agent must degrade honestly instead of guessing. Model function coverage on OOV names is NOT accuracy: the char n-gram model is overconfident and often predicts its majority label. Risk flags therefore use KB functions only; model output is a weak hint, not evidence.\",\n  \"list_eval\": {\n    \"n_lists\": 12,\n    \"mean_ingredients\": 19.67,\n    \"mean_unknown_rate\": 0.029,\n    \"items\": 236,\n    \"kb_share\": 0.763,\n    \"model_share\": 0.208,\n    \"unknown_share\": 0.03,\n    \"model_top_label\": \"skin_conditioning\",\n    \"model_top_label_share\": 0.143,\n    \"fragment_model_predictions\": 19\n  }\n}"
+      "tail": "        \"potas e\"\n      ]\n    }\n  },\n  \"token_lexicon_size\": 13374,\n  \"kb_size\": 22286,\n  \"note\": \"Exact KB coverage is measured against the local KB built from the OBF taxonomy. The obf_cache stratum is deliberately messy; a low score there is expected and is the reason the agent must degrade honestly instead of guessing. Model function coverage on OOV names is NOT accuracy: the char n-gram model is overconfident and often predicts its majority label. Risk flags therefore use KB functions only; model output is a weak hint, not evidence.\",\n  \"list_eval\": {\n    \"n_lists\": 12,\n    \"mean_ingredients\": 19.67,\n    \"mean_unknown_rate\": 0.029,\n    \"items\": 236,\n    \"kb_share\": 0.763,\n    \"model_share\": 0.165,\n    \"unknown_share\": 0.072,\n    \"model_top_label\": \"skin_conditioning\",\n    \"model_top_label_share\": 0.179,\n    \"fragment_model_predictions\": 17\n  }\n}"
     },
     {
       "command": [
@@ -44,7 +44,7 @@
       ],
       "exit_code": 0,
       "ok": true,
-      "tail": "      \"oxidized starch acetate\",\n      \"tocopherol hydroxyacetophenone\",\n      \"drometrizole trisiloxane alde barbadensis leaf juice\",\n      \"acrylates copolymer acrylates c10-30 alkyl acrylate crosspolymer\",\n      \"citric potassium sorbate\",\n      \"bis-ethylhexyl - oxyphenol methoxyphenyl triazine\",\n      \"micro - crystalline cellulose\",\n      \"diisostearoyl polyglyceryl-3 dimer dilinoleate\",\n      \"alnus alnifolia bark extract\",\n      \"bilas hinggd dersi lsin\",\n      \"aerah mata\",\n      \"ents water\",\n      \"dopropyl betaine\"\n    ]\n  },\n  \"obf_corpus\": {\n    \"unique_ingredient_mentions\": 672,\n    \"determined\": 470,\n    \"determined_rate\"\nSaved -> D:\\Lomba\\Desember 2026\\Detektor Skincare\\eval\\reports\\family_eval.json"
+      "tail": "      \"drying-alcohol\": 2,\n      \"fragrance\": 2,\n      \"silicones\": 2,\n      \"formaldehyde-releasers\": 1\n    },\n    \"unknown_examples\": [\n      \"rh 180\",\n      \"isoamyl p-methoxycinnamate\",\n      \"methylene bis-benzotriazolyl tetramethylbutylphenol\",\n      \"excipients\",\n      \"aqua water\",\n      \"alcoho denat ethylhexyl salicylate\",\n      \"bis-ethylhexyloxyphenol methoxyphen triazine glycerin\",\n      \"oxidized starch acetate\",\n      \"tocopherol hydroxyacetophenone\",\n      \"drometrizole trisiloxane alde barbadensis leaf juice\",\n      \"acrylates copolymer acrylates c10-30 alkyl acrylate crosspolymer\",\n      \"citric potassium sorbate\",\n      \"bis-ethylhexyl - oxyphenol methoxyphenyl tria\nSaved -> D:\\Lomba\\Desember 2026\\Detektor Skincare\\backend\\eval\\reports\\family_eval.json"
     },
     {
       "command": [
@@ -55,7 +55,7 @@
       ],
       "exit_code": 0,
       "ok": true,
-      "tail": "  expiry_expired: 1/1\n  expiry_unknown: 1/1\n  expiry_needs_review: 1/1\n  user_expiry_fallback: 1/1\n  user_ingredients_fallback: 1/1\n  ingredients_unavailable: 1/1\n  product_only_scoped: 1/1\n  compare_ok: 1/1\n  compare_incomplete: 2/2\n  compare_one_ref: 1/1\n  compare_three: 1/1\n  clarify: 1/1\n  halal_label_only: 1/1\n  ingredient_flags: 1/1\n  typo_brand_clarify: 2/2\n  resolution_guard: 2/2\n  ingredient_missing: 1/1\n  bpom_timeout: 1/1\n\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\eval\\reports\\agent_e2e.json"
+      "tail": "  expiry_expired: 1/1\n  expiry_unknown: 1/1\n  expiry_needs_review: 1/1\n  user_expiry_fallback: 1/1\n  user_ingredients_fallback: 1/1\n  ingredients_unavailable: 1/1\n  product_only_scoped: 1/1\n  compare_ok: 1/1\n  compare_incomplete: 2/2\n  compare_one_ref: 1/1\n  compare_three: 1/1\n  clarify: 1/1\n  halal_label_only: 1/1\n  ingredient_flags: 1/1\n  typo_brand_clarify: 2/2\n  resolution_guard: 2/2\n  ingredient_missing: 1/1\n  bpom_timeout: 1/1\n\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\backend\\eval\\reports\\agent_e2e.json"
     },
     {
       "command": [
@@ -66,7 +66,7 @@
       ],
       "exit_code": 0,
       "ok": true,
-      "tail": "cached queries: 16, zero-result: 0.312\nunique products: 27\nmissing fields: {'product_name': 0.111, 'brands': 0.37, 'ingredients_text': 0.444, 'expiration_date': 0.963, 'labels_tags': 0.889, 'categories_tags': 0.593, 'url': 0.0}\ningredient quality: {'placeholder': 2, 'missing': 12, 'usable': 12, 'no_separator': 1}\nlabels present: 3, halal-tagged: 0\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\eval\\reports\\obf_audit.json"
+      "tail": "cached queries: 18, zero-result: 0.333\nunique products: 27\nmissing fields: {'product_name': 0.111, 'brands': 0.37, 'ingredients_text': 0.444, 'expiration_date': 0.963, 'labels_tags': 0.889, 'categories_tags': 0.593, 'url': 0.0}\ningredient quality: {'placeholder': 2, 'missing': 12, 'usable': 12, 'no_separator': 1}\nlabels present: 3, halal-tagged: 0\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\backend\\eval\\reports\\obf_audit.json"
     }
   ],
   "metrics": {
@@ -198,16 +198,18 @@
       "compare_ref_set_accuracy": 1.0
     },
     "ingredient_coverage": {
-      "coverage_rate": null,
-      "parse_precision": null,
-      "parse_recall": null
+      "exact_kb_coverage": 0.8,
+      "oov_n": 40,
+      "token_coverage_mean": 0.932
     },
     "families": {
       "kb_consistency_f1": 1.0,
       "rules_only_f1": 0.8619,
       "alias_consistency": 1.0,
-      "obf_determined_rate": 0.6994,
-      "oov_abstention_rate": 0.195
+      "obf_determined_rate": 0.7028,
+      "oov_abstention_rate": 0.195,
+      "overlay_obf_determined_rate": 0.7103,
+      "overlay_oov_abstention_rate": 0.185
     },
     "agent_e2e": {
       "total": 40,

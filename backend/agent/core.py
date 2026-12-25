@@ -17,6 +17,7 @@ from rich.table import Table
 from agent import assessments, comparison, resolution, support, verdict
 from agent.conversation import (
     apply_inherited_provenance,
+    compare_refs_for_turn,
     effective_intents,
     inherit_entities,
 )
@@ -137,6 +138,7 @@ class SkincareAgent:
         selected_barcode: str | None = None,
         context_product: Product | None = None,
         context_check_id: str | None = None,
+        pending_compare: bool = False,
     ) -> AgentReport:
         """Run the agent and return a report without persisting it.
 
@@ -150,7 +152,23 @@ class SkincareAgent:
         intents = effective_intents(
             query, self.intent_clf.predict(query), context_product, self.intent_clf
         )
-        entities = inherit_entities(query, extract_entities(query), context_product)
+        fresh_entities = extract_entities(query)
+        entities = inherit_entities(query, fresh_entities, context_product)
+        if pending_compare:
+            intents = ["compare"]
+        if "compare" in intents:
+            refs = compare_refs_for_turn(query, fresh_entities, entities, context_product)
+            if refs:
+                # Explicit compare refs win; never mix single-product context
+                # identity into one side of the comparison.
+                entities = dict(fresh_entities)
+                entities["product_refs"] = refs
+                if len(refs) >= 2:
+                    entities["compare_refs"] = refs
+                entities["brand"] = refs[0].get("brand") or entities.get("brand")
+                entities["product_name"] = refs[0].get("product_name") or entities.get("product_name")
+                entities["needs_clarification"] = False
+                entities["confidence"] = max(float(entities.get("confidence") or 0.0), 0.7)
         if selected_barcode:
             entities = dict(entities)
             entities["barcode"] = str(selected_barcode).strip()
@@ -414,7 +432,7 @@ class SkincareAgent:
             return False, "Kandidat produk masih ambigu; pilih kandidat terlebih dahulu."
         if "klarifikasi_diperlukan" in report.missing_data:
             return False, "Query masih butuh klarifikasi."
-        if "compare_butuh_dua_produk" in report.missing_data:
+        if "compare_butuh_dua_produk" in report.missing_data or "compare_butuh_produk_pembanding" in report.missing_data:
             return False, "Compare butuh dua produk yang valid."
         if "compare" in report.intents:
             comp = report.comparison

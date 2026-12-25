@@ -53,3 +53,41 @@ def test_explicit_new_product_does_not_inherit_context():
 def test_comparison_report_never_seeds_follow_up():
     assert product_from_report({"comparison": {"sides": []}, "product": {"brand": "Wardah"}}) is None
     assert product_from_report(None) is None
+
+
+def test_compare_follow_up_asks_which_second_product_explicitly():
+    agent = _agent()
+    active = Product(
+        barcode="8998866200123", name="Wardah UV Shield Aqua Fresh Essence", brand="Wardah"
+    )
+
+    for query in ("Bandingkan dengan produk lain", "bandingkan sama produk tadi"):
+        report = agent.evaluate(query, context_product=active, context_check_id="source-id")
+        assert report.intents == ["compare"]
+        assert "compare_butuh_produk_pembanding" in report.missing_data
+        assert "Wardah UV Shield" in report.reply
+        assert "produk apa" in report.reply
+        assert report.entities["compare_base_ref"]["barcode"] == active.barcode
+
+
+def test_compare_with_one_new_product_uses_active_product_as_first_side():
+    agent = _agent()
+    active = Product(
+        barcode="8998866200123", name="Wardah UV Shield Aqua Fresh Essence", brand="Wardah"
+    )
+
+    for query, pending in (
+        ("bandingkan sama Azarine sunscreen", False),
+        ("Azarine sunscreen", True),
+    ):
+        report = agent.evaluate(query, context_product=active, pending_compare=pending)
+        assert report.intents == ["compare"]
+        assert report.comparison is not None
+        assert len(report.comparison.sides) == 2
+        assert report.comparison.sides[0].product.brand == "Wardah"
+        assert report.comparison.sides[1].product.brand == "Azarine"
+
+    unrelated = agent.evaluate(
+        "halal nggak?", context_product=active, context_check_id="source-id", pending_compare=False
+    )
+    assert "check_halal" in unrelated.intents

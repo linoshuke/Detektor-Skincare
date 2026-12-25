@@ -1,0 +1,3726 @@
+{
+  "allergens": [
+    {
+      "aliases": [
+        "Pinus Mugo Leaf Oil",
+        "Pinus Mugo Twig Leaf Extract",
+        "Dwarf Pine Oil"
+      ],
+      "annex_iii_ref": "Annex III/109",
+      "cas_numbers": [
+        "90082-72-7",
+        "8000-26-8"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Dwarf Mountain Pine Essential Oil"
+      ],
+      "ec_numbers": [
+        "290-163-6"
+      ],
+      "formulator_tip": "Mountain Pine oils also carry high Pinene (Entry 371) and Limonene (Entry 88) fractions—declare all three if thresholds are exceeded.",
+      "grouped_constituents": [
+        "Pinus Mugo Leaf Oil",
+        "Pinus Mugo Twig Leaf Extract",
+        "Pinus Mugo Twig Oil"
+      ],
+      "grouping_label": "Pinus Mugo",
+      "id": "pinus-mugo",
+      "inci_name": "Pinus Mugo",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "dwarf pine oil",
+        "pinus mugo leaf oil",
+        "pinus mugo twig leaf extract"
+      ],
+      "normalized_name": "pinus mugo",
+      "slug": "pinus-mugo",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 109: groups Mountain Pine leaf/twig oils and extracts under the single INCI label Pinus Mugo with a <10 mmol/L peroxide cap.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Pinus Pumila Twig Leaf Extract",
+        "Pinus Pumila Needle Extract",
+        "Dwarf Siberian Pine Oil"
+      ],
+      "annex_iii_ref": "Annex III/114",
+      "cas_numbers": [
+        "97676-05-6"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Siberian Dwarf Pine Essential Oil"
+      ],
+      "ec_numbers": [
+        "307-681-6"
+      ],
+      "formulator_tip": "Track oxidized monoterpenes carefully in bath salts and sauna/spa oils containing Siberian Pine.",
+      "grouped_constituents": [
+        "Pinus Pumila Twig Leaf Oil",
+        "Pinus Pumila Needle Extract"
+      ],
+      "grouping_label": "Pinus Pumila",
+      "id": "pinus-pumila",
+      "inci_name": "Pinus Pumila",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "dwarf siberian pine oil",
+        "pinus pumila needle extract",
+        "pinus pumila twig leaf extract"
+      ],
+      "normalized_name": "pinus pumila",
+      "slug": "pinus-pumila",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 114: mandates individual labeling as Pinus Pumila and maintains the strict peroxide value ceiling (<10 mmol/L).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Cedrus Atlantica Bark Oil",
+        "Cedrus Atlantica Wood Oil",
+        "Cedrus Atlantica Bark Extract",
+        "Atlas Cedarwood Oil"
+      ],
+      "annex_iii_ref": "Annex III/122",
+      "cas_numbers": [
+        "92201-55-3",
+        "8023-85-6"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Atlas Cedarwood Oil",
+        "Cedarwood Absolutes"
+      ],
+      "ec_numbers": [
+        "295-985-9"
+      ],
+      "formulator_tip": "Distinguish Atlas Cedarwood (Entry 122) from Virginia Cedarwood (Juniperus Virginiana Oil, Entry 358)—they carry separate Annex III entries.",
+      "grouped_constituents": [
+        "Cedrus Atlantica Wood Oil",
+        "Cedrus Atlantica Bark Extract",
+        "Cedrus Atlantica Bark Oil"
+      ],
+      "grouping_label": "Cedrus Atlantica Oil/Extract",
+      "id": "cedrus-atlantica-oil-extract",
+      "inci_name": "Cedrus Atlantica Oil/Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "atlas cedarwood oil",
+        "cedrus atlantica bark extract",
+        "cedrus atlantica bark oil",
+        "cedrus atlantica wood oil"
+      ],
+      "normalized_name": "cedrus atlantica oil extract",
+      "slug": "cedrus-atlantica-oil-extract",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 122: consolidates Atlas Cedarwood oils and extracts under Cedrus Atlantica Oil/Extract with mandatory allergen labeling and peroxide cap (<10 mmol/L).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Turpentine Oil",
+        "Gum Turpentine",
+        "Pinus Palustris Oil"
+      ],
+      "annex_iii_ref": "Annex III/124",
+      "cas_numbers": [
+        "8006-64-2",
+        "9005-90-7",
+        "8052-14-0"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Pine Turpentine Distillates",
+        "Terpene Resin Solvents"
+      ],
+      "ec_numbers": [
+        "232-350-7",
+        "232-688-5"
+      ],
+      "formulator_tip": "Turpentine fractions are rich in Alpha-Pinene and Beta-Pinene—always declare Pinene (Entry 371) alongside Turpentine.",
+      "grouped_constituents": [
+        "Turpentine Gum",
+        "Turpentine Oil",
+        "Steam-Distilled Turpentine"
+      ],
+      "grouping_label": "Turpentine",
+      "id": "turpentine",
+      "inci_name": "Turpentine",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "gum turpentine",
+        "pinus palustris oil",
+        "turpentine oil"
+      ],
+      "normalized_name": "turpentine",
+      "slug": "turpentine",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 124: requires individual labeling as Turpentine when exceeding thresholds and enforces peroxide value <10 mmol/L.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "p-Mentha-1,3-diene",
+        "1-Isopropyl-4-methylcyclohexa-1,3-diene"
+      ],
+      "annex_iii_ref": "Annex III/131",
+      "cas_numbers": [
+        "99-86-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Tea Tree Oil (Melaleuca Alternifolia)",
+        "Lemon Peel Oil",
+        "Marjoram Oil",
+        "Cardamom Oil"
+      ],
+      "ec_numbers": [
+        "202-795-1"
+      ],
+      "formulator_tip": "Tea Tree oil is not itself an Annex III entry, but its ~8–10% Alpha-Terpinene and ~3% Terpinolene content rapidly trigger Entries 131 and 133 in acne leave-on gels!",
+      "grouped_constituents": [
+        "Alpha-Terpinene"
+      ],
+      "grouping_label": "Alpha-Terpinene",
+      "id": "alpha-terpinene",
+      "inci_name": "Alpha-Terpinene",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "1-isopropyl-4-methylcyclohexa-1 3-diene",
+        "p-mentha-1 3-diene"
+      ],
+      "normalized_name": "alpha-terpinene",
+      "slug": "alpha-terpinene",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 131: cyclic monoterpene sensitizer/pre-hapten commonly present at 5–12% in Tea Tree oil and trace levels in citrus oils.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "p-Mentha-1,4(8)-diene",
+        "Delta-Terpinene"
+      ],
+      "annex_iii_ref": "Annex III/133",
+      "cas_numbers": [
+        "586-62-9"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Tea Tree Oil",
+        "Pine Needle Oil",
+        "Lime Oil",
+        "Lemon Peel Oil",
+        "Nutmeg Oil"
+      ],
+      "ec_numbers": [
+        "209-578-0"
+      ],
+      "formulator_tip": "Formulas using Tea Tree Oil at >=0.04% in leave-on skincare almost always cross the 10 ppm Terpinolene limit.",
+      "grouped_constituents": [
+        "Terpinolene"
+      ],
+      "grouping_label": "Terpinolene",
+      "id": "terpinolene",
+      "inci_name": "Terpinolene",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "delta-terpinene",
+        "p-mentha-1 4 8 -diene"
+      ],
+      "normalized_name": "terpinolene",
+      "slug": "terpinolene",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 133: oxidizable terpene hydrocarbon carrying both individual allergen labeling and a <10 mmol/L peroxide ceiling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Balsam Peru",
+        "Myroxylon Balsamum Pereirae Balsam Oil",
+        "Myroxylon Pereirae Resin"
+      ],
+      "annex_iii_ref": "Annex III/154",
+      "cas_numbers": [
+        "8007-00-9"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Peru Balsam Distillate / Resinoid"
+      ],
+      "ec_numbers": [
+        "232-352-8"
+      ],
+      "formulator_tip": "Only IFRA-compliant rectified distillates (<=0.4% max in finished product) are allowed; crude exudates are prohibited under Annex II.",
+      "grouped_constituents": [
+        "Myroxylon Pereirae Oil",
+        "Myroxylon Pereirae Extract",
+        "Myroxylon Pereirae Resin Distillate"
+      ],
+      "grouping_label": "Myroxylon Pereirae Oil/Extract",
+      "id": "myroxylon-pereirae-oil-extract",
+      "inci_name": "Myroxylon Pereirae Oil/Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "balsam peru",
+        "myroxylon balsamum pereirae balsam oil",
+        "myroxylon pereirae resin"
+      ],
+      "normalized_name": "myroxylon pereirae oil extract",
+      "slug": "myroxylon-pereirae-oil-extract",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 154: crude Myroxylon pereirae exudate is banned (Annex II/1136), while purified extracts and distillates are capped at 0.4% and require individual allergen labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Damascone",
+        "Beta-Damascone",
+        "Delta-Damascone",
+        "Damascenone",
+        "Rose Ketone-4"
+      ],
+      "annex_iii_ref": "Annex III/157",
+      "cas_numbers": [
+        "43052-87-5",
+        "23726-94-5",
+        "24720-09-0",
+        "23696-85-7",
+        "57378-68-4",
+        "71048-82-3",
+        "23726-92-3",
+        "23726-91-2"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Rose Flower Oil/Extract (trace Damascenone)",
+        "Synthetic Fruity-Floral Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "245-845-8",
+        "246-430-4",
+        "245-833-2",
+        "260-709-8",
+        "275-156-8",
+        "245-843-7",
+        "245-842-1"
+      ],
+      "formulator_tip": "Even though Rose Otto contains trace Damascenone, synthetic fruity-berry and rose accords are the main triggers—sum all damascone/damascenone CAS rows into Rose Ketones.",
+      "grouped_constituents": [
+        "Alpha-Damascone",
+        "cis-Rose Ketone 1",
+        "trans-Rose Ketone 1",
+        "Damascenone (Rose Ketone 4)",
+        "Delta-Damascone (Rose Ketone 3)",
+        "trans-Rose Ketone 3",
+        "cis-Beta-Damascone",
+        "trans-Beta-Damascone"
+      ],
+      "grouping_label": "Rose Ketones",
+      "id": "rose-ketones",
+      "inci_name": "Rose Ketones",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "alpha-damascone",
+        "beta-damascone",
+        "damascenone",
+        "delta-damascone",
+        "rose ketone-4"
+      ],
+      "normalized_name": "rose ketones",
+      "slug": "rose-ketones",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 157 (absorbing deleted Entry 158): aggregates all damascone and damascenone isomers under the single label Rose Ketones, subject to a 0.02% total Annex III concentration cap.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "3-Propylidene-1(3H)-isobenzofuranone"
+      ],
+      "annex_iii_ref": "Annex III/175",
+      "cas_numbers": [
+        "17369-59-4"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Lovage Root Oil",
+        "Celery Seed Oil",
+        "Herbal Savory Accords"
+      ],
+      "ec_numbers": [
+        "241-402-8"
+      ],
+      "formulator_tip": "Watch both the 0.01% Annex III dermal restriction and the 0.001% leave-on declaration rule in botanical spa fragrances.",
+      "grouped_constituents": [
+        "3-Propylidenephthalide"
+      ],
+      "grouping_label": "3-Propylidenephthalide",
+      "id": "3-propylidenephthalide",
+      "inci_name": "3-Propylidenephthalide",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "3-propylidene-1 3h -isobenzofuranone"
+      ],
+      "normalized_name": "3-propylidenephthalide",
+      "slug": "3-propylidenephthalide",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 175: herbal-spicy lactone restricted to 0.01% max concentration in dermal products and requiring individual allergen labeling above 10 ppm / 100 ppm.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Verbena Absolute",
+        "Aloysia Citrodora Absolute"
+      ],
+      "annex_iii_ref": "Annex III/196",
+      "cas_numbers": [
+        "8024-12-2",
+        "85116-63-8"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Lemon Verbena Absolute"
+      ],
+      "ec_numbers": [
+        "285-515-0"
+      ],
+      "formulator_tip": "Never confuse steam-distilled Verbena essential oil (banned under Annex II/450) with Lippia Citriodora Absolute (capped at 0.2% under Annex III/196).",
+      "grouped_constituents": [
+        "Lippia Citriodora Absolute"
+      ],
+      "grouping_label": "Lippia Citriodora Absolute",
+      "id": "lippia-citriodora-absolute",
+      "inci_name": "Lippia Citriodora Absolute",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "aloysia citrodora absolute",
+        "verbena absolute"
+      ],
+      "normalized_name": "lippia citriodora absolute",
+      "slug": "lippia-citriodora-absolute",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 196: Verbena essential oils are banned (Annex II/450), while Lippia Citriodora Absolute is strictly capped at 0.2% in finished cosmetics and requires allergen labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Methyl 2-hydroxybenzoate",
+        "Wintergreen Ester"
+      ],
+      "annex_iii_ref": "Annex III/324",
+      "cas_numbers": [
+        "119-36-8"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Wintergreen Oil (Gaultheria Procumbens)",
+        "Sweet Birch Oil",
+        "Ylang-Ylang Oil (trace)"
+      ],
+      "ec_numbers": [
+        "204-317-8"
+      ],
+      "formulator_tip": "Wintergreen oil is ~98% Methyl Salicylate; check strict EU CMR-derived category caps (0.06% in leave-on skin creams, banned in products for children under 6 except toothpaste).",
+      "grouped_constituents": [
+        "Methyl Salicylate"
+      ],
+      "grouping_label": "Methyl Salicylate",
+      "id": "methyl-salicylate",
+      "inci_name": "Methyl Salicylate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "methyl 2-hydroxybenzoate",
+        "wintergreen ester"
+      ],
+      "normalized_name": "methyl salicylate",
+      "slug": "methyl-salicylate",
+      "summary": "Updated by Reg (EU) 2023/1545 Entry 324: restricted as a CMR Category 2 substance with strict product-type maximum concentrations (e.g. 0.06% leave-on face/body, 2.52% toothpaste) and mandatory allergen declaration.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Vertofix",
+        "Methyl Cedryl Ketone"
+      ],
+      "annex_iii_ref": "Annex III/327",
+      "cas_numbers": [
+        "32388-55-9"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Woody-Amber Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "251-020-3"
+      ],
+      "formulator_tip": "Very common in masculine, woody, and amber fine fragrances—nearly all woody Parfum compounds will now reveal Acetyl Cedrene on EU labels.",
+      "grouped_constituents": [
+        "Acetyl Cedrene"
+      ],
+      "grouping_label": "Acetyl Cedrene",
+      "id": "acetyl-cedrene",
+      "inci_name": "Acetyl Cedrene",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "methyl cedryl ketone",
+        "vertofix"
+      ],
+      "normalized_name": "acetyl cedrene",
+      "slug": "acetyl-cedrene",
+      "summary": "Entry 327 under Reg (EU) 2023/1545: widely used synthetic woody-musk ketone (Vertofix) newly elevated from generic Parfum disclosure to mandatory individual INCI labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Pentyl Salicylate",
+        "Pentyl 2-hydroxybenzoate"
+      ],
+      "annex_iii_ref": "Annex III/328",
+      "cas_numbers": [
+        "2050-08-0"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Clover, Orchid, and Fougère Compounds"
+      ],
+      "ec_numbers": [
+        "218-080-2"
+      ],
+      "formulator_tip": "Audit rinse-off shampoos and shower gels using traditional floral/fougère fragrances; levels above 0.01% now require explicit INCI naming.",
+      "grouped_constituents": [
+        "Amyl Salicylate"
+      ],
+      "grouping_label": "Amyl Salicylate",
+      "id": "amyl-salicylate",
+      "inci_name": "Amyl Salicylate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "pentyl 2-hydroxybenzoate",
+        "pentyl salicylate"
+      ],
+      "normalized_name": "amyl salicylate",
+      "slug": "amyl-salicylate",
+      "summary": "Entry 328 under Reg (EU) 2023/1545: herbal-floral salicylate ester extensively used in soaps, shampoos, and fougère perfumes.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "trans-Anethole",
+        "(E)-Anethole",
+        "1-Methoxy-4-(prop-1-en-1-yl)benzene"
+      ],
+      "annex_iii_ref": "Annex III/329",
+      "cas_numbers": [
+        "104-46-1",
+        "4180-23-8"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Star Anise Oil",
+        "Fennel Oil",
+        "Aniseed Oil",
+        "Basil Oil"
+      ],
+      "ec_numbers": [
+        "203-205-5",
+        "224-052-0"
+      ],
+      "formulator_tip": "Fennel and Star Anise essential oils contain 70–90% Anethole—check lip balms, toothpastes, and spa body oils for immediate threshold exceedance.",
+      "grouped_constituents": [
+        "Anethole",
+        "(E)-Anethole (trans-Anethole)"
+      ],
+      "grouping_label": "Anethole",
+      "id": "anethole",
+      "inci_name": "Anethole",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "1-methoxy-4- prop-1-en-1-yl benzene",
+        "e -anethole",
+        "trans-anethole"
+      ],
+      "normalized_name": "anethole",
+      "slug": "anethole",
+      "summary": "Entry 329 under Reg (EU) 2023/1545: sweet licorice-scented phenylpropene dominating star anise and fennel oils, covering both mixed and trans-isomer CAS numbers.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Benzoic Aldehyde",
+        "Almond Aldehyde"
+      ],
+      "annex_iii_ref": "Annex III/330",
+      "cas_numbers": [
+        "100-52-7"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Bitter Almond Oil",
+        "Cinnamon Bark Oil (trace)",
+        "Cherry/Marzipan Flavorings"
+      ],
+      "ec_numbers": [
+        "202-860-4"
+      ],
+      "formulator_tip": "Check both natural Bitter Almond flavor oils and benzoyl-containing botanical extracts; also watch Benzyl Alcohol oxidation.",
+      "grouped_constituents": [
+        "Benzaldehyde"
+      ],
+      "grouping_label": "Benzaldehyde",
+      "id": "benzaldehyde",
+      "inci_name": "Benzaldehyde",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "almond aldehyde",
+        "benzoic aldehyde"
+      ],
+      "normalized_name": "benzaldehyde",
+      "slug": "benzaldehyde",
+      "summary": "Entry 330 under Reg (EU) 2023/1545: classic bitter-almond and cherry aroma aldehyde newly subject to individual INCI disclosure above 10 ppm leave-on / 100 ppm rinse-off.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Bornan-2-one",
+        "d-Camphor",
+        "l-Camphor",
+        "dl-Camphor"
+      ],
+      "annex_iii_ref": "Annex III/331",
+      "cas_numbers": [
+        "76-22-2",
+        "21368-68-3",
+        "464-49-3",
+        "464-48-2"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Camphor Oil",
+        "Rosemary Oil",
+        "Lavandin Grosso Oil",
+        "Sage Oil",
+        "Eucalyptus Oil"
+      ],
+      "ec_numbers": [
+        "200-945-0",
+        "244-350-4",
+        "207-355-2",
+        "207-354-7"
+      ],
+      "formulator_tip": "Lavandin contains 10× more Camphor than true Lavandula Angustifolia; switching from Lavandin to fine Lavender can sometimes keep trace Camphor below 10 ppm.",
+      "grouped_constituents": [
+        "dl-Camphor",
+        "(+)-Camphor",
+        "(-)-Camphor"
+      ],
+      "grouping_label": "Camphor",
+      "id": "camphor",
+      "inci_name": "Camphor",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "bornan-2-one",
+        "d-camphor",
+        "dl-camphor",
+        "l-camphor"
+      ],
+      "normalized_name": "camphor",
+      "slug": "camphor",
+      "summary": "Entry 331 under Reg (EU) 2023/1545: bicyclic terpene ketone present naturally in rosemary (10–25%), lavandin (5–12%), and cooling balms, grouping d-, l-, and racemic forms.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Caryophyllene",
+        "trans-Caryophyllene"
+      ],
+      "annex_iii_ref": "Annex III/332",
+      "cas_numbers": [
+        "87-44-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Clove Oil",
+        "Black Pepper Oil",
+        "Ylang-Ylang Oil",
+        "Lavender Oil",
+        "Copaiba Balsam"
+      ],
+      "ec_numbers": [
+        "201-746-1"
+      ],
+      "formulator_tip": "Ylang-Ylang (10–15% Beta-Caryophyllene) and Lavender (3–5%) frequently aggregate past 0.001% in leave-on botanical serums.",
+      "grouped_constituents": [
+        "Beta-Caryophyllene"
+      ],
+      "grouping_label": "Beta-Caryophyllene",
+      "id": "beta-caryophyllene",
+      "inci_name": "Beta-Caryophyllene",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "caryophyllene",
+        "trans-caryophyllene"
+      ],
+      "normalized_name": "beta-caryophyllene",
+      "slug": "beta-caryophyllene",
+      "summary": "Entry 332 under Reg (EU) 2023/1545: ubiquitous woody-spicy sesquiterpene and air-oxidizable pre-hapten found across black pepper, clove, ylang-ylang, and lavender.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "l-Carvone",
+        "d-Carvone",
+        "p-Mentha-6,8-dien-2-one"
+      ],
+      "annex_iii_ref": "Annex III/333",
+      "cas_numbers": [
+        "99-49-0",
+        "6485-40-1",
+        "2244-16-8"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Mentha Viridis Leaf Oil (Spearmint)",
+        "Caraway Oil",
+        "Dill Seed Oil",
+        "Peppermint Oil (trace)"
+      ],
+      "ec_numbers": [
+        "202-759-5",
+        "229-352-5",
+        "218-827-2"
+      ],
+      "formulator_tip": "In lip balms and toothpastes flavored with Spearmint (Mentha Viridis Leaf Oil), both Carvone (Entry 333) and Mentha Viridis Leaf Oil (Entry 362) must be checked.",
+      "grouped_constituents": [
+        "Carvone",
+        "l-Carvone (Spearmint)",
+        "d-Carvone (Caraway)"
+      ],
+      "grouping_label": "Carvone",
+      "id": "carvone",
+      "inci_name": "Carvone",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "d-carvone",
+        "l-carvone",
+        "p-mentha-6 8-dien-2-one"
+      ],
+      "normalized_name": "carvone",
+      "slug": "carvone",
+      "summary": "Entry 333 under Reg (EU) 2023/1545: monoterpene ketone grouping l-Carvone (spearmint, ~60%) and d-Carvone (caraway) under the single INCI name Carvone.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Dimethylbenzyl Carbinyl Acetate",
+        "DMBCA",
+        "2-Methyl-1-phenylpropan-2-yl acetate"
+      ],
+      "annex_iii_ref": "Annex III/334",
+      "cas_numbers": [
+        "151-05-3"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Muguet, Rose, and Pear Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "205-781-3"
+      ],
+      "formulator_tip": "Suppliers often list DMBCA on legacy SDS sheets under 'Dimethylbenzyl Carbinyl Acetate'—map CAS 151-05-3 to official INCI Dimethyl Phenethyl Acetate.",
+      "grouped_constituents": [
+        "Dimethyl Phenethyl Acetate"
+      ],
+      "grouping_label": "Dimethyl Phenethyl Acetate",
+      "id": "dimethyl-phenethyl-acetate",
+      "inci_name": "Dimethyl Phenethyl Acetate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "2-methyl-1-phenylpropan-2-yl acetate",
+        "dimethylbenzyl carbinyl acetate",
+        "dmbca"
+      ],
+      "normalized_name": "dimethyl phenethyl acetate",
+      "slug": "dimethyl-phenethyl-acetate",
+      "summary": "Entry 334 under Reg (EU) 2023/1545: floral-fruity synthetic ester (DMBCA) widely used in fresh floral cosmetics and fine fragrances.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Oxacycloheptadecan-2-one",
+        "Hexadecanolide",
+        "Ambrettolide Analog"
+      ],
+      "annex_iii_ref": "Annex III/335",
+      "cas_numbers": [
+        "109-29-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Clean White-Musk Accords"
+      ],
+      "ec_numbers": [
+        "203-662-0"
+      ],
+      "formulator_tip": "Often paired with Hexamethylindanopyran (Galaxolide, Entry 336) in white-musk accords; check both musk entries on supplier allergen tables.",
+      "grouped_constituents": [
+        "Hexadecanolactone"
+      ],
+      "grouping_label": "Hexadecanolactone",
+      "id": "hexadecanolactone",
+      "inci_name": "Hexadecanolactone",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "ambrettolide analog",
+        "hexadecanolide",
+        "oxacycloheptadecan-2-one"
+      ],
+      "normalized_name": "hexadecanolactone",
+      "slug": "hexadecanolactone",
+      "summary": "Entry 335 under Reg (EU) 2023/1545: macrocyclic musk lactone providing soft skin-musk diffusion in modern fragrance bases.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Galaxolide",
+        "HHCB",
+        "1,3,4,6,7,8-Hexahydro-4,6,6,7,8,8-hexamethylcyclopenta[g]-2-benzopyran"
+      ],
+      "annex_iii_ref": "Annex III/336",
+      "cas_numbers": [
+        "1222-05-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Polycyclic Musk Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "214-946-9"
+      ],
+      "formulator_tip": "Because Galaxolide can make up 5–25% of commercial body-lotion fragrance oils, even a 0.1% fragrance load puts Hexamethylindanopyran well above 10 ppm.",
+      "grouped_constituents": [
+        "Hexamethylindanopyran"
+      ],
+      "grouping_label": "Hexamethylindanopyran",
+      "id": "hexamethylindanopyran",
+      "inci_name": "Hexamethylindanopyran",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "1 3 4 6 7 8-hexahydro-4 6 6 7 8 8-hexamethylcyclopenta g -2-benzopyran",
+        "galaxolide",
+        "hhcb"
+      ],
+      "normalized_name": "hexamethylindanopyran",
+      "slug": "hexamethylindanopyran",
+      "summary": "Entry 336 under Reg (EU) 2023/1545: Galaxolide (HHCB), one of the highest-volume synthetic clean musks in global personal care, now mandating explicit INCI disclosure.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Bergamol",
+        "3,7-Dimethylocta-1,6-dien-3-yl acetate"
+      ],
+      "annex_iii_ref": "Annex III/337",
+      "cas_numbers": [
+        "115-95-7"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Lavandula Oil/Extract",
+        "Citrus Aurantium Bergamia Peel Oil",
+        "Clary Sage Oil",
+        "Petitgrain Oil"
+      ],
+      "ec_numbers": [
+        "204-116-4"
+      ],
+      "formulator_tip": "One of the highest-impact 2023/1545 additions: practically every legacy Lavender or Bergamot SKU in the EU must add Linalyl Acetate to its label.",
+      "grouped_constituents": [
+        "Linalyl Acetate"
+      ],
+      "grouping_label": "Linalyl Acetate",
+      "id": "linalyl-acetate",
+      "inci_name": "Linalyl Acetate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "3 7-dimethylocta-1 6-dien-3-yl acetate",
+        "bergamol"
+      ],
+      "normalized_name": "linalyl acetate",
+      "slug": "linalyl-acetate",
+      "summary": "Entry 337 under Reg (EU) 2023/1545: floral-citrus ester composing 25–45% of Lavender and Bergamot oils. Newly requires individual INCI labeling alongside Linalool.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "l-Menthol",
+        "dl-Menthol",
+        "d-Menthol",
+        "2-Isopropyl-5-methylcyclohexanol"
+      ],
+      "annex_iii_ref": "Annex III/338",
+      "cas_numbers": [
+        "89-78-1",
+        "1490-04-6",
+        "2216-51-5",
+        "15356-60-2"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Mentha Piperita Oil",
+        "Cornmint Oil (Mentha Arvensis)",
+        "Mentha Viridis Leaf Oil (trace)"
+      ],
+      "ec_numbers": [
+        "201-939-0",
+        "216-074-4",
+        "218-690-9",
+        "239-387-8"
+      ],
+      "formulator_tip": "Remember to sum crystalline Menthol cooling actives together with Menthol naturally present (~40%) inside Peppermint Oil.",
+      "grouped_constituents": [
+        "dl-Menthol",
+        "l-Menthol",
+        "d-Menthol"
+      ],
+      "grouping_label": "Menthol",
+      "id": "menthol",
+      "inci_name": "Menthol",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "2-isopropyl-5-methylcyclohexanol",
+        "d-menthol",
+        "dl-menthol",
+        "l-menthol"
+      ],
+      "normalized_name": "menthol",
+      "slug": "menthol",
+      "summary": "Entry 338 under Reg (EU) 2023/1545: cooling monoterpene alcohol uniting all Menthol stereoisomers. Applies whether added as crystalline Menthol or via Peppermint/Cornmint oil.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Sandalore",
+        "Ebanol Analog",
+        "3-Methyl-5-(2,2,3-trimethyl-3-cyclopenten-1-yl)pent-4-en-2-ol"
+      ],
+      "annex_iii_ref": "Annex III/339",
+      "cas_numbers": [
+        "67801-20-1"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Sandalwood Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "267-140-4"
+      ],
+      "formulator_tip": "Long INCI token—factor Trimethylcyclopentenyl Methylisopentenol character count early into small cosmetic carton and tube artwork.",
+      "grouped_constituents": [
+        "Trimethylcyclopentenyl Methylisopentenol"
+      ],
+      "grouping_label": "Trimethylcyclopentenyl Methylisopentenol",
+      "id": "trimethylcyclopentenyl-methylisopentenol",
+      "inci_name": "Trimethylcyclopentenyl Methylisopentenol",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "3-methyl-5- 2 2 3-trimethyl-3-cyclopenten-1-yl pent-4-en-2-ol",
+        "ebanol analog",
+        "sandalore"
+      ],
+      "normalized_name": "trimethylcyclopentenyl methylisopentenol",
+      "slug": "trimethylcyclopentenyl-methylisopentenol",
+      "summary": "Entry 339 under Reg (EU) 2023/1545: widely used synthetic sandalwood alcohol (Ebanol) replacing natural Santalum album in fine fragrance and body care.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "2-Hydroxybenzaldehyde",
+        "Salicylic Aldehyde"
+      ],
+      "annex_iii_ref": "Annex III/340",
+      "cas_numbers": [
+        "90-02-8"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Meadowsweet Extract (trace)",
+        "Spiraea Ulmaria",
+        "Almond-Herbal Accords"
+      ],
+      "ec_numbers": [
+        "201-961-0"
+      ],
+      "formulator_tip": "Check botanical meadowsweet or wintergreen-adjacent extracts for trace Salicylaldehyde even when no synthetic fragrance is added.",
+      "grouped_constituents": [
+        "Salicylaldehyde"
+      ],
+      "grouping_label": "Salicylaldehyde",
+      "id": "salicylaldehyde",
+      "inci_name": "Salicylaldehyde",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "2-hydroxybenzaldehyde",
+        "salicylic aldehyde"
+      ],
+      "normalized_name": "salicylaldehyde",
+      "slug": "salicylaldehyde",
+      "summary": "Entry 340 under Reg (EU) 2023/1545: phenolic aromatic aldehyde occurring in meadowsweet botanical extracts and sweet almond-hay fragrance accords.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Santalol",
+        "Beta-Santalol",
+        "cis-alpha-Santalol",
+        "cis-beta-Santalol"
+      ],
+      "annex_iii_ref": "Annex III/341",
+      "cas_numbers": [
+        "11031-45-1",
+        "115-71-9",
+        "77-42-9"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Santalum Album Oil",
+        "Santalum Spicatum (Australian Sandalwood) Oil"
+      ],
+      "ec_numbers": [
+        "234-262-4",
+        "204-102-8",
+        "201-027-2"
+      ],
+      "formulator_tip": "Australian Sandalwood (Santalum spicatum) avoids Entry 367 (Santalum Album Oil) but STILL triggers Entry 341 (Santalol) and Farnesol!",
+      "grouped_constituents": [
+        "Santalol (mixed isomers)",
+        "Alpha-Santalol",
+        "Beta-Santalol"
+      ],
+      "grouping_label": "Santalol",
+      "id": "santalol",
+      "inci_name": "Santalol",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "alpha-santalol",
+        "beta-santalol",
+        "cis-alpha-santalol",
+        "cis-beta-santalol"
+      ],
+      "normalized_name": "santalol",
+      "slug": "santalol",
+      "summary": "Entry 341 under Reg (EU) 2023/1545: sesquiterpene alcohol isomers making up 65–85% of sandalwood oils. Tracked independently from Santalum Album Oil (Entry 367).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "(1R,2R,8aS)-1-(3-Hydroxy-3-methylpent-4-en-1-yl)-2,5,5,8a-tetramethyldecahydronaphthalen-2-ol"
+      ],
+      "annex_iii_ref": "Annex III/342",
+      "cas_numbers": [
+        "515-03-7"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Clary Sage Absolute / Concrete (Salvia Sclarea)"
+      ],
+      "ec_numbers": [
+        "208-194-0"
+      ],
+      "formulator_tip": "High-purity biotech Sclareol and Clary Sage extracts should be verified by GC-MS to ensure residual Sclareol below 10 ppm or labeled on pack.",
+      "grouped_constituents": [
+        "Sclareol"
+      ],
+      "grouping_label": "Sclareol",
+      "id": "sclareol",
+      "inci_name": "Sclareol",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "1r 2r 8as -1- 3-hydroxy-3-methylpent-4-en-1-yl -2 5 5 8a-tetramethyldecahydronaphthalen-2-ol"
+      ],
+      "normalized_name": "sclareol",
+      "slug": "sclareol",
+      "summary": "Entry 342 under Reg (EU) 2023/1545: diterpene alcohol occurring in Clary Sage concrete/absolute and used as a fixative and Ambroxide precursor.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Terpineol",
+        "Beta-Terpineol",
+        "Gamma-Terpineol",
+        "Mixed Terpineols"
+      ],
+      "annex_iii_ref": "Annex III/343",
+      "cas_numbers": [
+        "8000-41-7",
+        "98-55-5",
+        "138-87-4",
+        "586-81-2"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Pine Oil",
+        "Ravintsara Oil",
+        "Eucalyptus Oil",
+        "Tea Tree Oil",
+        "Lavandula Oil",
+        "Neroli"
+      ],
+      "ec_numbers": [
+        "232-268-1",
+        "202-680-6",
+        "205-342-6",
+        "209-584-3"
+      ],
+      "formulator_tip": "Present at 0.5–4% across dozens of steam-distilled essential oils; aggregate small 0.5–1% contributions across multiple botanical oils.",
+      "grouped_constituents": [
+        "Terpineol (mixed isomers)",
+        "Alpha-Terpineol",
+        "Beta-Terpineol",
+        "Gamma-Terpineol"
+      ],
+      "grouping_label": "Terpineol",
+      "id": "terpineol",
+      "inci_name": "Terpineol",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "alpha-terpineol",
+        "beta-terpineol",
+        "gamma-terpineol",
+        "mixed terpineols"
+      ],
+      "normalized_name": "terpineol",
+      "slug": "terpineol",
+      "summary": "Entry 343 under Reg (EU) 2023/1545: lilac-pine monoterpene alcohol grouping alpha-, beta-, and gamma-terpineol isomers under the single label Terpineol.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "OTNE",
+        "Iso E Super",
+        "1-(1,2,3,4,5,6,7,8-Octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one"
+      ],
+      "annex_iii_ref": "Annex III/344",
+      "cas_numbers": [
+        "54464-57-2",
+        "54464-59-4",
+        "68155-66-8",
+        "68155-67-9"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Synthetic Woody-Amber Fragrance Bases (Iso E Super)"
+      ],
+      "ec_numbers": [
+        "259-174-3",
+        "259-175-9",
+        "268-978-3",
+        "268-979-9"
+      ],
+      "formulator_tip": "At 40 characters, Tetramethyl Acetyloctahydronaphthalenes is the longest INCI allergen name—reserve label space early for virtually any modern designer-style scent.",
+      "grouped_constituents": [
+        "OTNE Main Isomer (CAS 54464-57-2)",
+        "OTNE Minor Isomers (CAS 54464-59-4, 68155-66-8, 68155-67-9)"
+      ],
+      "grouping_label": "Tetramethyl Acetyloctahydronaphthalenes",
+      "id": "tetramethyl-acetyloctahydronaphthalenes",
+      "inci_name": "Tetramethyl Acetyloctahydronaphthalenes",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "1- 1 2 3 4 5 6 7 8-octahydro-2 3 8 8-tetramethyl-2-naphthyl ethan-1-one",
+        "iso e super",
+        "otne"
+      ],
+      "normalized_name": "tetramethyl acetyloctahydronaphthalenes",
+      "slug": "tetramethyl-acetyloctahydronaphthalenes",
+      "summary": "Entry 344 under Reg (EU) 2023/1545: Iso E Super (OTNE), one of modern perfumery's highest-volume synthetic woody-velvet molecules, now mandating explicit INCI disclosure.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Majantol",
+        "2,2-Dimethyl-3-(3-methylphenyl)propan-1-ol"
+      ],
+      "annex_iii_ref": "Annex III/345",
+      "cas_numbers": [
+        "103694-68-4"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Lily-of-the-Valley (Lilial-Replacement) Bases"
+      ],
+      "ec_numbers": [
+        "403-140-4"
+      ],
+      "formulator_tip": "Check post-2022 Lilial-free reformulated fragrances carefully—many replaced Lilial with Majantol, which now triggers Entry 345.",
+      "grouped_constituents": [
+        "Trimethylbenzenepropanol"
+      ],
+      "grouping_label": "Trimethylbenzenepropanol",
+      "id": "trimethylbenzenepropanol",
+      "inci_name": "Trimethylbenzenepropanol",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "2 2-dimethyl-3- 3-methylphenyl propan-1-ol",
+        "majantol"
+      ],
+      "normalized_name": "trimethylbenzenepropanol",
+      "slug": "trimethylbenzenepropanol",
+      "summary": "Entry 345 under Reg (EU) 2023/1545: Majantol, a widely adopted muguet floral alcohol used to replace banned Lilial (BMHCA), now requiring individual INCI labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "4-Hydroxy-3-methoxybenzaldehyde"
+      ],
+      "annex_iii_ref": "Annex III/346",
+      "cas_numbers": [
+        "121-33-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Vanilla Planifolia Fruit Extract",
+        "Benzoin Siam Resinoid",
+        "Peru Balsam (trace)"
+      ],
+      "ec_numbers": [
+        "204-465-2"
+      ],
+      "formulator_tip": "Remember that Vanilla Planifolia Fruit Extract / Tincture introduces natural Vanillin—measure natural Vanillin content in lip balms and gourmand creams.",
+      "grouped_constituents": [
+        "Vanillin"
+      ],
+      "grouping_label": "Vanillin",
+      "id": "vanillin",
+      "inci_name": "Vanillin",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "4-hydroxy-3-methoxybenzaldehyde"
+      ],
+      "normalized_name": "vanillin",
+      "slug": "vanillin",
+      "summary": "Entry 346 under Reg (EU) 2023/1545: ubiquitous vanilla-gourmand phenolic aldehyde newly mandated for individual disclosure in skin care, lip balms, and body care.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Cananga Odorata Flower Oil",
+        "Cananga Odorata Flower Extract",
+        "Ylang-Ylang Oil"
+      ],
+      "annex_iii_ref": "Annex III/347",
+      "cas_numbers": [
+        "8006-81-3",
+        "83863-30-3",
+        "68606-83-7",
+        "93686-30-7"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Ylang-Ylang Extra / Complete",
+        "Cananga Essential Oil"
+      ],
+      "ec_numbers": [
+        "281-092-1",
+        "297-681-1"
+      ],
+      "formulator_tip": "Any formula dosing Ylang-Ylang >0.001% leave-on must list Cananga Odorata Oil/Extract IN ADDITION to its Beta-Caryophyllene, Linalool, Benzyl Benzoate, and Farnesol fractions.",
+      "grouped_constituents": [
+        "Cananga Odorata Flower Oil",
+        "Cananga Odorata Flower Extract",
+        "Ylang-Ylang Fractions I/II/III/Extra"
+      ],
+      "grouping_label": "Cananga Odorata Oil/Extract",
+      "id": "cananga-odorata-oil-extract",
+      "inci_name": "Cananga Odorata Oil/Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "cananga odorata flower extract",
+        "cananga odorata flower oil",
+        "ylang-ylang oil"
+      ],
+      "normalized_name": "cananga odorata oil extract",
+      "slug": "cananga-odorata-oil-extract",
+      "summary": "Entry 347 under Reg (EU) 2023/1545: groups all Ylang-Ylang and Cananga essential oils, absolutes, and fractions under Cananga Odorata Oil/Extract.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Cassia Oil",
+        "Chinese Cinnamon Leaf/Twig Oil",
+        "Cinnamomum Cassia Oil"
+      ],
+      "annex_iii_ref": "Annex III/348",
+      "cas_numbers": [
+        "8007-80-5",
+        "84961-46-6"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Cassia Essential Oil"
+      ],
+      "ec_numbers": [
+        "284-635-0"
+      ],
+      "formulator_tip": "Check IFRA Category caps carefully—Cinnamal limits usually cap Cassia oil far below 0.1% in leave-on skin products.",
+      "grouped_constituents": [
+        "Cinnamomum Cassia Leaf Oil"
+      ],
+      "grouping_label": "Cinnamomum Cassia Leaf Oil",
+      "id": "cinnamomum-cassia-leaf-oil",
+      "inci_name": "Cinnamomum Cassia Leaf Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "cassia oil",
+        "chinese cinnamon leaf twig oil",
+        "cinnamomum cassia oil"
+      ],
+      "normalized_name": "cinnamomum cassia leaf oil",
+      "slug": "cinnamomum-cassia-leaf-oil",
+      "summary": "Entry 348 under Reg (EU) 2023/1545: Cassia oil rich in Cinnamal (70–85%) and Coumarin, now independently declarable above statutory thresholds.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Cinnamon Bark Oil",
+        "Cinnamomum Verum Bark Oil"
+      ],
+      "annex_iii_ref": "Annex III/349",
+      "cas_numbers": [
+        "8015-91-6",
+        "84649-98-9"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Ceylon Cinnamon Bark Oil"
+      ],
+      "ec_numbers": [
+        "283-479-0"
+      ],
+      "formulator_tip": "Do not mix up Cinnamon Bark Oil (Entry 349, high Cinnamal) with Cinnamon Leaf Oil (not an independent Entry 349 oil, though high in Eugenol).",
+      "grouped_constituents": [
+        "Cinnamomum Zeylanicum Bark Oil"
+      ],
+      "grouping_label": "Cinnamomum Zeylanicum Bark Oil",
+      "id": "cinnamomum-zeylanicum-bark-oil",
+      "inci_name": "Cinnamomum Zeylanicum Bark Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "cinnamomum verum bark oil",
+        "cinnamon bark oil"
+      ],
+      "normalized_name": "cinnamomum zeylanicum bark oil",
+      "slug": "cinnamomum-zeylanicum-bark-oil",
+      "summary": "Entry 349 under Reg (EU) 2023/1545: Ceylon Cinnamon bark essential oil carrying high Cinnamal and Eugenol levels, now individually declarable.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Neroli Oil",
+        "Citrus Aurantium Amara Flower Oil",
+        "Citrus Aurantium Dulcis Flower Oil"
+      ],
+      "annex_iii_ref": "Annex III/350",
+      "cas_numbers": [
+        "72968-50-4",
+        "8028-48-6",
+        "8016-38-4"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Neroli Essential Oil",
+        "Orange Blossom Oil"
+      ],
+      "ec_numbers": [
+        "277-143-2",
+        "232-433-8"
+      ],
+      "formulator_tip": "Note that Orange Flower Hydrosol (Citrus Aurantium Amara Flower Water) is only affected if essential oil carryover crosses 10 ppm, whereas pure Neroli oil triggers immediately.",
+      "grouped_constituents": [
+        "Citrus Aurantium Amara Flower Oil (Neroli)",
+        "Citrus Aurantium Dulcis Flower Oil"
+      ],
+      "grouping_label": "Citrus Aurantium Flower Oil",
+      "id": "citrus-aurantium-flower-oil",
+      "inci_name": "Citrus Aurantium Flower Oil",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "citrus aurantium amara flower oil",
+        "citrus aurantium dulcis flower oil",
+        "neroli oil"
+      ],
+      "normalized_name": "citrus aurantium flower oil",
+      "slug": "citrus-aurantium-flower-oil",
+      "summary": "Entry 350 under Reg (EU) 2023/1545: groups bitter and sweet orange blossom essential oils (Neroli) under the single INCI designation Citrus Aurantium Flower Oil.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Citrus Aurantium Dulcis Peel Oil",
+        "Citrus Aurantium Amara Peel Oil",
+        "Citrus Sinensis Peel Oil",
+        "Sweet Orange Peel Oil",
+        "Bitter Orange Peel Oil"
+      ],
+      "annex_iii_ref": "Annex III/351",
+      "cas_numbers": [
+        "68916-04-1",
+        "72968-50-4",
+        "97766-30-8",
+        "8028-48-6",
+        "8008-57-9"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Sweet Orange Essential Oil",
+        "Bitter Orange Peel Oil",
+        "Blood Orange Oil"
+      ],
+      "ec_numbers": [
+        "277-143-2",
+        "307-891-8",
+        "232-433-8"
+      ],
+      "formulator_tip": "One of the most triggered entries in EU cosmetics: replace legacy label token 'Citrus Aurantium Dulcis Peel Oil' with the grouped label 'Citrus Aurantium Peel Oil' (or list per Annex III rules) and declare ~95% Limonene.",
+      "grouped_constituents": [
+        "Citrus Aurantium Dulcis (Sweet Orange) Peel Oil",
+        "Citrus Aurantium Amara (Bitter Orange) Peel Oil",
+        "Citrus Sinensis Peel Oil Expressed"
+      ],
+      "grouping_label": "Citrus Aurantium Peel Oil",
+      "id": "citrus-aurantium-peel-oil",
+      "inci_name": "Citrus Aurantium Peel Oil",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "bitter orange peel oil",
+        "citrus aurantium amara peel oil",
+        "citrus aurantium dulcis peel oil",
+        "citrus sinensis peel oil",
+        "sweet orange peel oil"
+      ],
+      "normalized_name": "citrus aurantium peel oil",
+      "slug": "citrus-aurantium-peel-oil",
+      "summary": "Entry 351 under Reg (EU) 2023/1545: unifies both sweet orange (C. aurantium dulcis / C. sinensis) and bitter orange (C. aurantium amara) peel oils under Citrus Aurantium Peel Oil.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Bergamot Oil",
+        "Citrus Bergamia Peel Oil Expressed",
+        "Bergamot Peel Oil FCF"
+      ],
+      "annex_iii_ref": "Annex III/352",
+      "cas_numbers": [
+        "8007-75-8",
+        "89957-91-5",
+        "68648-33-9",
+        "85049-52-1"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Bergamot Peel Oil",
+        "Bergamot FCF Oil"
+      ],
+      "ec_numbers": [
+        "616-915-9",
+        "289-612-9"
+      ],
+      "formulator_tip": "Always use Bergamot FCF (bergapten-free) in leave-on sun-exposed formulas to comply with EU furocoumarin phototoxicity limits (<=15 ppm in finished leave-on).",
+      "grouped_constituents": [
+        "Citrus Aurantium Bergamia Peel Oil",
+        "Bergamot FCF / Bergapten-Free Oil"
+      ],
+      "grouping_label": "Citrus Aurantium Bergamia Peel Oil",
+      "id": "citrus-aurantium-bergamia-peel-oil",
+      "inci_name": "Citrus Aurantium Bergamia Peel Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "bergamot oil",
+        "bergamot peel oil fcf",
+        "citrus bergamia peel oil expressed"
+      ],
+      "normalized_name": "citrus aurantium bergamia peel oil",
+      "slug": "citrus-aurantium-bergamia-peel-oil",
+      "summary": "Entry 352 under Reg (EU) 2023/1545: Bergamot peel oil (including FCF/bergapten-free grades). Triggers mandatory labeling above 0.001% leave-on / 0.01% rinse-off alongside Limonene, Linalyl Acetate, and Linalool.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Lemon Peel Oil",
+        "Citrus Medica Limonum Peel Oil"
+      ],
+      "annex_iii_ref": "Annex III/353",
+      "cas_numbers": [
+        "84929-31-7",
+        "8008-56-8"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Cold-Pressed Lemon Peel Oil",
+        "Steam-Distilled Lemon Oil"
+      ],
+      "ec_numbers": [
+        "284-515-8"
+      ],
+      "formulator_tip": "Cold-pressed Lemon Peel Oil is phototoxic above 2% in leave-on skin care under IFRA; steam-distilled or furocoumarin-free grades avoid phototoxicity while keeping Entry 353 labeling.",
+      "grouped_constituents": [
+        "Citrus Limon Peel Oil"
+      ],
+      "grouping_label": "Citrus Limon Peel Oil",
+      "id": "citrus-limon-peel-oil",
+      "inci_name": "Citrus Limon Peel Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "citrus medica limonum peel oil",
+        "lemon peel oil"
+      ],
+      "normalized_name": "citrus limon peel oil",
+      "slug": "citrus-limon-peel-oil",
+      "summary": "Entry 353 under Reg (EU) 2023/1545: expressed and distilled lemon peel oils, also carrying significant Limonene (~66%), Pinene (~12%), and Citral (~2–3%) fractions.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Cymbopogon Citratus Leaf Oil",
+        "Cymbopogon Flexuosus Oil",
+        "Cymbopogon Schoenanthus Oil"
+      ],
+      "annex_iii_ref": "Annex III/354",
+      "cas_numbers": [
+        "8007-02-1",
+        "89998-16-3",
+        "91844-92-7"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "East Indian Lemongrass Oil",
+        "West Indian Lemongrass Oil"
+      ],
+      "ec_numbers": [
+        "289-754-1",
+        "295-161-9"
+      ],
+      "formulator_tip": "Lemongrass contains 70–85% Citral (Entry 70) plus Geraniol and Limonene—verify both IFRA dermal limits for Citral and Entry 354 disclosure.",
+      "grouped_constituents": [
+        "Cymbopogon Citratus Oil",
+        "Cymbopogon Flexuosus Oil",
+        "Cymbopogon Schoenanthus Oil"
+      ],
+      "grouping_label": "Lemongrass Oil",
+      "id": "lemongrass-oil",
+      "inci_name": "Lemongrass Oil",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "cymbopogon citratus leaf oil",
+        "cymbopogon flexuosus oil",
+        "cymbopogon schoenanthus oil"
+      ],
+      "normalized_name": "lemongrass oil",
+      "slug": "lemongrass-oil",
+      "summary": "Entry 354 under Reg (EU) 2023/1545: unifies Cymbopogon citratus, flexuosus, and schoenanthus essential oils under the mandatory label Lemongrass Oil.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Eucalyptus Globulus Leaf Oil",
+        "Eucalyptus Globulus Leaf/Twig Oil",
+        "Blue Gum Eucalyptus Oil"
+      ],
+      "annex_iii_ref": "Annex III/355",
+      "cas_numbers": [
+        "8000-48-4",
+        "97926-40-4"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Eucalyptus Globulus Essential Oil"
+      ],
+      "ec_numbers": [
+        "616-775-9",
+        "308-257-3"
+      ],
+      "formulator_tip": "Also accounts for ~6% Limonene and ~4% Pinene; check Eucalyptus Globulus Oil separately from Eucalyptus Radiata or Citriodora.",
+      "grouped_constituents": [
+        "Eucalyptus Globulus Leaf Oil",
+        "Eucalyptus Globulus Leaf/Twig Oil"
+      ],
+      "grouping_label": "Eucalyptus Globulus Oil",
+      "id": "eucalyptus-globulus-oil",
+      "inci_name": "Eucalyptus Globulus Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "blue gum eucalyptus oil",
+        "eucalyptus globulus leaf oil",
+        "eucalyptus globulus leaf twig oil"
+      ],
+      "normalized_name": "eucalyptus globulus oil",
+      "slug": "eucalyptus-globulus-oil",
+      "summary": "Entry 355 under Reg (EU) 2023/1545: Tasmanian Blue Gum eucalyptus essential oil, heavily used in spa cleansers, scalp shampoos, and respiratory chest balms.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Clove Oil",
+        "Eugenia Caryophyllus Bud Oil",
+        "Eugenia Caryophyllus Leaf Oil",
+        "Syzygium Aromaticum Oil"
+      ],
+      "annex_iii_ref": "Annex III/356",
+      "cas_numbers": [
+        "8000-34-8",
+        "8015-97-2",
+        "84961-50-2"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Clove Bud Essential Oil",
+        "Clove Leaf Oil"
+      ],
+      "ec_numbers": [
+        "284-638-7"
+      ],
+      "formulator_tip": "Because clove bud oil carries up to 85% Eugenol and 10% Eugenyl Acetate, a single drop triggers Entries 356, 71, and 368 simultaneously.",
+      "grouped_constituents": [
+        "Eugenia Caryophyllus Bud Oil",
+        "Eugenia Caryophyllus Leaf Oil",
+        "Eugenia Caryophyllus Stem Oil",
+        "Eugenia Caryophyllus Flower Oil"
+      ],
+      "grouping_label": "Eugenia Caryophyllus Oil",
+      "id": "eugenia-caryophyllus-oil",
+      "inci_name": "Eugenia Caryophyllus Oil",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "clove oil",
+        "eugenia caryophyllus bud oil",
+        "eugenia caryophyllus leaf oil",
+        "syzygium aromaticum oil"
+      ],
+      "normalized_name": "eugenia caryophyllus oil",
+      "slug": "eugenia-caryophyllus-oil",
+      "summary": "Entry 356 under Reg (EU) 2023/1545: groups clove bud, leaf, stem, and flower oils under Eugenia Caryophyllus Oil alongside their high Eugenol (75–90%) and Eugenyl Acetate content.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Jasminum Oil/Extract",
+        "Jasminum Officinale Oil",
+        "Jasminum Grandiflorum Flower Extract",
+        "Jasmine Absolute"
+      ],
+      "annex_iii_ref": "Annex III/357",
+      "cas_numbers": [
+        "84776-64-7",
+        "90045-94-6",
+        "8022-96-6",
+        "8024-43-9"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Jasmine Grandiflorum Absolute",
+        "Jasmine Sambac (note: check CAS scope)"
+      ],
+      "ec_numbers": [
+        "283-993-5",
+        "289-960-1"
+      ],
+      "formulator_tip": "Jasmine Grandiflorum absolute also brings Benzyl Benzoate, Linalool, Benzyl Alcohol, and Eugenol—and carries an IFRA 0.7% dermal limit in Cat 4.",
+      "grouped_constituents": [
+        "Jasminum Grandiflorum Flower Extract",
+        "Jasminum Officinale Oil",
+        "Jasminum Officinale Flower Extract"
+      ],
+      "grouping_label": "Jasmine Oil/Extract",
+      "id": "jasmine-oil-extract",
+      "inci_name": "Jasmine Oil/Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "jasmine absolute",
+        "jasminum grandiflorum flower extract",
+        "jasminum officinale oil",
+        "jasminum oil extract"
+      ],
+      "normalized_name": "jasmine oil extract",
+      "slug": "jasmine-oil-extract",
+      "summary": "Entry 357 under Reg (EU) 2023/1545: groups Jasminum officinale and Jasminum grandiflorum oils/extracts under the official EU INCI label Jasmine Oil/Extract.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Juniperus Virginiana Wood Oil",
+        "Cedarwood Oil Virginia"
+      ],
+      "annex_iii_ref": "Annex III/358",
+      "cas_numbers": [
+        "8000-27-9",
+        "85085-41-2"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Virginia Cedarwood Essential Oil"
+      ],
+      "ec_numbers": [
+        "285-370-3"
+      ],
+      "formulator_tip": "Virginia Cedarwood (Juniperus Virginiana) is botanically distinct from Atlas Cedarwood (Cedrus Atlantica, Entry 122)—verify supplier botanical species.",
+      "grouped_constituents": [
+        "Juniperus Virginiana Wood Oil"
+      ],
+      "grouping_label": "Juniperus Virginiana Oil",
+      "id": "juniperus-virginiana-oil",
+      "inci_name": "Juniperus Virginiana Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "cedarwood oil virginia",
+        "juniperus virginiana wood oil"
+      ],
+      "normalized_name": "juniperus virginiana oil",
+      "slug": "juniperus-virginiana-oil",
+      "summary": "Entry 358 under Reg (EU) 2023/1545: Eastern Red / Virginia Cedarwood oil newly mandated for individual disclosure above 10 ppm leave-on / 100 ppm rinse-off.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Laurus Nobilis Oil",
+        "Bay Laurel Oil",
+        "Sweet Bay Leaf Oil"
+      ],
+      "annex_iii_ref": "Annex III/359",
+      "cas_numbers": [
+        "8002-41-3",
+        "8007-48-5",
+        "84603-73-6"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Bay Laurel Essential Oil"
+      ],
+      "ec_numbers": [
+        "283-272-5"
+      ],
+      "formulator_tip": "Traditional Aleppo-style laurel soaps use fixed laurel berry oil—confirm whether your supplier material is leaf essential oil (Entry 359) or berry oil and verify methyleugenol limits.",
+      "grouped_constituents": [
+        "Laurus Nobilis Leaf Oil"
+      ],
+      "grouping_label": "Laurus Nobilis Leaf Oil",
+      "id": "laurus-nobilis-leaf-oil",
+      "inci_name": "Laurus Nobilis Leaf Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "bay laurel oil",
+        "laurus nobilis oil",
+        "sweet bay leaf oil"
+      ],
+      "normalized_name": "laurus nobilis leaf oil",
+      "slug": "laurus-nobilis-leaf-oil",
+      "summary": "Entry 359 under Reg (EU) 2023/1545: Bay Laurel leaf essential oil (note: Laurus nobilis seed oil remains prohibited in cosmetics under Annex II).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Lavandula Angustifolia Oil",
+        "Lavandula Hybrida Oil",
+        "Lavandula Latifolia Oil",
+        "Lavender Oil",
+        "Lavandin Oil"
+      ],
+      "annex_iii_ref": "Annex III/360",
+      "cas_numbers": [
+        "8000-28-0",
+        "90063-37-9",
+        "8022-15-9",
+        "91722-69-9",
+        "93455-96-0",
+        "93455-97-1",
+        "92623-76-2",
+        "84776-65-8",
+        "8016-78-2"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Fine Lavender Oil",
+        "Lavandin Grosso / Abrialis",
+        "Spike Lavender Oil"
+      ],
+      "ec_numbers": [
+        "289-995-2",
+        "294-470-6",
+        "297-385-2",
+        "296-408-3",
+        "283-994-0"
+      ],
+      "formulator_tip": "Any formula using >0.001% leave-on Lavender must now declare Lavandula Oil/Extract IN ADDITION to its ~42% Linalyl Acetate and ~34% Linalool content.",
+      "grouped_constituents": [
+        "Lavandula Angustifolia (Lavender) Oil",
+        "Lavandula Hybrida (Lavandin) Oil/Extract",
+        "Lavandula Latifolia (Spike Lavender) Oil"
+      ],
+      "grouping_label": "Lavandula Oil/Extract",
+      "id": "lavandula-oil-extract",
+      "inci_name": "Lavandula Oil/Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "lavandin oil",
+        "lavandula angustifolia oil",
+        "lavandula hybrida oil",
+        "lavandula latifolia oil",
+        "lavender oil"
+      ],
+      "normalized_name": "lavandula oil extract",
+      "slug": "lavandula-oil-extract",
+      "summary": "Entry 360 under Reg (EU) 2023/1545: one of the highest-impact new entries, unifying all Lavender, Lavandin, and Spike Lavender oils and extracts under Lavandula Oil/Extract.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Peppermint Oil",
+        "Mentha Piperita Leaf Oil"
+      ],
+      "annex_iii_ref": "Annex III/361",
+      "cas_numbers": [
+        "8006-90-4",
+        "84082-70-2"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Peppermint Essential Oil"
+      ],
+      "ec_numbers": [
+        "282-015-4"
+      ],
+      "formulator_tip": "Peppermint Oil brings ~40% Menthol (Entry 338), Limonene (Entry 88), and Pinene (Entry 371)—lip balms >0.003% trigger Menthol too.",
+      "grouped_constituents": [
+        "Mentha Piperita Oil"
+      ],
+      "grouping_label": "Mentha Piperita Oil",
+      "id": "mentha-piperita-oil",
+      "inci_name": "Mentha Piperita Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "mentha piperita leaf oil",
+        "peppermint oil"
+      ],
+      "normalized_name": "mentha piperita oil",
+      "slug": "mentha-piperita-oil",
+      "summary": "Entry 361 under Reg (EU) 2023/1545: Peppermint essential oil widely used in lip balms, foot creams, shampoos, and toothpastes, newly requiring explicit allergen disclosure.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Spearmint Oil",
+        "Mentha Spicata Herb Oil",
+        "Spearmint Leaf Oil"
+      ],
+      "annex_iii_ref": "Annex III/362",
+      "cas_numbers": [
+        "8008-79-5",
+        "84696-51-5"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Spearmint Essential Oil"
+      ],
+      "ec_numbers": [
+        "283-656-2",
+        "616-927-4"
+      ],
+      "formulator_tip": "Pairing Spearmint with Peppermint in oral/lip products aggregates Limonene and Pinene while triggering Carvone (Entry 333) and Menthol (Entry 338).",
+      "grouped_constituents": [
+        "Mentha Viridis Leaf Oil",
+        "Mentha Spicata Oil"
+      ],
+      "grouping_label": "Mentha Viridis Leaf Oil",
+      "id": "mentha-viridis-leaf-oil",
+      "inci_name": "Mentha Viridis Leaf Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "mentha spicata herb oil",
+        "spearmint leaf oil",
+        "spearmint oil"
+      ],
+      "normalized_name": "mentha viridis leaf oil",
+      "slug": "mentha-viridis-leaf-oil",
+      "summary": "Entry 362 under Reg (EU) 2023/1545: Spearmint essential oil rich in l-Carvone (~60%) and Limonene (~14%), newly added to individual Annex III labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Narcissus Poeticus Extract",
+        "Narcissus Jonquilla Extract",
+        "Narcissus Pseudonarcissus Extract"
+      ],
+      "annex_iii_ref": "Annex III/363",
+      "cas_numbers": [
+        "90064-25-8",
+        "90064-26-9",
+        "90064-27-0",
+        "68917-12-4"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Narcissus Absolute",
+        "Daffodil Concrete"
+      ],
+      "ec_numbers": [
+        "290-086-8",
+        "290-087-3",
+        "290-088-9"
+      ],
+      "formulator_tip": "Used in prestige green-floral perfumes; even trace 0.002% Narcissus absolute in a fine fragrance lotion triggers Entry 363.",
+      "grouped_constituents": [
+        "Narcissus Poeticus Flower Extract",
+        "Narcissus Jonquilla Extract",
+        "Narcissus Pseudonarcissus Extract"
+      ],
+      "grouping_label": "Narcissus Extract",
+      "id": "narcissus-extract",
+      "inci_name": "Narcissus Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "narcissus jonquilla extract",
+        "narcissus poeticus extract",
+        "narcissus pseudonarcissus extract"
+      ],
+      "normalized_name": "narcissus extract",
+      "slug": "narcissus-extract",
+      "summary": "Entry 363 under Reg (EU) 2023/1545: groups floral absolutes and extracts from Narcissus poeticus, jonquilla, and pseudonarcissus under Narcissus Extract.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Geranium Oil",
+        "Rose Geranium Oil",
+        "Pelargonium Graveolens Oil"
+      ],
+      "annex_iii_ref": "Annex III/364",
+      "cas_numbers": [
+        "8000-46-2",
+        "90082-51-2"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Geranium Bourbon Oil",
+        "Egyptian Geranium Oil"
+      ],
+      "ec_numbers": [
+        "290-140-0"
+      ],
+      "formulator_tip": "In natural facial oils, Geranium shares Citronellol and Geraniol with Rose Otto—sum them across both oils in your PIF.",
+      "grouped_constituents": [
+        "Pelargonium Graveolens Flower Oil",
+        "Pelargonium Graveolens Leaf/Stem Oil"
+      ],
+      "grouping_label": "Pelargonium Graveolens Flower Oil",
+      "id": "pelargonium-graveolens-flower-oil",
+      "inci_name": "Pelargonium Graveolens Flower Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "geranium oil",
+        "pelargonium graveolens oil",
+        "rose geranium oil"
+      ],
+      "normalized_name": "pelargonium graveolens flower oil",
+      "slug": "pelargonium-graveolens-flower-oil",
+      "summary": "Entry 364 under Reg (EU) 2023/1545: Rose Geranium essential oil, naturally rich in Citronellol (~30%), Geraniol (~16%), Linalool (~7%), and Citral (~1%).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Patchouli Oil",
+        "Pogostemon Cablin Leaf Oil"
+      ],
+      "annex_iii_ref": "Annex III/365",
+      "cas_numbers": [
+        "8014-09-3",
+        "84238-39-1"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "Patchouli Essential Oil",
+        "Fractionated Patchouli Heart"
+      ],
+      "ec_numbers": [
+        "282-493-4"
+      ],
+      "formulator_tip": "Even though Patchouli contains very few legacy-26 allergens, Reg (EU) 2023/1545 captures the whole oil itself via Entry 365.",
+      "grouped_constituents": [
+        "Pogostemon Cablin Oil"
+      ],
+      "grouping_label": "Pogostemon Cablin Oil",
+      "id": "pogostemon-cablin-oil",
+      "inci_name": "Pogostemon Cablin Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "patchouli oil",
+        "pogostemon cablin leaf oil"
+      ],
+      "normalized_name": "pogostemon cablin oil",
+      "slug": "pogostemon-cablin-oil",
+      "summary": "Entry 365 under Reg (EU) 2023/1545: Patchouli essential oil (including molecularly distilled heart fractions), newly added for individual allergen disclosure.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Rosa Damascena Flower Oil",
+        "Rosa Damascena Flower Extract",
+        "Rosa Centifolia Flower Oil",
+        "Rosa Gallica Flower Oil"
+      ],
+      "annex_iii_ref": "Annex III/366",
+      "cas_numbers": [
+        "8007-01-0",
+        "90106-38-0",
+        "93334-48-6",
+        "84696-47-9",
+        "84604-12-6",
+        "84604-13-7",
+        "92347-25-6"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Rose Otto (Steam Distilled)",
+        "Rose Centifolia Absolute"
+      ],
+      "ec_numbers": [
+        "290-260-3",
+        "297-122-1",
+        "283-652-0",
+        "283-289-8",
+        "283-290-3",
+        "296-213-3"
+      ],
+      "formulator_tip": "Note: Rosa Damascena Flower Water (hydrosol) is separate unless its residual dissolved essential oil fraction exceeds 10 ppm leave-on.",
+      "grouped_constituents": [
+        "Rosa Damascena Flower Oil/Extract",
+        "Rosa Centifolia Flower Oil/Extract",
+        "Rosa Alba / Canina / Gallica / Moschata / Rugosa Flower Oils"
+      ],
+      "grouping_label": "Rose Flower Oil/Extract",
+      "id": "rose-flower-oil-extract",
+      "inci_name": "Rose Flower Oil/Extract",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "rosa centifolia flower oil",
+        "rosa damascena flower extract",
+        "rosa damascena flower oil",
+        "rosa gallica flower oil"
+      ],
+      "normalized_name": "rose flower oil extract",
+      "slug": "rose-flower-oil-extract",
+      "summary": "Entry 366 under Reg (EU) 2023/1545: unifies essential oils and absolutes from seven Rosa species under Rose Flower Oil/Extract (distinct from Rose Ketones, Entry 157).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "East Indian Sandalwood Oil",
+        "Santalum Album Wood Oil"
+      ],
+      "annex_iii_ref": "Annex III/367",
+      "cas_numbers": [
+        "8006-87-9",
+        "84787-70-2"
+      ],
+      "category": "essential-oil",
+      "common_essential_oils": [
+        "East Indian Sandalwood Essential Oil"
+      ],
+      "ec_numbers": [
+        "284-111-1"
+      ],
+      "formulator_tip": "Only Santalum album triggers Entry 367; Santalum spicatum (Australian) still triggers Santalol (Entry 341) and Farnesol (Entry 82).",
+      "grouped_constituents": [
+        "Santalum Album Wood Oil"
+      ],
+      "grouping_label": "Santalum Album Oil",
+      "id": "santalum-album-oil",
+      "inci_name": "Santalum Album Oil",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "east indian sandalwood oil",
+        "santalum album wood oil"
+      ],
+      "normalized_name": "santalum album oil",
+      "slug": "santalum-album-oil",
+      "summary": "Entry 367 under Reg (EU) 2023/1545: East Indian Sandalwood essential oil. Triggers alongside Santalol (Entry 341) and Farnesol (Entry 82).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Acetyl Eugenol",
+        "4-Allyl-2-methoxyphenyl acetate"
+      ],
+      "annex_iii_ref": "Annex III/368",
+      "cas_numbers": [
+        "93-28-7"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Clove Bud Oil (5–15%)",
+        "Cinnamon Leaf Oil (trace)"
+      ],
+      "ec_numbers": [
+        "202-235-6"
+      ],
+      "formulator_tip": "Check clove bud oil GC-MS certificates specifically for Eugenyl Acetate, as older legacy-26 sheets only reported free Eugenol.",
+      "grouped_constituents": [
+        "Eugenyl Acetate"
+      ],
+      "grouping_label": "Eugenyl Acetate",
+      "id": "eugenyl-acetate",
+      "inci_name": "Eugenyl Acetate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "4-allyl-2-methoxyphenyl acetate",
+        "acetyl eugenol"
+      ],
+      "normalized_name": "eugenyl acetate",
+      "slug": "eugenyl-acetate",
+      "summary": "Entry 368 under Reg (EU) 2023/1545: spicy-floral phenolic ester naturally occurring at 5–15% in clove bud oil and acting as a pro-hapten hydrolyzing to Eugenol.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "(2E)-3,7-Dimethylocta-2,6-dien-1-yl acetate"
+      ],
+      "annex_iii_ref": "Annex III/369",
+      "cas_numbers": [
+        "105-87-3"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Ylang-Ylang Oil",
+        "Palmarosa Oil",
+        "Lemongrass Oil",
+        "Neroli Oil",
+        "Geranium Oil"
+      ],
+      "ec_numbers": [
+        "203-341-5"
+      ],
+      "formulator_tip": "Ylang-Ylang and Citronella contain 3–10% Geranyl Acetate; even small floral accords cross 10 ppm in leave-on face creams.",
+      "grouped_constituents": [
+        "Geranyl Acetate"
+      ],
+      "grouping_label": "Geranyl Acetate",
+      "id": "geranyl-acetate",
+      "inci_name": "Geranyl Acetate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "2e -3 7-dimethylocta-2 6-dien-1-yl acetate"
+      ],
+      "normalized_name": "geranyl acetate",
+      "slug": "geranyl-acetate",
+      "summary": "Entry 369 under Reg (EU) 2023/1545: sweet rose-pear monoterpene ester widely present across floral, citrus, and lemongrass essential oils.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Acetyl Isoeugenol",
+        "2-Methoxy-4-(prop-1-en-1-yl)phenyl acetate"
+      ],
+      "annex_iii_ref": "Annex III/370",
+      "cas_numbers": [
+        "93-29-8"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Carnation & Spicy Floral Bases"
+      ],
+      "ec_numbers": [
+        "202-236-1"
+      ],
+      "formulator_tip": "Confirm IFRA Category caps for Isoeugenol equivalents when formulating with Isoeugenyl Acetate.",
+      "grouped_constituents": [
+        "Isoeugenyl Acetate"
+      ],
+      "grouping_label": "Isoeugenyl Acetate",
+      "id": "isoeugenyl-acetate",
+      "inci_name": "Isoeugenyl Acetate",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "2-methoxy-4- prop-1-en-1-yl phenyl acetate",
+        "acetyl isoeugenol"
+      ],
+      "normalized_name": "isoeugenyl acetate",
+      "slug": "isoeugenyl-acetate",
+      "summary": "Entry 370 under Reg (EU) 2023/1545: ester pro-hapten of Isoeugenol used in carnation and clove-rose accords, now subject to mandatory individual labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Pinene",
+        "Beta-Pinene",
+        "(+)-Alpha-Pinene",
+        "(-)-Beta-Pinene"
+      ],
+      "annex_iii_ref": "Annex III/371",
+      "cas_numbers": [
+        "80-56-8",
+        "7785-70-8",
+        "127-91-3",
+        "18172-67-3"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Pine Needle Oil",
+        "Citrus Limon Peel Oil",
+        "Cypress Oil",
+        "Rosemary Oil",
+        "Eucalyptus Oil",
+        "Peppermint Oil"
+      ],
+      "ec_numbers": [
+        "201-291-9",
+        "232-087-8",
+        "204-872-5",
+        "242-060-2"
+      ],
+      "formulator_tip": "Almost every conifer, citrus, mint, and rosemary essential oil contributes Pinene—aggregate alpha- and beta-pinene across ALL oils in the formula!",
+      "grouped_constituents": [
+        "Alpha-Pinene",
+        "(1R)-(+)-Alpha-Pinene",
+        "Beta-Pinene",
+        "(-)-Beta-Pinene"
+      ],
+      "grouping_label": "Pinene",
+      "id": "pinene",
+      "inci_name": "Pinene",
+      "is_grouped_entry": true,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "- -beta-pinene",
+        "-alpha-pinene",
+        "alpha-pinene",
+        "beta-pinene"
+      ],
+      "normalized_name": "pinene",
+      "slug": "pinene",
+      "summary": "Entry 371 under Reg (EU) 2023/1545: unifies alpha- and beta-pinene isomers under Pinene with a mandatory <10 mmol/L peroxide limit due to air-oxidation sensitization.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Phenylmethanol",
+        "Benzenemethanol",
+        "Annex III/68"
+      ],
+      "annex_iii_ref": "Annex III/45",
+      "cas_numbers": [
+        "100-51-6"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Jasmine Absolute",
+        "Ylang-Ylang Oil",
+        "Peru Balsam",
+        "Hyacinth Extract"
+      ],
+      "ec_numbers": [
+        "202-859-9"
+      ],
+      "formulator_tip": "Sum preservative-grade Benzyl Alcohol (often 0.5–1.0% with Dehydroacetic Acid) together with trace amounts from Jasmine or Ylang-Ylang oils; deduplicate so it appears once in the INCI list.",
+      "grouped_constituents": [
+        "Benzyl Alcohol"
+      ],
+      "grouping_label": "Benzyl Alcohol",
+      "id": "benzyl-alcohol",
+      "inci_name": "Benzyl Alcohol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "annex iii 68",
+        "benzenemethanol",
+        "phenylmethanol"
+      ],
+      "normalized_name": "benzyl alcohol",
+      "slug": "benzyl-alcohol",
+      "summary": "Dual-function solvent, preservative (Annex V/34), and fragrance allergen regulated under Annex III/45. Must be labeled both when added as a preservative/solvent and when introduced via essential oils or parfum compounds.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "6-Methylcoumarin",
+        "6-Methyl-2H-1-benzopyran-2-one"
+      ],
+      "annex_iii_ref": "Annex III/46",
+      "cas_numbers": [
+        "92-48-8"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Oral Care Mint/Coconut Flavor Bases"
+      ],
+      "ec_numbers": [
+        "202-158-8"
+      ],
+      "formulator_tip": "Permitted ONLY in oral care products (toothpastes/mouthwashes up to 0.003%) and banned in dermal leave-on cosmetics; verify product-category compliance.",
+      "grouped_constituents": [
+        "6-Methyl Coumarin"
+      ],
+      "grouping_label": "6-Methyl Coumarin",
+      "id": "6-methyl-coumarin",
+      "inci_name": "6-Methyl Coumarin",
+      "is_grouped_entry": false,
+      "is_original_26": false,
+      "normalized_aliases": [
+        "6-methyl-2h-1-benzopyran-2-one",
+        "6-methylcoumarin"
+      ],
+      "normalized_name": "6-methyl coumarin",
+      "slug": "6-methyl-coumarin",
+      "summary": "Updated under Reg (EU) 2023/1545 Entry 46: strictly restricted to oral products (0.003% max concentration) and subject to mandatory individual allergen labeling above statutory thresholds.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Amylcinnamaldehyde",
+        "2-Benzylideneheptanal"
+      ],
+      "annex_iii_ref": "Annex III/67",
+      "cas_numbers": [
+        "122-40-7"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Jasmine Accords",
+        "Floral Fragrance Compounds"
+      ],
+      "ec_numbers": [
+        "204-541-5"
+      ],
+      "formulator_tip": "Rarely found in pure botanical oils; primarily enters via compounded white-floral fragrances. Verify IFRA Category 4/5 caps alongside allergen labeling.",
+      "grouped_constituents": [
+        "Amyl Cinnamal"
+      ],
+      "grouping_label": "Amyl Cinnamal",
+      "id": "amyl-cinnamal",
+      "inci_name": "Amyl Cinnamal",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "2-benzylideneheptanal",
+        "alpha-amylcinnamaldehyde"
+      ],
+      "normalized_name": "amyl cinnamal",
+      "slug": "amyl-cinnamal",
+      "summary": "Synthetic floral aroma chemical imparting jasmine-like tenacity. Part of the original Annex III fragrance allergen cohort (Entry 67) requiring individual disclosure above 10 ppm leave-on / 100 ppm rinse-off.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "3-Phenyl-2-propen-1-ol",
+        "Styryl Alcohol"
+      ],
+      "annex_iii_ref": "Annex III/69",
+      "cas_numbers": [
+        "104-54-1"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Cinnamon Leaf Oil",
+        "Peru Balsam",
+        "Styrax Resinoid"
+      ],
+      "ec_numbers": [
+        "203-212-3"
+      ],
+      "formulator_tip": "Monitor alongside Cinnamal and Myroxylon Pereirae in spiced, oriental, or resinous accords so cumulative dermal sensitizer limits are respected.",
+      "grouped_constituents": [
+        "Cinnamyl Alcohol"
+      ],
+      "grouping_label": "Cinnamyl Alcohol",
+      "id": "cinnamyl-alcohol",
+      "inci_name": "Cinnamyl Alcohol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "3-phenyl-2-propen-1-ol",
+        "styryl alcohol"
+      ],
+      "normalized_name": "cinnamyl alcohol",
+      "slug": "cinnamyl-alcohol",
+      "summary": "Warm balsamic-hyacinth fragrance sensitizer and pro-hapten regulated since the original 26-allergen list. Subject to strict IFRA sensitization restrictions in dermal leave-on products.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Geranial",
+        "Neral",
+        "3,7-Dimethyl-2,6-octadienal"
+      ],
+      "annex_iii_ref": "Annex III/70",
+      "cas_numbers": [
+        "5392-40-5",
+        "141-27-5",
+        "106-26-3"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Lemongrass Oil",
+        "Litsea Cubeba Oil",
+        "Lemon Peel Oil",
+        "Verbena",
+        "Sweet Orange Peel Oil"
+      ],
+      "ec_numbers": [
+        "226-394-6",
+        "205-476-5",
+        "203-379-2"
+      ],
+      "formulator_tip": "Lemongrass and Litsea Cubeba oils contain 70–85% Citral; even 0.02% Litsea in a face cream exceeds 10 ppm. Pair with quenching terpenes or antioxidants and check IFRA Cat 4 limits.",
+      "grouped_constituents": [
+        "Citral",
+        "Geranial (trans-Citral)",
+        "Neral (cis-Citral)"
+      ],
+      "grouping_label": "Citral",
+      "id": "citral",
+      "inci_name": "Citral",
+      "is_grouped_entry": true,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "3 7-dimethyl-2 6-octadienal",
+        "geranial",
+        "neral"
+      ],
+      "normalized_name": "citral",
+      "slug": "citral",
+      "summary": "Isomeric aldehyde pair (Geranial and Neral) updated under Reg (EU) 2023/1545 Entry 70 to explicitly aggregate cis/trans isomers under the single INCI label Citral.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "4-Allyl-2-methoxyphenol"
+      ],
+      "annex_iii_ref": "Annex III/71",
+      "cas_numbers": [
+        "97-53-0"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Clove Bud/Leaf Oil",
+        "Cinnamon Leaf Oil",
+        "Bay Laurel Oil",
+        "Basil Oil",
+        "Rose Otto"
+      ],
+      "ec_numbers": [
+        "202-589-1"
+      ],
+      "formulator_tip": "Under Reg (EU) 2023/1545, Eugenyl Acetate (Entry 368) and Eugenia Caryophyllus Oil (Entry 356) are now tracked separately from Eugenol—audit all three in clove-spiced blends.",
+      "grouped_constituents": [
+        "Eugenol"
+      ],
+      "grouping_label": "Eugenol",
+      "id": "eugenol",
+      "inci_name": "Eugenol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "4-allyl-2-methoxyphenol"
+      ],
+      "normalized_name": "eugenol",
+      "slug": "eugenol",
+      "summary": "Major phenolic sensitizer naturally abundant in clove and cinnamon leaf oils. Legacy Annex III/71 entry requiring individual INCI labeling above 0.001% leave-on or 0.01% rinse-off.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "7-Hydroxycitronellal",
+        "Laurine"
+      ],
+      "annex_iii_ref": "Annex III/72",
+      "cas_numbers": [
+        "107-75-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Muguet / Lily-of-the-Valley Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "203-518-7"
+      ],
+      "formulator_tip": "After the bans on HICC (Lyral) and BMHCA (Lilial), muguet bases often lean on Hydroxycitronellal—check fragrance house allergen certificates carefully.",
+      "grouped_constituents": [
+        "Hydroxycitronellal"
+      ],
+      "grouping_label": "Hydroxycitronellal",
+      "id": "hydroxycitronellal",
+      "inci_name": "Hydroxycitronellal",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "7-hydroxycitronellal",
+        "laurine"
+      ],
+      "normalized_name": "hydroxycitronellal",
+      "slug": "hydroxycitronellal",
+      "summary": "Classic synthetic lily-of-the-valley aroma chemical and frequent clinical contact sensitizer listed under Annex III/72 since 2005.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "cis-Isoeugenol",
+        "trans-Isoeugenol",
+        "2-Methoxy-4-(prop-1-en-1-yl)phenol"
+      ],
+      "annex_iii_ref": "Annex III/73",
+      "cas_numbers": [
+        "97-54-1",
+        "5932-68-3",
+        "5912-86-7"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Ylang-Ylang Oil",
+        "Nutmeg Oil",
+        "Clove Oil (trace)"
+      ],
+      "ec_numbers": [
+        "202-590-7",
+        "227-678-2",
+        "227-633-7"
+      ],
+      "formulator_tip": "Check both the 10 ppm/100 ppm labeling rule AND the hard 0.02% Annex III column (g) dermal concentration ceiling; also check Isoeugenyl Acetate (Entry 370).",
+      "grouped_constituents": [
+        "Isoeugenol",
+        "cis-Isoeugenol",
+        "trans-Isoeugenol"
+      ],
+      "grouping_label": "Isoeugenol",
+      "id": "isoeugenol",
+      "inci_name": "Isoeugenol",
+      "is_grouped_entry": true,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "2-methoxy-4- prop-1-en-1-yl phenol",
+        "cis-isoeugenol",
+        "trans-isoeugenol"
+      ],
+      "normalized_name": "isoeugenol",
+      "slug": "isoeugenol",
+      "summary": "Potent fragrance sensitizer updated in Reg (EU) 2023/1545 Entry 73 to group cis/trans stereoisomers. Carries a strict 0.02% maximum finished-product concentration cap in Annex III.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Amylcinnamyl Alcohol",
+        "2-Benzylideneheptan-1-ol"
+      ],
+      "annex_iii_ref": "Annex III/74",
+      "cas_numbers": [
+        "101-85-9"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Floral / Jasmine Accords"
+      ],
+      "ec_numbers": [
+        "202-982-8"
+      ],
+      "formulator_tip": "Typically present as a trace impurity in Amyl Cinnamal or as an intentional floral modifier; confirm exact GC content on supplier allergen statements.",
+      "grouped_constituents": [
+        "Amylcinnamyl Alcohol"
+      ],
+      "grouping_label": "Amylcinnamyl Alcohol",
+      "id": "amylcinnamyl-alcohol",
+      "inci_name": "Amylcinnamyl Alcohol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "2-benzylideneheptan-1-ol",
+        "alpha-amylcinnamyl alcohol"
+      ],
+      "normalized_name": "amylcinnamyl alcohol",
+      "slug": "amylcinnamyl-alcohol",
+      "summary": "Synthetic floral alcohol closely related to Amyl Cinnamal, regulated under Annex III/74 for mandatory declaration above statutory leave-on and rinse-off thresholds.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Benzyl 2-hydroxybenzoate"
+      ],
+      "annex_iii_ref": "Annex III/75",
+      "cas_numbers": [
+        "118-58-1"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Ylang-Ylang Oil",
+        "Jasmine Absolute",
+        "Carnation Absolute",
+        "Tuberose"
+      ],
+      "ec_numbers": [
+        "204-262-9"
+      ],
+      "formulator_tip": "Frequently exceeds 0.001% in sun care, body lotions, and solar-floral perfumes; combine amounts from Parfum bases and Ylang-Ylang oil.",
+      "grouped_constituents": [
+        "Benzyl Salicylate"
+      ],
+      "grouping_label": "Benzyl Salicylate",
+      "id": "benzyl-salicylate",
+      "inci_name": "Benzyl Salicylate",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "benzyl 2-hydroxybenzoate"
+      ],
+      "normalized_name": "benzyl salicylate",
+      "slug": "benzyl-salicylate",
+      "summary": "Widely used floral fixative and mild UV-absorbing fragrance ester (Annex III/75) found in white-floral absolutes and fine perfumery bases.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Cinnamaldehyde",
+        "3-Phenylprop-2-enal"
+      ],
+      "annex_iii_ref": "Annex III/76",
+      "cas_numbers": [
+        "104-55-2"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Cinnamomum Zeylanicum Bark Oil",
+        "Cinnamomum Cassia Leaf Oil"
+      ],
+      "ec_numbers": [
+        "203-213-9"
+      ],
+      "formulator_tip": "Cinnamon bark oil contains 55–75% Cinnamal. Even tiny 0.02% warm-spice dosages cross IFRA dermal limits and trigger both Cinnamal and Entry 349 labeling.",
+      "grouped_constituents": [
+        "Cinnamal"
+      ],
+      "grouping_label": "Cinnamal",
+      "id": "cinnamal",
+      "inci_name": "Cinnamal",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "3-phenylprop-2-enal",
+        "cinnamaldehyde"
+      ],
+      "normalized_name": "cinnamal",
+      "slug": "cinnamal",
+      "summary": "Strong contact sensitizer (Cinnamaldehyde) dominating cinnamon bark and cassia essential oils, regulated under Annex III/76 since the original EU allergen list.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "2H-1-Benzopyran-2-one",
+        "Tonka Bean Camphor"
+      ],
+      "annex_iii_ref": "Annex III/77",
+      "cas_numbers": [
+        "91-64-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Tonka Bean Absolute",
+        "Cinnamomum Cassia Leaf Oil",
+        "Lavandula Oil/Extract"
+      ],
+      "ec_numbers": [
+        "202-086-7"
+      ],
+      "formulator_tip": "Watch cumulative Coumarin from Lavandin Grosso and Cassia oil in rinse-off body washes and men's fougère leave-on balms.",
+      "grouped_constituents": [
+        "Coumarin"
+      ],
+      "grouping_label": "Coumarin",
+      "id": "coumarin",
+      "inci_name": "Coumarin",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "2h-1-benzopyran-2-one",
+        "tonka bean camphor"
+      ],
+      "normalized_name": "coumarin",
+      "slug": "coumarin",
+      "summary": "Sweet hay-like lactone regulated under Annex III/77. Present naturally in tonka, cassia, and trace amounts in lavender/lavandin essential oils.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "(2E)-3,7-Dimethylocta-2,6-dien-1-ol",
+        "trans-Geraniol"
+      ],
+      "annex_iii_ref": "Annex III/78",
+      "cas_numbers": [
+        "106-24-1"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Palmarosa Oil",
+        "Rose Flower Oil/Extract",
+        "Pelargonium Graveolens Flower Oil",
+        "Citronella Oil"
+      ],
+      "ec_numbers": [
+        "203-377-1"
+      ],
+      "formulator_tip": "Reg (EU) 2023/1545 now separately tracks Geranyl Acetate (Entry 369) and parent oils (Entries 364, 366)—ensure SDS separates ester vs free alcohol.",
+      "grouped_constituents": [
+        "Geraniol"
+      ],
+      "grouping_label": "Geraniol",
+      "id": "geraniol",
+      "inci_name": "Geraniol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "2e -3 7-dimethylocta-2 6-dien-1-ol",
+        "trans-geraniol"
+      ],
+      "normalized_name": "geraniol",
+      "slug": "geraniol",
+      "summary": "Primary monoterpenoid alcohol common in rose, geranium, and palmarosa oils (Annex III/78). Oxidizes on air exposure into sensitizing aldehydes.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "HICC",
+        "Lyral",
+        "Kovanol",
+        "4-(4-Hydroxy-4-methylpentyl)cyclohex-3-ene-1-carbaldehyde"
+      ],
+      "annex_iii_ref": "Annex III/79 (Legacy; Prohibited Annex II/1380 via Reg 2017/1410)",
+      "cas_numbers": [
+        "31906-04-4",
+        "51414-25-6"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Legacy Synthetic Muguet Compounds (Banned in EU)"
+      ],
+      "ec_numbers": [
+        "250-863-4",
+        "257-187-9"
+      ],
+      "formulator_tip": "Zero tolerance in the EU/EEA: if a legacy fragrance SDS still lists CAS 31906-04-4 or 51414-25-6 above 0%, reformulate immediately before EU market placement.",
+      "grouped_constituents": [
+        "4-(4-Hydroxy-4-methylpentyl)cyclohex-3-ene-1-carbaldehyde",
+        "3-(4-Hydroxy-4-methylpentyl)cyclohex-3-ene-1-carbaldehyde"
+      ],
+      "grouping_label": "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde",
+      "id": "hydroxyisohexyl-3-cyclohexene-carboxaldehyde",
+      "inci_name": "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde",
+      "is_grouped_entry": true,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "4- 4-hydroxy-4-methylpentyl cyclohex-3-ene-1-carbaldehyde",
+        "hicc",
+        "kovanol",
+        "lyral"
+      ],
+      "normalized_name": "hydroxyisohexyl 3-cyclohexene carboxaldehyde",
+      "slug": "hydroxyisohexyl-3-cyclohexene-carboxaldehyde",
+      "summary": "Historical original-26 Annex III/79 fragrance allergen (HICC / Lyral). Banned completely from EU cosmetics by Commission Regulation (EU) 2017/1410 (moved to Annex II/1380 since August 2021); retained in InciShield audit tables to catch non-compliant legacy SDS imports.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Anisyl Alcohol",
+        "4-Methoxybenzyl Alcohol"
+      ],
+      "annex_iii_ref": "Annex III/80",
+      "cas_numbers": [
+        "105-13-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Aniseed Oil (trace)",
+        "Vanilla Extract (trace)"
+      ],
+      "ec_numbers": [
+        "203-273-6"
+      ],
+      "formulator_tip": "Check sweet floral, heliotrope, and vanilla-anise accords; Anethole (Entry 329) is now also tracked alongside Anise Alcohol under Reg (EU) 2023/1545.",
+      "grouped_constituents": [
+        "Anise Alcohol"
+      ],
+      "grouping_label": "Anise Alcohol",
+      "id": "anise-alcohol",
+      "inci_name": "Anise Alcohol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "4-methoxybenzyl alcohol",
+        "anisyl alcohol"
+      ],
+      "normalized_name": "anise alcohol",
+      "slug": "anise-alcohol",
+      "summary": "Sweet powdery-anisic fragrance alcohol listed under Annex III/80 since 2005. Regulated individually above 10 ppm leave-on and 100 ppm rinse-off.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Benzyl 3-phenylprop-2-enoate",
+        "Cinnamein"
+      ],
+      "annex_iii_ref": "Annex III/81",
+      "cas_numbers": [
+        "103-41-3"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Myroxylon Pereirae (Peru Balsam)",
+        "Tolu Balsam",
+        "Styrax"
+      ],
+      "ec_numbers": [
+        "203-109-3"
+      ],
+      "formulator_tip": "When using Peru Balsam oil/distillate (Entry 154), track its high Benzyl Cinnamate and Benzyl Benzoate levels separately in your PIF dossier.",
+      "grouped_constituents": [
+        "Benzyl Cinnamate"
+      ],
+      "grouping_label": "Benzyl Cinnamate",
+      "id": "benzyl-cinnamate",
+      "inci_name": "Benzyl Cinnamate",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "benzyl 3-phenylprop-2-enoate",
+        "cinnamein"
+      ],
+      "normalized_name": "benzyl cinnamate",
+      "slug": "benzyl-cinnamate",
+      "summary": "Balsamic fragrance ester naturally occurring in Peru Balsam and Tolu Balsam (Annex III/81). Requires declaration when cumulative concentration exceeds statutory limits.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "3,7,11-Trimethyldodeca-2,6,10-trien-1-ol"
+      ],
+      "annex_iii_ref": "Annex III/82",
+      "cas_numbers": [
+        "4602-84-0"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Neroli (Citrus Aurantium Flower Oil)",
+        "Ylang-Ylang Oil",
+        "Rose Flower Oil",
+        "Sandalwood Oil"
+      ],
+      "ec_numbers": [
+        "225-004-1"
+      ],
+      "formulator_tip": "Deodorant sticks using bio-fermented Farnesol as a bacteriostat must still declare Farnesol in the INCI list above 0.001%.",
+      "grouped_constituents": [
+        "Farnesol"
+      ],
+      "grouping_label": "Farnesol",
+      "id": "farnesol",
+      "inci_name": "Farnesol",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "3 7 11-trimethyldodeca-2 6 10-trien-1-ol"
+      ],
+      "normalized_name": "farnesol",
+      "slug": "farnesol",
+      "summary": "Sesquiterpene alcohol found in floral absolutes, neroli, and ylang-ylang (Annex III/82). Also used as a mild deodorant active in natural deodorants.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "3,7-Dimethylocta-1,6-dien-3-ol",
+        "d-Linalool",
+        "l-Linalool"
+      ],
+      "annex_iii_ref": "Annex III/84",
+      "cas_numbers": [
+        "78-70-6",
+        "126-91-0"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Lavandula Oil/Extract",
+        "Bergamot Oil",
+        "Coriander Seed Oil",
+        "Ho Wood Oil",
+        "Sweet Orange Peel Oil"
+      ],
+      "ec_numbers": [
+        "201-134-4",
+        "204-811-2"
+      ],
+      "formulator_tip": "Always sum Linalool across ALL citrus, floral, and herbal oils in a formula; in leave-on serums, even 0.004% Lavender Oil triggers Linalool.",
+      "grouped_constituents": [
+        "Linalool",
+        "(R)-(-)-Linalool"
+      ],
+      "grouping_label": "Linalool",
+      "id": "linalool",
+      "inci_name": "Linalool",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "3 7-dimethylocta-1 6-dien-3-ol",
+        "d-linalool",
+        "l-linalool"
+      ],
+      "normalized_name": "linalool",
+      "slug": "linalool",
+      "summary": "Most ubiquitous fragrance allergen in cosmetics (Annex III/84). Pure Linalool is a weak sensitizer, but autoxidation forms potent hydroperoxides, triggering strict labeling and IFRA peroxide limits (<10 mmol/L).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Benzyl benzenecarboxylate"
+      ],
+      "annex_iii_ref": "Annex III/85",
+      "cas_numbers": [
+        "120-51-4"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Ylang-Ylang Oil",
+        "Peru Balsam",
+        "Jasmine Absolute",
+        "Cinnamon Bark Oil"
+      ],
+      "ec_numbers": [
+        "204-402-9"
+      ],
+      "formulator_tip": "Fragrance houses often use Benzyl Benzoate as a carrier diluent; verify non-fragrance solvent contributions too so your PIF sum is accurate.",
+      "grouped_constituents": [
+        "Benzyl Benzoate"
+      ],
+      "grouping_label": "Benzyl Benzoate",
+      "id": "benzyl-benzoate",
+      "inci_name": "Benzyl Benzoate",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "benzyl benzenecarboxylate"
+      ],
+      "normalized_name": "benzyl benzoate",
+      "slug": "benzyl-benzoate",
+      "summary": "Common fragrance solvent, fixative, and natural constituent of floral absolutes and balsams (Annex III/85).",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "dl-Citronellol",
+        "(+)-Citronellol",
+        "(-)-Citronellol",
+        "3,7-Dimethyloct-6-en-1-ol"
+      ],
+      "annex_iii_ref": "Annex III/86",
+      "cas_numbers": [
+        "106-22-9",
+        "26489-01-0",
+        "1117-61-9",
+        "7540-51-4"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Rose Flower Oil/Extract",
+        "Pelargonium Graveolens Flower Oil",
+        "Citronella Oil",
+        "Eucalyptus Citriodora"
+      ],
+      "ec_numbers": [
+        "203-375-0",
+        "247-737-6",
+        "214-250-5",
+        "231-415-7"
+      ],
+      "formulator_tip": "Geranium and Rose Otto oils routinely contain 25–40% Citronellol—virtually any rosy botanical emulsion will require Citronellol labeling.",
+      "grouped_constituents": [
+        "Citronellol",
+        "(+)-Citronellol",
+        "(-)-Citronellol",
+        "dl-Citronellol"
+      ],
+      "grouping_label": "Citronellol",
+      "id": "citronellol",
+      "inci_name": "Citronellol",
+      "is_grouped_entry": true,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "- -citronellol",
+        "-citronellol",
+        "3 7-dimethyloct-6-en-1-ol",
+        "dl-citronellol"
+      ],
+      "normalized_name": "citronellol",
+      "slug": "citronellol",
+      "summary": "Rosy monoterpene alcohol updated in Reg (EU) 2023/1545 Entry 86 to consolidate all enantiomeric CAS variants under the single INCI name Citronellol.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Alpha-Hexylcinnamaldehyde",
+        "2-Benzylideneoctanal"
+      ],
+      "annex_iii_ref": "Annex III/87",
+      "cas_numbers": [
+        "101-86-0"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Floral & Fresh Linen Fragrance Oils"
+      ],
+      "ec_numbers": [
+        "202-983-3"
+      ],
+      "formulator_tip": "Because it is purely synthetic, natural-only botanical formulas normally stay at 0%, whereas synthetic fine fragrances often contain 2–15% Hexyl Cinnamal.",
+      "grouped_constituents": [
+        "Hexyl Cinnamal"
+      ],
+      "grouping_label": "Hexyl Cinnamal",
+      "id": "hexyl-cinnamal",
+      "inci_name": "Hexyl Cinnamal",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "2-benzylideneoctanal",
+        "alpha-hexylcinnamaldehyde"
+      ],
+      "normalized_name": "hexyl cinnamal",
+      "slug": "hexyl-cinnamal",
+      "summary": "High-volume synthetic jasmine-chamomile aroma chemical regulated under Annex III/87. One of the top five most declared allergens in rinse-off shampoos and cleansers.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "d-Limonene",
+        "l-Limonene",
+        "dl-Limonene",
+        "Dipentene",
+        "1-Methyl-4-(prop-1-en-2-yl)cyclohex-1-ene"
+      ],
+      "annex_iii_ref": "Annex III/88",
+      "cas_numbers": [
+        "138-86-3",
+        "7705-14-8",
+        "5989-27-5",
+        "5989-54-8"
+      ],
+      "category": "isomer-group",
+      "common_essential_oils": [
+        "Citrus Aurantium Peel Oil",
+        "Citrus Limon Peel Oil",
+        "Bergamot Peel Oil",
+        "Peppermint Oil",
+        "Spearmint Oil"
+      ],
+      "ec_numbers": [
+        "205-341-0",
+        "231-732-0",
+        "227-813-5",
+        "227-815-6"
+      ],
+      "formulator_tip": "Sweet orange oil is ~95% d-Limonene: just 0.0011% orange oil in a leave-on cream triggers Limonene! Keep citrus oils nitrogen-blanketed with antioxidants to stay below 10 mmol/L peroxides.",
+      "grouped_constituents": [
+        "d-Limonene",
+        "l-Limonene",
+        "dl-Limonene (Dipentene)"
+      ],
+      "grouping_label": "Limonene",
+      "id": "limonene",
+      "inci_name": "Limonene",
+      "is_grouped_entry": true,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "1-methyl-4- prop-1-en-2-yl cyclohex-1-ene",
+        "d-limonene",
+        "dipentene",
+        "dl-limonene",
+        "l-limonene"
+      ],
+      "normalized_name": "limonene",
+      "slug": "limonene",
+      "summary": "Cyclic monoterpene hydrocarbon updated by Reg (EU) 2023/1545 Entry 88 to unite d-, l-, and dl-isomers under Limonene, with a mandatory peroxide value limit <10 mmol/L due to sensitizing oxidation products.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Methyl Heptine Carbonate",
+        "MHC",
+        "Methyl oct-2-ynoate"
+      ],
+      "annex_iii_ref": "Annex III/89",
+      "cas_numbers": [
+        "111-12-6"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Violet Leaf / Green Floral Bases"
+      ],
+      "ec_numbers": [
+        "203-836-6"
+      ],
+      "formulator_tip": "Usually dosed at parts-per-million inside fragrance concentrates; verify both the 0.01% Annex III cap and 10 ppm leave-on labeling threshold.",
+      "grouped_constituents": [
+        "Methyl 2-Octynoate"
+      ],
+      "grouping_label": "Methyl 2-Octynoate",
+      "id": "methyl-2-octynoate",
+      "inci_name": "Methyl 2-Octynoate",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "methyl heptine carbonate",
+        "methyl oct-2-ynoate",
+        "mhc"
+      ],
+      "normalized_name": "methyl 2-octynoate",
+      "slug": "methyl-2-octynoate",
+      "summary": "Intense green violet-leaf synthetic ester regulated under Annex III/89 with a strict 0.01% finished-product concentration cap in Annex III column (g) alongside allergen labeling.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Gamma-Methylionone",
+        "Methyl Ionone Gamma",
+        "3-Methyl-4-(2,6,6-trimethyl-2-cyclohexen-1-yl)-3-buten-2-one"
+      ],
+      "annex_iii_ref": "Annex III/90",
+      "cas_numbers": [
+        "127-51-5"
+      ],
+      "category": "synthetic-aroma",
+      "common_essential_oils": [
+        "Synthetic Orris, Violet, and Powdery Musk Fragrances"
+      ],
+      "ec_numbers": [
+        "204-846-3"
+      ],
+      "formulator_tip": "Check both Alpha-Isomethyl Ionone and Iso E Super (Entry 344) in woody-floral fragrance blends, as both frequently appear together.",
+      "grouped_constituents": [
+        "Alpha-Isomethyl Ionone"
+      ],
+      "grouping_label": "Alpha-Isomethyl Ionone",
+      "id": "alpha-isomethyl-ionone",
+      "inci_name": "Alpha-Isomethyl Ionone",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "3-methyl-4- 2 6 6-trimethyl-2-cyclohexen-1-yl -3-buten-2-one",
+        "gamma-methylionone",
+        "methyl ionone gamma"
+      ],
+      "normalized_name": "alpha-isomethyl ionone",
+      "slug": "alpha-isomethyl-ionone",
+      "summary": "Powdery violet-woody synthetic ketone regulated since 2005 under Annex III/90. Common in luxury body lotions, hair conditioners, and fine fragrances.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Oakmoss Extract",
+        "Evernia Prunastri (Oakmoss) Extract"
+      ],
+      "annex_iii_ref": "Annex III/91",
+      "cas_numbers": [
+        "90028-68-5",
+        "68917-10-2"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Oakmoss Absolute",
+        "Chypre & Fougère Fragrance Bases"
+      ],
+      "ec_numbers": [
+        "289-861-3"
+      ],
+      "formulator_tip": "Require IFRA-compliant low-atranol / atranol-free Oakmoss certificates from suppliers and observe the 0.1% Annex III finished product cap.",
+      "grouped_constituents": [
+        "Evernia Prunastri Extract"
+      ],
+      "grouping_label": "Evernia Prunastri Extract",
+      "id": "evernia-prunastri-extract",
+      "inci_name": "Evernia Prunastri Extract",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "evernia prunastri oakmoss extract",
+        "oakmoss extract"
+      ],
+      "normalized_name": "evernia prunastri extract",
+      "slug": "evernia-prunastri-extract",
+      "summary": "Natural lichen extract (Oakmoss) regulated under Annex III/91 due to atranol and chloroatranol sensitization risks. Atranol and chloroatranol themselves are prohibited under Annex II.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    },
+    {
+      "aliases": [
+        "Treemoss Extract",
+        "Evernia Furfuracea (Treemoss) Extract"
+      ],
+      "annex_iii_ref": "Annex III/92",
+      "cas_numbers": [
+        "90028-67-4",
+        "68648-41-9"
+      ],
+      "category": "natural-extract",
+      "common_essential_oils": [
+        "Treemoss Absolute",
+        "Pine-Moss Fragrance Accords"
+      ],
+      "ec_numbers": [
+        "289-860-8"
+      ],
+      "formulator_tip": "Confirm Treemoss IFRA purity (dehydroabietic acid and atranol limits) in addition to 0.001% / 0.01% INCI declaration checks.",
+      "grouped_constituents": [
+        "Evernia Furfuracea Extract"
+      ],
+      "grouping_label": "Evernia Furfuracea Extract",
+      "id": "evernia-furfuracea-extract",
+      "inci_name": "Evernia Furfuracea Extract",
+      "is_grouped_entry": false,
+      "is_original_26": true,
+      "normalized_aliases": [
+        "evernia furfuracea treemoss extract",
+        "treemoss extract"
+      ],
+      "normalized_name": "evernia furfuracea extract",
+      "slug": "evernia-furfuracea-extract",
+      "summary": "Natural lichen extract (Treemoss) regulated under Annex III/92. Subject to strict resin-acid/atranol purity specifications and a 0.1% Annex III dermal cap.",
+      "threshold_leave_on_pct": 0.001,
+      "threshold_rinse_off_pct": 0.01
+    }
+  ],
+  "essential_oil_presets": [
+    {
+      "allergens": [
+        {
+          "allergenId": "citrus-aurantium-bergamia-peel-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 38
+        },
+        {
+          "allergenId": "linalyl-acetate",
+          "pctInRawMaterial": 28
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 11
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 1.5
+        },
+        {
+          "allergenId": "citral",
+          "pctInRawMaterial": 0.7
+        },
+        {
+          "allergenId": "geraniol",
+          "pctInRawMaterial": 0.15
+        }
+      ],
+      "botanicalSource": "Citrus aurantium subsp. bergamia (furocoumarin-free peel)",
+      "casNumber": "8007-75-8",
+      "id": "bergamot-peel-oil-fcf",
+      "inciName": "Citrus Aurantium Bergamia Peel Oil",
+      "name": "Bergamot Peel Oil FCF",
+      "notes": "Rich in Limonene, Linalyl Acetate, and Linalool; triggers Entry 352 directly.",
+      "typicalDosageRangePct": "0.05% – 0.80%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "eucalyptus-globulus-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 6.5
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 4.2
+        },
+        {
+          "allergenId": "terpineol",
+          "pctInRawMaterial": 0.8
+        },
+        {
+          "allergenId": "alpha-terpinene",
+          "pctInRawMaterial": 0.3
+        }
+      ],
+      "botanicalSource": "Eucalyptus globulus Labill. (leaves)",
+      "casNumber": "8000-48-4",
+      "id": "eucalyptus-globulus-oil",
+      "inciName": "Eucalyptus Globulus Oil",
+      "name": "Eucalyptus Globulus Leaf Oil",
+      "notes": "Triggers Entry 355 plus Limonene, Pinene, Terpineol, and trace Alpha-Terpinene.",
+      "typicalDosageRangePct": "0.05% – 1.00%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "pelargonium-graveolens-flower-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "citronellol",
+          "pctInRawMaterial": 30
+        },
+        {
+          "allergenId": "geraniol",
+          "pctInRawMaterial": 16
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 7
+        },
+        {
+          "allergenId": "citral",
+          "pctInRawMaterial": 1.1
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 0.6
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 0.4
+        }
+      ],
+      "botanicalSource": "Pelargonium graveolens L'Hér. (leaves/flowers)",
+      "casNumber": "8000-46-2",
+      "id": "geranium-bourbon-oil",
+      "inciName": "Pelargonium Graveolens Flower Oil",
+      "name": "Geranium Bourbon Flower Oil",
+      "notes": "Triggers Entry 364 plus ~30% Citronellol and ~16% Geraniol.",
+      "typicalDosageRangePct": "0.02% – 0.60%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "lavandula-oil-extract",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "linalyl-acetate",
+          "pctInRawMaterial": 42
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 34
+        },
+        {
+          "allergenId": "beta-caryophyllene",
+          "pctInRawMaterial": 3.5
+        },
+        {
+          "allergenId": "terpineol",
+          "pctInRawMaterial": 1.2
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 0.8
+        },
+        {
+          "allergenId": "camphor",
+          "pctInRawMaterial": 0.5
+        },
+        {
+          "allergenId": "geraniol",
+          "pctInRawMaterial": 0.4
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 0.4
+        },
+        {
+          "allergenId": "coumarin",
+          "pctInRawMaterial": 0.1
+        }
+      ],
+      "botanicalSource": "Lavandula angustifolia Mill. (flowering tops)",
+      "casNumber": "8000-28-0",
+      "id": "lavender-angustifolia-oil",
+      "inciName": "Lavandula Angustifolia Oil",
+      "name": "Lavender Oil (Lavandula Angustifolia)",
+      "notes": "Triggers Entry 360 (Lavandula Oil/Extract) directly plus high Linalyl Acetate and Linalool.",
+      "typicalDosageRangePct": "0.05% – 1.00%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "citrus-limon-peel-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 66
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 12.5
+        },
+        {
+          "allergenId": "citral",
+          "pctInRawMaterial": 2.8
+        },
+        {
+          "allergenId": "terpinolene",
+          "pctInRawMaterial": 0.4
+        },
+        {
+          "allergenId": "alpha-terpinene",
+          "pctInRawMaterial": 0.25
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 0.2
+        }
+      ],
+      "botanicalSource": "Citrus limon (L.) Osbeck (peel)",
+      "casNumber": "8008-56-8",
+      "id": "lemon-peel-oil",
+      "inciName": "Citrus Limon Peel Oil",
+      "name": "Lemon Peel Oil (Cold-Pressed)",
+      "notes": "Triggers Entry 353 plus significant Limonene, Pinene, and Citral.",
+      "typicalDosageRangePct": "0.05% – 1.00%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "mentha-piperita-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "menthol",
+          "pctInRawMaterial": 42
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 2.5
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 1.4
+        },
+        {
+          "allergenId": "carvone",
+          "pctInRawMaterial": 0.4
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 0.3
+        },
+        {
+          "allergenId": "beta-caryophyllene",
+          "pctInRawMaterial": 0.3
+        }
+      ],
+      "botanicalSource": "Mentha × piperita L. (aerial parts)",
+      "casNumber": "8006-90-4",
+      "id": "peppermint-oil",
+      "inciName": "Mentha Piperita Oil",
+      "name": "Peppermint Oil (Mentha Piperita)",
+      "notes": "Triggers Entry 361 plus ~42% Menthol (Entry 338), Limonene, and Pinene.",
+      "typicalDosageRangePct": "0.05% – 1.50%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "rose-flower-oil-extract",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "citronellol",
+          "pctInRawMaterial": 34
+        },
+        {
+          "allergenId": "geraniol",
+          "pctInRawMaterial": 18
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 1.8
+        },
+        {
+          "allergenId": "eugenol",
+          "pctInRawMaterial": 1.5
+        },
+        {
+          "allergenId": "farnesol",
+          "pctInRawMaterial": 1.2
+        },
+        {
+          "allergenId": "citral",
+          "pctInRawMaterial": 0.6
+        },
+        {
+          "allergenId": "rose-ketones",
+          "pctInRawMaterial": 0.15
+        }
+      ],
+      "botanicalSource": "Rosa × damascena Mill. (fresh petals)",
+      "casNumber": "8007-01-0",
+      "id": "rose-damascena-oil",
+      "inciName": "Rosa Damascena Flower Oil",
+      "name": "Rose Otto Oil (Rosa Damascena)",
+      "notes": "Grouped under Entry 366 (Rose Flower Oil/Extract); high Citronellol, Geraniol, and trace Damascenone.",
+      "typicalDosageRangePct": "0.01% – 0.30%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "mentha-viridis-leaf-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "carvone",
+          "pctInRawMaterial": 62
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 14
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 1.2
+        },
+        {
+          "allergenId": "menthol",
+          "pctInRawMaterial": 0.8
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 0.3
+        }
+      ],
+      "botanicalSource": "Mentha spicata / Mentha viridis (leaves)",
+      "casNumber": "8008-79-5",
+      "id": "spearmint-leaf-oil",
+      "inciName": "Mentha Viridis Leaf Oil",
+      "name": "Spearmint Leaf Oil (Mentha Viridis)",
+      "notes": "Triggers Entry 362 plus ~62% l-Carvone (Entry 333) and ~14% Limonene.",
+      "typicalDosageRangePct": "0.05% – 1.00%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "citrus-aurantium-peel-oil",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "limonene",
+          "pctInRawMaterial": 95
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 0.5
+        },
+        {
+          "allergenId": "pinene",
+          "pctInRawMaterial": 0.5
+        },
+        {
+          "allergenId": "citral",
+          "pctInRawMaterial": 0.15
+        }
+      ],
+      "botanicalSource": "Citrus aurantium dulcis / Citrus sinensis (peel)",
+      "casNumber": "8008-57-9",
+      "id": "sweet-orange-peel-oil",
+      "inciName": "Citrus Aurantium Dulcis Peel Oil",
+      "name": "Sweet Orange Peel Oil (Cold-Pressed)",
+      "notes": "Grouped under Entry 351 (Citrus Aurantium Peel Oil) and ~95% Limonene.",
+      "typicalDosageRangePct": "0.05% – 1.20%"
+    },
+    {
+      "allergens": [
+        {
+          "allergenId": "cananga-odorata-oil-extract",
+          "pctInRawMaterial": 100
+        },
+        {
+          "allergenId": "beta-caryophyllene",
+          "pctInRawMaterial": 14
+        },
+        {
+          "allergenId": "linalool",
+          "pctInRawMaterial": 9
+        },
+        {
+          "allergenId": "benzyl-benzoate",
+          "pctInRawMaterial": 7
+        },
+        {
+          "allergenId": "geranyl-acetate",
+          "pctInRawMaterial": 5
+        },
+        {
+          "allergenId": "benzyl-salicylate",
+          "pctInRawMaterial": 2.5
+        },
+        {
+          "allergenId": "farnesol",
+          "pctInRawMaterial": 1.8
+        },
+        {
+          "allergenId": "eugenol",
+          "pctInRawMaterial": 0.5
+        },
+        {
+          "allergenId": "isoeugenol",
+          "pctInRawMaterial": 0.2
+        }
+      ],
+      "botanicalSource": "Cananga odorata (Lam.) Hook.f. & Thomson",
+      "casNumber": "8006-81-3",
+      "id": "ylang-ylang-complete-oil",
+      "inciName": "Cananga Odorata Flower Oil",
+      "name": "Ylang-Ylang Flower Oil (Complete)",
+      "notes": "Grouped under Entry 347; rich in Beta-Caryophyllene, Linalool, Benzyl Benzoate, and Geranyl Acetate.",
+      "typicalDosageRangePct": "0.02% – 0.50%"
+    }
+  ],
+  "meta": {
+    "count": 82,
+    "leave_on_threshold_pct": 0.001,
+    "licence": "MIT",
+    "making_available_deadline": "2028-07-31",
+    "note": "Thresholds are regulatory labelling thresholds under EU 2023/1545. This is not a claim that an Indonesian product is non-compliant.",
+    "placing_on_market_deadline": "2026-07-31",
+    "preset_count": 10,
+    "regulation": "Commission Regulation (EU) 2023/1545 (amending Annex III to Regulation (EC) No 1223/2009)",
+    "retrieved_at": "2026-12-25T00:00:00Z",
+    "rinse_off_threshold_pct": 0.01,
+    "source": "EU 82 fragrance allergens dataset (Commission Regulation (EU) 2023/1545)",
+    "source_tool": "https://inci.novaerp.vn/",
+    "source_url": "https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545"
+  }
+}

@@ -64,6 +64,87 @@ Redistributed files and changes:
 | `data/comedogenic_ingredients.csv` | unmodified copy |
 | `data/comedogenic_kb.json` | CSV converted to JSON, ratings as numbers, aliases split |
 
+## BPOM Indonesia Product Registry (Kaggle)
+
+- Source: https://www.kaggle.com/datasets/israhabibi/bpom-indonesia-product-registry
+- Registry source: https://cekbpom.pom.go.id/
+- Licence: Kaggle dataset metadata declares **CC0-1.0**; full text:
+  `data/licenses/CC0-1.0.txt`.
+- Caveat: the registry is a public BPOM service. Verify the registry terms
+  before commercial redistribution of the derived catalog. Raw CSV is not
+  committed (`data/raw/` is ignored).
+- Attribution: "BPOM Indonesia Product Registry dataset
+  (israhabibi/bpom-indonesia-product-registry), Kaggle CC0 metadata."
+
+Redistributed files and changes:
+
+| File | Changes |
+|---|---|
+| `data/bpom_cosmetics.jsonl.gz` | filtered to `NA` cosmetics registrations, upper-cased registration numbers, HTML entities unescaped, whitespace normalised, duplicate registration numbers dropped (first sorted row kept), sorted by registration number; no ingredient text and no packaging expiry/PAO |
+| `data/sources/bpom_cosmetics.meta.json` | source URL, raw SHA-256, row counts, licence and limitations |
+
+`valid_until` is the BPOM registration validity date (`product_expired`) and is
+not a packaging expiry date or PAO.
+
+## CureSkin Indian Skincare Ingredient Flags
+
+- Source: https://github.com/cureskin/indian-skincare-ingredient-flags
+- Licence: **CC-BY-4.0**; full text: `data/licenses/cureskin_CC-BY-4.0.txt`.
+- Attribution: "Indian Skincare Ingredient Flags, Copyright (c) 2026 Cure and
+  Care Wellness Pvt. Ltd. (CureSkin), CC-BY-4.0."
+
+Redistributed files and changes:
+
+| File | Changes |
+|---|---|
+| `data/ingredient_flags_cureskin.json` | INCI names normalised, duplicate rows merged deterministically (flags OR-ed, comedogenic max, product count max), source flags mapped to family ids; comedogenic ratings stored only for names absent from `data/comedogenic_kb.json` |
+| `data/sources/cureskin.meta.json` | source URL, raw SHA-256, row counts, licence |
+
+CureSkin flags are source evidence, not a diagnosis or medical ground truth.
+`fa_trigger` is aggressive in the source (1,199/1,448 rows) and must not be
+presented as medical certainty.
+
+## CosFunc-HO
+
+- Source: https://github.com/mhamdanhontor/CosFunc-HO
+- Licence: **Apache-2.0**; full text: `data/licenses/CosFunc_HO_Apache-2.0.txt`.
+- Attribution: "CosFunc-HO ingredient function labels, Apache-2.0."
+
+Redistributed files and changes:
+
+| File | Changes |
+|---|---|
+| `data/ingredient_functions_cosfunc.json` | names normalised, clean labels split to snake_case function slugs, duplicate labels merged; rows stored only when the ingredient is absent from the OBF KB or its OBF entry has no functions |
+| `data/sources/cosfunc.meta.json` | source URL, raw SHA-256, row counts, licence |
+
+OBF canonical names and functions always win; CosFunc never overwrites an OBF
+entry with functions.
+
+## EU 82 fragrance allergens (Reg (EU) 2023/1545)
+
+- Source: https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545
+- Licence: **MIT**; full text: `data/licenses/eu_82_allergens_MIT.txt`.
+- Attribution: "EU 82 fragrance allergens dataset
+  (folkkey/eu-cosmetics-82-allergens-2023-1545), MIT, based on Commission
+  Regulation (EU) 2023/1545."
+
+Redistributed files and changes:
+
+| File | Changes |
+|---|---|
+| `data/eu_allergens_2023_1545.json` | camelCase keys normalised to snake_case, INCI names and aliases normalised, entries sorted by Annex III reference; thresholds and essential-oil presets retained |
+| `data/sources/eu_allergens.meta.json` | source URL, raw SHA-256, count, licence |
+
+Thresholds are EU labelling thresholds, not a claim that an Indonesian product
+is non-compliant.
+
+## Alias merges
+
+`data/ingredient_aliases.json` also contains safe spelling aliases derived from
+the overlay sources above. Curated aliases and OBF canonical names win
+conflicts; overlay aliases never add a new canonical ingredient or override an
+existing alias.
+
 ## Datasets inspected but **not** redistributed
 
 These were considered during dataset selection and were not committed. They are
@@ -75,6 +156,7 @@ listed so the audit trail is complete:
 | yosefpaskah e-commerce products (MIT) | product titles, not ingredient data; no added value for the MVP |
 | Scanalyze (1,060 rows) | no explicit licence |
 | shobrunjb reviews (6,000 rows) | no explicit licence; reviews are not a label source |
+| Sociolla catalog | research/eval only; not redistributed and not a committed brand source |
 
 ## Licence of this repository's code
 

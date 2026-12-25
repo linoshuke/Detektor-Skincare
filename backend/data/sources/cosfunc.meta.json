@@ -1,0 +1,14 @@
+{
+  "licence": "Apache-2.0",
+  "output_file": "data/ingredient_functions_cosfunc.json",
+  "output_sha256": "9749002419b18a51884f66f315ae1c3b9ee18eae119edeaff7cc4861beb8326e",
+  "raw_bytes": 997898,
+  "raw_file": "data/raw/cosfunc/cosfunc.csv",
+  "raw_rows": 9477,
+  "raw_sha256": "bc230c3d534112e6de8d47807a79e5f02d9facf4689da3f1a2b47dab13f76d7e",
+  "raw_unique_ingredients": 6748,
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "source": "CosFunc-HO",
+  "source_url": "https://github.com/mhamdanhontor/CosFunc-HO",
+  "unique_ingredients": 6747
+}

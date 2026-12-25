@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "eval/frozen/baseline_manifest.json"
 OUT_V3 = ROOT / "eval/frozen/manifest_v3.json"
+OUT_V4 = ROOT / "eval/frozen/manifest_v4.json"
 
 FILES = [
     "eval/golden_intents_v2.csv",
@@ -55,6 +56,22 @@ FILES_V3_EXTRA = [
 ]
 
 
+
+FILES_V4_EXTRA = [
+    "data/bpom_cosmetics.jsonl.gz",
+    "data/ingredient_flags_cureskin.json",
+    "data/ingredient_functions_cosfunc.json",
+    "data/eu_allergens_2023_1545.json",
+    "data/sources/bpom_cosmetics.meta.json",
+    "data/sources/cureskin.meta.json",
+    "data/sources/cosfunc.meta.json",
+    "data/sources/eu_allergens.meta.json",
+    "data/licenses/CC0-1.0.txt",
+    "data/licenses/CosFunc_HO_Apache-2.0.txt",
+    "data/licenses/cureskin_CC-BY-4.0.txt",
+    "data/licenses/eu_82_allergens_MIT.txt",
+]
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -72,13 +89,17 @@ def load(path: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--v3", action="store_true", help="write manifest_v3.json with the new data layer")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--v3", action="store_true", help="write manifest_v3.json with the v3 data layer")
+    group.add_argument("--v4", action="store_true", help="write manifest_v4.json with BPOM + ingredient overlays")
     args = ap.parse_args()
 
-    files = FILES + (FILES_V3_EXTRA if args.v3 else [])
-    out = OUT_V3 if args.v3 else OUT
+    extra = FILES_V3_EXTRA + FILES_V4_EXTRA if args.v4 else (FILES_V3_EXTRA if args.v3 else [])
+    files = FILES + extra
+    out = OUT_V4 if args.v4 else (OUT_V3 if args.v3 else OUT)
+    version = 4 if args.v4 else (3 if args.v3 else 2)
     manifest = {
-        "version": 3 if args.v3 else 2,
+        "version": version,
         "frozen_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "label_spec": "docs/LABEL_SPEC.md",
         "data_card": "docs/DATASETS.md",
@@ -88,6 +109,11 @@ def main() -> None:
     missing = []
     for rel in files:
         path = ROOT / rel
+        if not path.exists():
+            # Repo-root docs (NOTICE, docs/*) live one level above backend/.
+            alt = ROOT.parent / rel
+            if alt.exists():
+                path = alt
         if not path.exists():
             missing.append(rel)
             continue
@@ -142,7 +168,7 @@ def main() -> None:
             "labels_halal_tagged": obf.get("labels_halal_tagged"),
         }
 
-    if args.v3:
+    if args.v3 or args.v4:
         model_metrics = load(ROOT / "models/intent_metrics.json")
         cal = (model_metrics.get("calibration") or {})
         if cal:
@@ -164,6 +190,14 @@ def main() -> None:
                 },
                 "obf_corpus": {
                     k: v for k, v in (family.get("obf_corpus") or {}).items()
+                    if k != "unknown_examples"
+                },
+                "oov_corpus_overlay": {
+                    k: v for k, v in (family.get("oov_corpus_overlay") or {}).items()
+                    if k != "unknown_examples"
+                },
+                "obf_corpus_overlay": {
+                    k: v for k, v in (family.get("obf_corpus_overlay") or {}).items()
                     if k != "unknown_examples"
                 },
             }

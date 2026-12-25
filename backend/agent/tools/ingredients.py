@@ -59,6 +59,7 @@ class IngredientKB:
     comedogenic: dict[str, dict[str, Any]]
     synonyms: dict[str, str] = field(default_factory=dict)
     lexicon: set[str] = field(default_factory=set)
+    overlays: Any = None
 
     @classmethod
     def load(
@@ -157,15 +158,44 @@ class IngredientKB:
                     comedo = {}
 
         lexicon = set(by_name) | set(comedo) | set(synonyms)
-        return cls(by_name=by_name, comedogenic=comedo, synonyms=synonyms, lexicon=lexicon)
+        try:
+            from agent.tools.ingredient_overlays import IngredientOverlays
+
+            overlays = IngredientOverlays.load()
+        except Exception:
+            overlays = None
+        return cls(
+            by_name=by_name,
+            comedogenic=comedo,
+            synonyms=synonyms,
+            lexicon=lexicon,
+            overlays=overlays,
+        )
 
     def lookup(self, name: str) -> dict[str, Any] | None:
+        raw = normalize_name(name)
+        if raw in self.by_name:
+            return self.by_name[raw]
         n = _canonical(name, self.synonyms)
         return self.by_name.get(n)
 
     def lookup_comedogenic(self, name: str) -> dict[str, Any] | None:
-        n = _canonical(name, self.synonyms)
-        return self.comedogenic.get(n)
+        raw = normalize_name(name)
+        entry = self.comedogenic.get(raw)
+        if entry is None:
+            n = _canonical(name, self.synonyms)
+            entry = self.comedogenic.get(n)
+        if entry is not None:
+            return entry
+        if self.overlays is not None:
+            rating = self.overlays.comedogenic_for(raw)
+            if rating is not None:
+                return {
+                    "rating": rating,
+                    "category": "cureskin-overlay",
+                    "note": "Source rating from CureSkin overlay; local curated KB has no entry.",
+                }
+        return None
 
     def segment(self, text: str, max_words: int = 6) -> list[str]:
         """Greedy longest-match segmentation using the INCI lexicon.
@@ -232,7 +262,7 @@ class IngredientClassifier:
                     continue
                 if sub in self.kb.by_name or sub in self.kb.synonyms:
                     out.append(sub)
-                else:
+                else:  # keep original sub; canonicalisation happens below
                     # OBF sometimes drops commas. Split a multi-word string only
                     # when segmentation finds at least two known ingredients.
                     if len(sub.split()) >= 2:
@@ -251,7 +281,8 @@ class IngredientClassifier:
         seen: set[str] = set()
         uniq: list[str] = []
         for name in out:
-            name = _canonical(name, self.kb.synonyms)
+            raw = normalize_name(name)
+            name = raw if raw in self.kb.by_name else _canonical(name, self.kb.synonyms)
             if name and name not in seen and len(name) >= 2:
                 seen.add(name)
                 uniq.append(name)
@@ -261,6 +292,11 @@ class IngredientClassifier:
         kb = self.kb.lookup(name)
         if kb and kb.get("functions"):
             return kb["functions"][:top_k], 0.99, "kb"
+
+        if self.kb.overlays is not None:
+            overlay_funcs = self.kb.overlays.functions_for(name)
+            if overlay_funcs:
+                return overlay_funcs[:top_k], 0.85, "overlay"
 
         if self.pipeline is None or not self.labels:
             return [], 0.0, "unknown"

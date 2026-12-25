@@ -7,13 +7,17 @@ Inputs (already in the repo, see NOTICE for licences)
     data/comedogenic_ingredients.csv    comedogenic ratings (MIT)
     data/inci_synonyms.csv              curated INCI aliases (hand-written)
     data/obf_id_snapshot.jsonl          OBF Indonesia slice (ODbL)
+    data/bpom_cosmetics.jsonl.gz         BPOM NA registry (Kaggle CC0 metadata)
+    data/ingredient_flags_cureskin.json  CureSkin flag overlay (CC-BY-4.0)
+    data/ingredient_functions_cosfunc.json CosFunc overlay (Apache-2.0)
+    data/eu_allergens_2023_1545.json      EU 82 allergen list (MIT)
 
 Outputs
 -------
     data/ingredient_aliases.json        alias -> canonical, merged + deduped
     data/comedogenic_kb.json            normalized comedogenic ratings
     data/ingredient_families.json       family flags + aliases + known set
-    data/brand_lexicon.json             curated brands + OBF brand frequencies
+    data/brand_lexicon.json             curated brands + OBF/BPOM brand frequencies
 
 Everything is sorted and deterministic. Re-run after updating a source file:
 
@@ -23,11 +27,11 @@ Everything is sorted and deterministic. Re-run after updating a source file:
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import re
 import sys
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +43,14 @@ BEHOSS = ROOT / "data/behoss_ingredients.json"
 COMEDO_CSV = ROOT / "data/comedogenic_ingredients.csv"
 SYNONYMS_CSV = ROOT / "data/inci_synonyms.csv"
 OBF_SNAPSHOT = ROOT / "data/obf_id_snapshot.jsonl"
+BPOM_REGISTRY = ROOT / "data/bpom_cosmetics.jsonl.gz"
+CURESKIN_FLAGS = ROOT / "data/ingredient_flags_cureskin.json"
+COSFUNC_FUNCTIONS = ROOT / "data/ingredient_functions_cosfunc.json"
+EU_ALLERGENS = ROOT / "data/eu_allergens_2023_1545.json"
+
+# Reproducible build timestamp: generated files must hash identically when the
+# same source files are rebuilt. Update only when the data layer changes.
+BUILD_TIMESTAMP = "2026-12-25T00:00:00Z"
 
 OUT_ALIASES = ROOT / "data/ingredient_aliases.json"
 OUT_COMEDO = ROOT / "data/comedogenic_kb.json"
@@ -58,7 +70,7 @@ def norm(name: str) -> str:
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return BUILD_TIMESTAMP
 
 
 def load_json(path: Path) -> Any:
@@ -100,6 +112,72 @@ def build_aliases(kb_names: set[str]) -> dict[str, Any]:
                 if alias and alias != canonical and alias not in kb_names:
                     synonyms.setdefault(alias, canonical)
                     sources["comedogenic"] += 1
+
+    # Overlay aliases only bridge spelling variants to an existing OBF canonical.
+    # They never introduce a new ingredient or override curated aliases.
+    compact_kb: dict[str, list[str]] = {}
+    for name in kb_names:
+        compact = re.sub(r"[^a-z0-9]", "", name)
+        if len(compact) >= 5:
+            compact_kb.setdefault(compact, []).append(name)
+
+    def add_alias(alias: str, canonical: str, source: str) -> bool:
+        alias, canonical = norm(alias), norm(canonical)
+        if not alias or alias == canonical or alias in kb_names or canonical not in kb_names:
+            return False
+        if alias in synonyms:
+            return False
+        synonyms[alias] = canonical
+        sources[source] += 1
+        return True
+
+    def resolve_overlay_name(name: str, source: str) -> str | None:
+        key = norm(name)
+        if not key:
+            return None
+        if key in kb_names:
+            return key
+        if key in synonyms and synonyms[key] in kb_names:
+            return synonyms[key]
+        compact = re.sub(r"[^a-z0-9]", "", key)
+        candidates = compact_kb.get(compact) or []
+        if len(candidates) == 1 and re.match(r"^[a-z0-9]", key):
+            target = candidates[0]
+            add_alias(key, target, source)
+            return target
+        return None
+
+    for path, source, name_key in (
+        (CURESKIN_FLAGS, "cureskin", "name"),
+        (COSFUNC_FUNCTIONS, "cosfunc", "name"),
+    ):
+        if not path.exists():
+            continue
+        try:
+            data = load_json(path)
+        except Exception:
+            continue
+        for key in sorted((data.get("by_ingredient") or {}).keys()):
+            entry = data["by_ingredient"][key] or {}
+            target = resolve_overlay_name(key, source)
+            display = norm(entry.get(name_key) or "")
+            if target and display and display != target:
+                add_alias(display, target, source)
+
+    if EU_ALLERGENS.exists():
+        try:
+            eu = load_json(EU_ALLERGENS)
+        except Exception:
+            eu = {}
+        for allergen in eu.get("allergens") or []:
+            target = resolve_overlay_name(allergen.get("normalized_name") or allergen.get("inci_name") or "", "eu_allergens")
+            if not target:
+                continue
+            for raw_alias in allergen.get("aliases") or []:
+                alias = norm(raw_alias)
+                if not alias or alias.startswith("annex") or not re.match(r"^[a-z][a-z0-9\s\-]+$", alias):
+                    continue
+                add_alias(alias, target, "eu_allergens")
 
     ordered = {k: synonyms[k] for k in sorted(synonyms)}
     return {
@@ -176,6 +254,31 @@ def build_families() -> dict[str, Any]:
         }
         for f in data.get("families", [])
     ]
+    existing_ids = {f["id"] for f in families}
+    overlay_families = [
+        {
+            "id": "fungal-acne",
+            "label": "Fungal acne triggers (source flag)",
+            "free_from_label": "No fungal-acne trigger flag",
+            "what": "Ingredients flagged by CureSkin as Malassezia/fungal-acne triggers.",
+            "why_it_matters": (
+                "Source flag only, not a diagnosis; discuss with a clinician instead of "
+                "treating it as medical certainty."
+            ),
+            "source": "cureskin-overlay",
+        },
+        {
+            "id": "pregnancy-caution",
+            "label": "Pregnancy caution (source flag)",
+            "free_from_label": "No pregnancy caution flag",
+            "what": "Ingredients flagged by CureSkin with a pregnancy caution note.",
+            "why_it_matters": (
+                "Source flag only, not medical advice; consult a clinician for pregnancy use."
+            ),
+            "source": "cureskin-overlay",
+        },
+    ]
+    families.extend(f for f in overlay_families if f["id"] not in existing_ids)
     return {
         "meta": {
             "generated_at": _now(),
@@ -186,10 +289,12 @@ def build_families() -> dict[str, Any]:
             "repo_licence": "MIT",
             "known_ingredients": len(by_name),
             "flagged_ingredients": sum(1 for v in by_name.values() if v["families"]),
+            "overlay_families": [f["id"] for f in overlay_families if f["id"] not in existing_ids],
             "note": (
-                "Family labels are sparse (98 positives across 12 families), so the "
-                "runtime family layer is deterministic KB + alias + INCI-pattern "
-                "matching with abstention, not a supervised multi-label model."
+                "Family labels are sparse (98 positives across 12 behoss families), so the "
+                "runtime family layer is deterministic KB + alias + INCI-pattern + overlay "
+                "flags with abstention, not a supervised multi-label model. Overlay families "
+                "are source-tagged evidence, not medical verdicts."
             ),
         },
         "families": families,
@@ -219,20 +324,38 @@ def build_brands() -> dict[str, Any]:
                     if len(brand) >= 3:
                         counts[brand] += 1
     extra = {k: v for k, v in sorted(counts.items()) if v >= 2 and k not in brands}
+
+    bpom_counts: Counter[str] = Counter()
+    if BPOM_REGISTRY.exists():
+        try:
+            with gzip.open(BPOM_REGISTRY, "rt", encoding="utf-8") as f:
+                for line in f:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    brand = norm(row.get("brand") or "")
+                    if len(brand) >= 3:
+                        bpom_counts[brand] += 1
+        except Exception:
+            bpom_counts = Counter()
+    bpom_extra = {k: v for k, v in sorted(bpom_counts.items()) if v >= 2}
     return {
         "meta": {
             "generated_at": _now(),
             "curated_brands": len(brands),
             "obf_brands_total": len(counts),
             "obf_brands_repeated": len(extra),
+            "bpom_brands_total": len(bpom_counts),
+            "bpom_brands_repeated": len(bpom_extra),
             "note": (
-                "Curated aliases drive exact matching. OBF brand strings are kept as "
-                "counts only; fuzzy matching uses them with a high cutoff and never "
+                "Curated aliases drive exact matching. OBF/BPOM brand strings are kept "
+                "as counts only; fuzzy matching uses them with a high cutoff and never "
                 "overrides an exact alias."
             ),
         },
         "brands": brands,
         "obf_brands": extra,
+        "bpom_brands": bpom_extra,
     }
 
 
@@ -259,6 +382,7 @@ def main() -> None:
         "family_flagged": families["meta"]["flagged_ingredients"],
         "curated_brands": brands["meta"]["curated_brands"],
         "obf_brands_repeated": brands["meta"]["obf_brands_repeated"],
+        "bpom_brands_repeated": brands["meta"]["bpom_brands_repeated"],
     }
     print(json.dumps(summary, indent=2))
 

@@ -1,10 +1,10 @@
 {
   "source": "data/cache/http_cache.db",
-  "n_cached_queries": 16,
+  "n_cached_queries": 18,
   "n_unique_products": 27,
-  "n_duplicate_records": 8,
-  "zero_result_queries": 5,
-  "zero_result_rate": 0.312,
+  "n_duplicate_records": 13,
+  "zero_result_queries": 6,
+  "zero_result_rate": 0.333,
   "field_missing": {
     "product_name": 3,
     "brands": 10,
@@ -136,6 +136,18 @@
       "query": "azarine hydrasoothe sunscreen",
       "returned": 1,
       "usable": 1,
+      "zero_result": false
+    },
+    {
+      "query": "wardah sunscreen",
+      "returned": 0,
+      "usable": 0,
+      "zero_result": true
+    },
+    {
+      "query": "wardah",
+      "returned": 5,
+      "usable": 5,
       "zero_result": false
     }
   ],

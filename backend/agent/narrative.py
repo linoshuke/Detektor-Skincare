@@ -86,6 +86,9 @@ def build_template_reply(report: AgentReport | dict[str, Any]) -> str:
 
     comparison = data.get("comparison")
     if isinstance(comparison, dict):
+        if "compare_butuh_dua_produk" in missing or "compare_butuh_produk_pembanding" in missing:
+            if clarifications and str(clarifications[0]).strip():
+                return str(clarifications[0]).strip()
         conclusion = str(comparison.get("conclusion") or "").strip()
         if conclusion:
             return f"Hasil bandingnya: {conclusion}"

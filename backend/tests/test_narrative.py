@@ -68,6 +68,12 @@ def test_template_reply_for_each_verdict_case():
         comparison={"conclusion": "Wardah lebih lengkap datanya.", "sides": [], "rows": [], "confidence": "medium"}
     )
     assert "Wardah lebih lengkap datanya." in build_template_reply(compare)
+    compare_pending = _report(
+        missing_data=["compare_butuh_produk_pembanding"],
+        clarifications=["Mau bandingkan Wardah dengan produk apa?"],
+        comparison={"conclusion": "Mau bandingkan Wardah dengan produk apa?", "sides": [], "rows": [], "confidence": "low"},
+    )
+    assert build_template_reply(compare_pending) == "Mau bandingkan Wardah dengan produk apa?"
 
 
 def test_follow_ups_are_contextual_and_limited():

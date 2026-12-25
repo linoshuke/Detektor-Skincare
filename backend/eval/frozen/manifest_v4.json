@@ -1,0 +1,911 @@
+{
+  "version": 4,
+  "frozen_at": "2026-12-25T13:29:34.726620Z",
+  "label_spec": "docs/LABEL_SPEC.md",
+  "data_card": "docs/DATASETS.md",
+  "files": {
+    "eval/golden_intents_v2.csv": {
+      "sha256": "7bc96d1e44bbad5e5d88a02f374ac5b6dfefaf5a7e0406cd98d5b7256a87e712",
+      "bytes": 44071
+    },
+    "eval/golden_intents_test.csv": {
+      "sha256": "523292154450bc9618ffd655a2acc316047c94bd9c8a4235cdb77e6fb70c222e",
+      "bytes": 15574
+    },
+    "eval/golden_entities.csv": {
+      "sha256": "4cebe9182821fafb3d78d2b268dd2666d93f1cee4f28147c18fd1ca88a8a81c5",
+      "bytes": 5022
+    },
+    "eval/inci_corpus.csv": {
+      "sha256": "f509f7451624bb6220dc4ce4d6cd46df7879f4acf3ca77b6768c77f1d4e02fd8",
+      "bytes": 12866
+    },
+    "eval/golden_scenarios.jsonl": {
+      "sha256": "69bdef9aba20f68048a34bff5da1aac0f66586d35fd8e275e5866a19880c22e1",
+      "bytes": 16320
+    },
+    "data/intent_dataset.csv": {
+      "sha256": "aaba0f921522807f9f2075b6e23e36cef732d20fe24e28c5b321c6ab2dcb1ccc",
+      "bytes": 44902
+    },
+    "data/ingredients_dataset.csv": {
+      "sha256": "49328fe977b52798c021a4192f1617fbcf2763a486c0914a8050467a03ddb8d0",
+      "bytes": 1270370
+    },
+    "models/intent_clf.joblib": {
+      "sha256": "5ea2cea5a1f9a7cd143495a1ee7adf8b4981647b9a96179177a030f5408a38b9",
+      "bytes": 315873
+    },
+    "models/ingredient_clf.joblib": {
+      "sha256": "fec8b6229d84c3ec5085f8367965509b318c09028e2641bbdd76a168226b122d",
+      "bytes": 18228350
+    },
+    "eval/reports/intent_baseline.json": {
+      "sha256": "1589e89f01e50d66491fe1e8e1150e741f7a98ddbd2fe7b6463640439eb656e5",
+      "bytes": 8135
+    },
+    "eval/reports/entity_baseline.json": {
+      "sha256": "7d8215387b6529f3ac03ee6255deb9845bb147628adbf31f83a2bf4d6324ead3",
+      "bytes": 48312
+    },
+    "eval/reports/ingredient_coverage.json": {
+      "sha256": "f27ea5a3e4a204f54b512c26a24eeb9aa6061b5745e4bde696fbd6da3dc33ec3",
+      "bytes": 10837
+    },
+    "eval/reports/agent_e2e.json": {
+      "sha256": "576b535ef20a2abd62470bcd827bf18116e22ab29f7ddb239786d77f898e6c07",
+      "bytes": 12232
+    },
+    "eval/reports/obf_audit.json": {
+      "sha256": "0d9c10a45332da4db501321d02b68962a5831a8cad20d4eb435e06ea151cdb8e",
+      "bytes": 10153
+    },
+    "eval/frozen/intent_test_first_run.json": {
+      "sha256": "7bbe41e512a2747553c93648f33043ccf3a795a3f4a20e1e966d607cb0e5e45e",
+      "bytes": 8741
+    },
+    "NOTICE": {
+      "sha256": "47d6743440fa3f3dabe7d63db1e3ebd08e82d2b1577eb975af0e1479f9ddc1f0",
+      "bytes": 7773
+    },
+    "docs/DATASETS.md": {
+      "sha256": "1ce85478ecbc41eae21320b34bc45ab01833ef8541f61bb0158582377e57a57e",
+      "bytes": 12237
+    },
+    "docs/REAL_QUERY_PROTOCOL.md": {
+      "sha256": "f5a9026ce7334efb1dcd377c441a9d3648bc0835bc33cdfd5a5e28434f5bb770",
+      "bytes": 3644
+    },
+    "data/obf_id_snapshot.jsonl": {
+      "sha256": "b979f748cbd55b42b1420f510883bd3248b1c5faf615ceb592fac57d916cc3e8",
+      "bytes": 121875
+    },
+    "data/obf_id_ingredient_corpus.csv": {
+      "sha256": "f96bedb990ebbe5cfdc00b9ada68511a176a18ad1a6665877ebcd6d5e86510fd",
+      "bytes": 21108
+    },
+    "data/ingredient_aliases.json": {
+      "sha256": "64bf40d7282361b349ff92779c5512e048d723b9a58d28767c04afcbd95f2380",
+      "bytes": 35577
+    },
+    "data/comedogenic_kb.json": {
+      "sha256": "5a92f46ae9a5017b6caa0f2739357e7d20c516951c304dd36e80bbdf540508ea",
+      "bytes": 62799
+    },
+    "data/ingredient_families.json": {
+      "sha256": "f82b418aa395f01fbb078742eb46a7a487bad9e41507738aa641a0f0b73f7616",
+      "bytes": 105254
+    },
+    "data/brand_lexicon.json": {
+      "sha256": "0478c493a967d216e33a00ef21f16a6e5a32a4eb59abf49f49e8f78da398d0a9",
+      "bytes": 173049
+    },
+    "data/real_queries_template.csv": {
+      "sha256": "1d61ceb2dc0f579cba011990f1950159f735b41c38b9def088261fae9e6ceb38",
+      "bytes": 363
+    },
+    "models/intent_metrics.json": {
+      "sha256": "4eb6e92a8da171dc05aad2fca50292bf03c41402f2c004c07322b7f5f44cec82",
+      "bytes": 3411
+    },
+    "eval/reports/family_eval.json": {
+      "sha256": "156b354f1f098e92267bae7d6aed2f59ef2adde7257915a82d74d8c32bd097be",
+      "bytes": 9101
+    },
+    "eval/reports/eval_all.json": {
+      "sha256": "ba368229871387e60da5866d81e96ddebad4e9887e862aa9b397bb4780c59c0d",
+      "bytes": 8784
+    },
+    "eval/reports/baseline_v3.md": {
+      "sha256": "2306c9823a8c22adb89123e02d9b8ded83337a909cefef87e827e50e385c8e5a",
+      "bytes": 5045
+    },
+    "data/bpom_cosmetics.jsonl.gz": {
+      "sha256": "47f02f0bfee1e658b57a9f1bf39d079f725e7d1b9946bcbc243274a27d1e0dc7",
+      "bytes": 1966291
+    },
+    "data/ingredient_flags_cureskin.json": {
+      "sha256": "f30f606be6f819eae460741cef3fc378d5aaf9927acfad739f86647b2687aff9",
+      "bytes": 505159
+    },
+    "data/ingredient_functions_cosfunc.json": {
+      "sha256": "9749002419b18a51884f66f315ae1c3b9ee18eae119edeaff7cc4861beb8326e",
+      "bytes": 733179
+    },
+    "data/eu_allergens_2023_1545.json": {
+      "sha256": "00f53452039a8ef5fc86cafab022889a84def64bcf4d0498ef036c2ab7d8a851",
+      "bytes": 129992
+    },
+    "data/sources/bpom_cosmetics.meta.json": {
+      "sha256": "03c8e48ee2478f1e50513e329dc9af733fe60ae4d6b0fcccac8a390bbf6c91d2",
+      "bytes": 1404
+    },
+    "data/sources/cureskin.meta.json": {
+      "sha256": "c337a87ca91d33557527c5a8eb40ac5106880c06a8d122fec779173204ad445b",
+      "bytes": 604
+    },
+    "data/sources/cosfunc.meta.json": {
+      "sha256": "c476dab17a323a4c9693932fc3fd4070ca538f695a81f643aa504d95001a9aac",
+      "bytes": 558
+    },
+    "data/sources/eu_allergens.meta.json": {
+      "sha256": "a5c22d2b0198f02ed963be2766f2fad2c5d3ed8110c1a9fd326d560e8db0ef65",
+      "bytes": 566
+    },
+    "data/licenses/CC0-1.0.txt": {
+      "sha256": "d0cc60506a9af229f847e58ece67023a1851d67abf33ff80b223a8f02d672cb8",
+      "bytes": 7053
+    },
+    "data/licenses/CosFunc_HO_Apache-2.0.txt": {
+      "sha256": "b8676920a9b5dd9fce829f11f07e3c08201cdcfc874e7a9ab2e163d1f64d5253",
+      "bytes": 11360
+    },
+    "data/licenses/cureskin_CC-BY-4.0.txt": {
+      "sha256": "a7fe9cc4085637a2c9a6368bd90bed5d1862cd08d1b2ff4d13d5930ac1d8a25c",
+      "bytes": 974
+    },
+    "data/licenses/eu_82_allergens_MIT.txt": {
+      "sha256": "8dd70a8249f7ece1be511203b0402d64f84f75549467dfaa84c19a2c85e99a73",
+      "bytes": 1074
+    }
+  },
+  "metrics": {
+    "intent": {
+      "n": 511,
+      "headline": "test",
+      "test": {
+        "n": 119,
+        "exact_match": 0.983,
+        "micro_f1": 0.995,
+        "macro_f1": 0.994,
+        "bootstrap": {
+          "exact_95ci": [
+            0.958,
+            1.0
+          ],
+          "micro_f1_95ci": [
+            0.987,
+            1.0
+          ]
+        },
+        "per_label": {
+          "check_bpom": {
+            "precision": 0.955,
+            "recall": 1.0,
+            "f1": 0.977,
+            "support": 21
+          },
+          "check_expiry": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "check_halal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "check_ingredients": {
+            "precision": 0.964,
+            "recall": 1.0,
+            "f1": 0.982,
+            "support": 27
+          },
+          "check_product": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 75
+          },
+          "clarify": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 16
+          },
+          "compare": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 16
+          }
+        },
+        "error_count": 2
+      },
+      "dev": {
+        "n": 392,
+        "exact_match": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1": 1.0,
+        "bootstrap": {
+          "exact_95ci": [
+            1.0,
+            1.0
+          ],
+          "micro_f1_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "per_label": {
+          "check_bpom": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 88
+          },
+          "check_expiry": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 67
+          },
+          "check_halal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 91
+          },
+          "check_ingredients": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 105
+          },
+          "check_product": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 286
+          },
+          "clarify": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 36
+          },
+          "compare": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 34
+          }
+        },
+        "error_count": 0
+      },
+      "leakage": {
+        "n": 4,
+        "rate": 0.008,
+        "exact": 1,
+        "near": 3
+      },
+      "honesty": {
+        "dev_used_for_rule_tuning": true,
+        "test_written_after_rule_work": true,
+        "test_is_blind": false,
+        "annotators": 1,
+        "note": "The development set was used to tune cue rules, so its score is a regression check. The test split was written afterwards and no rule was changed based on its results, but it is still a single-analyst set. Do not present either number as human two-annotator evidence."
+      }
+    },
+    "entity": {
+      "n": 80,
+      "golden_file": "eval\\golden_entities.csv",
+      "brand_accuracy": 1.0,
+      "barcode_accuracy": 1.0,
+      "clarify_accuracy": 1.0,
+      "name_contains_brand_rate": 1.0,
+      "compare_ref_set_accuracy": 1.0,
+      "compare_ref_count_rate": 1.0,
+      "n_name_cases": 47,
+      "n_compare_cases": 11
+    },
+    "ingredient": {
+      "n": 200,
+      "all": {
+        "n": 200,
+        "exact_kb_coverage": 0.8,
+        "token_coverage_mean": 0.932,
+        "parser_pieces_mean": 1.3,
+        "parser_single_piece_rate": 0.83,
+        "model_function_coverage": 0.935,
+        "any_function_signal_rate": 1.0,
+        "low_confidence_share": 0.02,
+        "source_counts": {
+          "model_low_confidence": 4,
+          "kb": 156,
+          "overlay": 9,
+          "model": 31
+        },
+        "model_prediction_n": 31,
+        "model_top_label": "skin_conditioning",
+        "model_top_label_share": 0.194,
+        "model_label_counts": {
+          "skin_conditioning": 6,
+          "uv_filter": 3,
+          "viscosity_controlling": 3,
+          "surfactant": 3,
+          "solvent": 2,
+          "antioxidant": 2
+        },
+        "oov_n": 40,
+        "oov_model_function_coverage": 0.7,
+        "oov_low_confidence_share": 0.1,
+        "oov_model_prediction_n": 28,
+        "oov_model_top_label": "skin_conditioning",
+        "oov_model_top_label_share": 0.179
+      },
+      "by_stratum": {
+        "behoss": {
+          "n": 80,
+          "exact_kb_coverage": 0.925,
+          "token_coverage_mean": 0.988,
+          "parser_pieces_mean": 1.11,
+          "parser_single_piece_rate": 0.938,
+          "model_function_coverage": 0.975,
+          "any_function_signal_rate": 1.0,
+          "low_confidence_share": 0.0,
+          "source_counts": {
+            "kb": 71,
+            "model": 7,
+            "overlay": 2
+          },
+          "model_prediction_n": 7,
+          "model_top_label": "viscosity_controlling",
+          "model_top_label_share": 0.286,
+          "model_label_counts": {
+            "viscosity_controlling": 2,
+            "antidandruff": 1,
+            "solvent": 1,
+            "skin_conditioning": 1,
+            "absorbent": 1,
+            "hair_dyeing": 1
+          },
+          "oov_n": 6,
+          "oov_model_function_coverage": 0.667,
+          "oov_low_confidence_share": 0.0,
+          "oov_model_prediction_n": 4,
+          "oov_model_top_label": "antidandruff",
+          "oov_model_top_label_share": 0.25
+        },
+        "obf_cache": {
+          "n": 120,
+          "exact_kb_coverage": 0.717,
+          "token_coverage_mean": 0.895,
+          "parser_pieces_mean": 1.43,
+          "parser_single_piece_rate": 0.758,
+          "model_function_coverage": 0.908,
+          "any_function_signal_rate": 1.0,
+          "low_confidence_share": 0.033,
+          "source_counts": {
+            "model_low_confidence": 4,
+            "kb": 85,
+            "overlay": 7,
+            "model": 24
+          },
+          "model_prediction_n": 24,
+          "model_top_label": "skin_conditioning",
+          "model_top_label_share": 0.208,
+          "model_label_counts": {
+            "skin_conditioning": 5,
+            "uv_filter": 3,
+            "surfactant": 3,
+            "antioxidant": 2,
+            "humectant": 2,
+            "solvent": 1
+          },
+          "oov_n": 34,
+          "oov_model_function_coverage": 0.706,
+          "oov_low_confidence_share": 0.118,
+          "oov_model_prediction_n": 24,
+          "oov_model_top_label": "skin_conditioning",
+          "oov_model_top_label_share": 0.208
+        }
+      }
+    },
+    "agent_e2e": {
+      "n": 40,
+      "passed": 40,
+      "pass_rate": 1.0,
+      "failure_count": 0
+    },
+    "obf_audit": {
+      "n_cached_queries": 18,
+      "n_unique_products": 27,
+      "zero_result_rate": 0.333,
+      "field_missing_rate": {
+        "product_name": 0.111,
+        "brands": 0.37,
+        "ingredients_text": 0.444,
+        "expiration_date": 0.963,
+        "labels_tags": 0.889,
+        "categories_tags": 0.593,
+        "url": 0.0
+      },
+      "ingredient_usable_rate": 0.444,
+      "labels_halal_tagged": 0
+    },
+    "intent_calibration": {
+      "ece": 0.0288,
+      "ece_uncalibrated_sigmoid": 0.1216,
+      "method": "sigmoid",
+      "cv": 3
+    },
+    "family": {
+      "kb_consistency": {
+        "n": 630,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "exact_set_match": 1.0,
+        "note": "Canonical names through the KB layer; verifies the build, not generalisation."
+      },
+      "rules_only": {
+        "n": 630,
+        "micro_precision": 0.9286,
+        "micro_recall": 0.8041,
+        "micro_f1": 0.8619,
+        "exact_set_match": 0.9603,
+        "per_family": {
+          "fragrance": {
+            "support": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "essential-oils": {
+            "support": 19,
+            "tp": 17,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9444,
+            "recall": 0.8947,
+            "f1": 0.9189
+          },
+          "eu-allergens": {
+            "support": 21,
+            "tp": 19,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9048,
+            "f1": 0.95
+          },
+          "drying-alcohol": {
+            "support": 3,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5
+          },
+          "sulfates": {
+            "support": 6,
+            "tp": 5,
+            "fp": 4,
+            "fn": 1,
+            "precision": 0.5556,
+            "recall": 0.8333,
+            "f1": 0.6667
+          },
+          "silicones": {
+            "support": 15,
+            "tp": 11,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.7333,
+            "f1": 0.8462
+          },
+          "parabens": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "mi-mci": {
+            "support": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "formaldehyde-releasers": {
+            "support": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "mineral-oil": {
+            "support": 8,
+            "tp": 2,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "lanolin": {
+            "support": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "chemical-uv-filters": {
+            "support": 10,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524
+          },
+          "fungal-acne": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "pregnancy-caution": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "coverage": 0.1333,
+        "abstained": 546,
+        "note": "behoss lookups disabled; pattern + OBF functions vs curated flags."
+      },
+      "aliases": {
+        "n": 387,
+        "consistent": 387,
+        "consistency": 1.0
+      },
+      "oov_corpus": {
+        "n": 200,
+        "abstained": 39,
+        "abstention_rate": 0.195,
+        "families": {
+          "eu-allergens": 9,
+          "chemical-uv-filters": 8,
+          "sulfates": 3,
+          "parabens": 2,
+          "drying-alcohol": 2,
+          "fragrance": 2,
+          "silicones": 2,
+          "formaldehyde-releasers": 1
+        },
+        "tier": "baseline_no_overlay",
+        "note": "Abstention on the INCI corpus without CureSkin/EU overlays."
+      },
+      "obf_corpus": {
+        "unique_ingredient_mentions": 673,
+        "determined": 473,
+        "determined_rate": 0.7028,
+        "families": {
+          "fragrance": 22,
+          "sulfates": 12,
+          "silicones": 11,
+          "eu-allergens": 10,
+          "chemical-uv-filters": 10,
+          "essential-oils": 7,
+          "drying-alcohol": 5,
+          "mineral-oil": 5,
+          "parabens": 4,
+          "formaldehyde-releasers": 2
+        },
+        "tier": "baseline_no_overlay",
+        "note": "OBF Indonesia corpus coverage without CureSkin/EU overlays."
+      },
+      "oov_corpus_overlay": {
+        "n": 200,
+        "abstained": 37,
+        "abstention_rate": 0.185,
+        "families": {
+          "eu-allergens": 9,
+          "chemical-uv-filters": 8,
+          "sulfates": 3,
+          "parabens": 2,
+          "drying-alcohol": 2,
+          "fragrance": 2,
+          "fungal-acne": 2,
+          "silicones": 2,
+          "formaldehyde-releasers": 1
+        },
+        "tier": "overlay_enabled",
+        "note": "Overlay-enabled run; includes CureSkin/EU flags, not a behoss benchmark score."
+      },
+      "obf_corpus_overlay": {
+        "unique_ingredient_mentions": 673,
+        "determined": 478,
+        "determined_rate": 0.7103,
+        "families": {
+          "fragrance": 22,
+          "eu-allergens": 14,
+          "sulfates": 12,
+          "silicones": 11,
+          "chemical-uv-filters": 10,
+          "fungal-acne": 9,
+          "essential-oils": 7,
+          "drying-alcohol": 5,
+          "mineral-oil": 5,
+          "parabens": 4,
+          "formaldehyde-releasers": 2
+        },
+        "tier": "overlay_enabled",
+        "note": "Overlay-enabled run; includes CureSkin/EU flags, not a behoss benchmark score."
+      }
+    },
+    "eval_all": {
+      "generated_at": "2026-12-25T13:25:43.992344Z",
+      "ok": true,
+      "commands": [
+        {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "scripts/eval_intent.py"
+          ],
+          "exit_code": 0,
+          "ok": true,
+          "tail": "        0.987,\n        1.0\n      ]\n    },\n    \"error_count\": 2\n  },\n  \"leakage\": 4,\n  \"errors\": 2\n}\ntest per_label:\ncheck_bpom {'precision': 0.955, 'recall': 1.0, 'f1': 0.977, 'support': 21}\ncheck_expiry {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 20}\ncheck_halal {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 21}\ncheck_ingredients {'precision': 0.964, 'recall': 1.0, 'f1': 0.982, 'support': 27}\ncheck_product {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 75}\nclarify {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 16}\ncompare {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'support': 16}\nerrors:\ntest | somethinc ceramide serum masih ada gak | true ['check_product'] pred ['check_ingredients', 'check_product']\ntest | avoskin miraculous toner terdaftar gak | true ['check_product'] pred ['check_bpom', 'check_product']"
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "scripts/eval_entities.py"
+          ],
+          "exit_code": 0,
+          "ok": true,
+          "tail": "{\n  \"n\": 80,\n  \"golden_file\": \"eval\\\\golden_entities.csv\",\n  \"brand_accuracy\": 1.0,\n  \"barcode_accuracy\": 1.0,\n  \"clarify_accuracy\": 1.0,\n  \"name_contains_brand_rate\": 1.0,\n  \"compare_ref_set_accuracy\": 1.0,\n  \"compare_ref_count_rate\": 1.0,\n  \"n_name_cases\": 47,\n  \"n_compare_cases\": 11,\n  \"circularity_note\": \"Brand expectations use the same gazetteer as the extractor, so brand accuracy is an upper bound. Clarify and compare-reference metrics are less circular.\"\n}"
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "scripts/eval_ingredients.py"
+          ],
+          "exit_code": 0,
+          "ok": true,
+          "tail": "        \"potas e\"\n      ]\n    }\n  },\n  \"token_lexicon_size\": 13374,\n  \"kb_size\": 22286,\n  \"note\": \"Exact KB coverage is measured against the local KB built from the OBF taxonomy. The obf_cache stratum is deliberately messy; a low score there is expected and is the reason the agent must degrade honestly instead of guessing. Model function coverage on OOV names is NOT accuracy: the char n-gram model is overconfident and often predicts its majority label. Risk flags therefore use KB functions only; model output is a weak hint, not evidence.\",\n  \"list_eval\": {\n    \"n_lists\": 12,\n    \"mean_ingredients\": 19.67,\n    \"mean_unknown_rate\": 0.029,\n    \"items\": 236,\n    \"kb_share\": 0.763,\n    \"model_share\": 0.165,\n    \"unknown_share\": 0.072,\n    \"model_top_label\": \"skin_conditioning\",\n    \"model_top_label_share\": 0.179,\n    \"fragment_model_predictions\": 17\n  }\n}"
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "scripts/eval_families.py"
+          ],
+          "exit_code": 0,
+          "ok": true,
+          "tail": "      \"drying-alcohol\": 2,\n      \"fragrance\": 2,\n      \"silicones\": 2,\n      \"formaldehyde-releasers\": 1\n    },\n    \"unknown_examples\": [\n      \"rh 180\",\n      \"isoamyl p-methoxycinnamate\",\n      \"methylene bis-benzotriazolyl tetramethylbutylphenol\",\n      \"excipients\",\n      \"aqua water\",\n      \"alcoho denat ethylhexyl salicylate\",\n      \"bis-ethylhexyloxyphenol methoxyphen triazine glycerin\",\n      \"oxidized starch acetate\",\n      \"tocopherol hydroxyacetophenone\",\n      \"drometrizole trisiloxane alde barbadensis leaf juice\",\n      \"acrylates copolymer acrylates c10-30 alkyl acrylate crosspolymer\",\n      \"citric potassium sorbate\",\n      \"bis-ethylhexyl - oxyphenol methoxyphenyl tria\nSaved -> D:\\Lomba\\Desember 2026\\Detektor Skincare\\backend\\eval\\reports\\family_eval.json"
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "scripts/eval_agent.py"
+          ],
+          "exit_code": 0,
+          "ok": true,
+          "tail": "  expiry_expired: 1/1\n  expiry_unknown: 1/1\n  expiry_needs_review: 1/1\n  user_expiry_fallback: 1/1\n  user_ingredients_fallback: 1/1\n  ingredients_unavailable: 1/1\n  product_only_scoped: 1/1\n  compare_ok: 1/1\n  compare_incomplete: 2/2\n  compare_one_ref: 1/1\n  compare_three: 1/1\n  clarify: 1/1\n  halal_label_only: 1/1\n  ingredient_flags: 1/1\n  typo_brand_clarify: 2/2\n  resolution_guard: 2/2\n  ingredient_missing: 1/1\n  bpom_timeout: 1/1\n\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\backend\\eval\\reports\\agent_e2e.json"
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "scripts/audit_obf.py"
+          ],
+          "exit_code": 0,
+          "ok": true,
+          "tail": "cached queries: 18, zero-result: 0.333\nunique products: 27\nmissing fields: {'product_name': 0.111, 'brands': 0.37, 'ingredients_text': 0.444, 'expiration_date': 0.963, 'labels_tags': 0.889, 'categories_tags': 0.593, 'url': 0.0}\ningredient quality: {'placeholder': 2, 'missing': 12, 'usable': 12, 'no_separator': 1}\nlabels present: 3, halal-tagged: 0\nwrote D:\\Lomba\\Desember 2026\\Detektor Skincare\\backend\\eval\\reports\\obf_audit.json"
+        }
+      ],
+      "metrics": {
+        "intent_test": {
+          "n": 119,
+          "exact_match": 0.983,
+          "micro_f1": 0.995,
+          "macro_f1": 0.994,
+          "bootstrap": {
+            "exact_95ci": [
+              0.958,
+              1.0
+            ],
+            "micro_f1_95ci": [
+              0.987,
+              1.0
+            ]
+          },
+          "per_label": {
+            "check_bpom": {
+              "precision": 0.955,
+              "recall": 1.0,
+              "f1": 0.977,
+              "support": 21
+            },
+            "check_expiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 20
+            },
+            "check_halal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 21
+            },
+            "check_ingredients": {
+              "precision": 0.964,
+              "recall": 1.0,
+              "f1": 0.982,
+              "support": 27
+            },
+            "check_product": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 75
+            },
+            "clarify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 16
+            },
+            "compare": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 16
+            }
+          },
+          "error_count": 2
+        },
+        "intent_dev": {
+          "n": 392,
+          "exact_match": 1.0,
+          "micro_f1": 1.0,
+          "macro_f1": 1.0,
+          "bootstrap": {
+            "exact_95ci": [
+              1.0,
+              1.0
+            ],
+            "micro_f1_95ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "per_label": {
+            "check_bpom": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 88
+            },
+            "check_expiry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 67
+            },
+            "check_halal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 91
+            },
+            "check_ingredients": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 105
+            },
+            "check_product": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 286
+            },
+            "clarify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 36
+            },
+            "compare": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 34
+            }
+          },
+          "error_count": 0
+        },
+        "entities": {
+          "brand_accuracy": 1.0,
+          "clarify_accuracy": 1.0,
+          "compare_ref_set_accuracy": 1.0
+        },
+        "ingredient_coverage": {
+          "exact_kb_coverage": 0.8,
+          "oov_n": 40,
+          "token_coverage_mean": 0.932
+        },
+        "families": {
+          "kb_consistency_f1": 1.0,
+          "rules_only_f1": 0.8619,
+          "alias_consistency": 1.0,
+          "obf_determined_rate": 0.7028,
+          "oov_abstention_rate": 0.195,
+          "overlay_obf_determined_rate": 0.7103,
+          "overlay_oov_abstention_rate": 0.185
+        },
+        "agent_e2e": {
+          "total": 40,
+          "passed": 40,
+          "failed": 0
+        },
+        "obf_audit": {
+          "n_products": 27,
+          "ingredients_text_pct": 0.444
+        }
+      }
+    }
+  },
+  "missing_files": [
+    "eval/frozen/real_queries_manifest.json",
+    "eval/reports/real_queries.json"
+  ]
+}

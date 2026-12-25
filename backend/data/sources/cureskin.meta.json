@@ -1,0 +1,14 @@
+{
+  "comedogenic_ratings_kept": 17,
+  "licence": "CC-BY-4.0",
+  "output_file": "data/ingredient_flags_cureskin.json",
+  "output_sha256": "f30f606be6f819eae460741cef3fc378d5aaf9927acfad739f86647b2687aff9",
+  "raw_bytes": 144551,
+  "raw_file": "data/raw/cureskin/cureskin.csv",
+  "raw_rows": 1448,
+  "raw_sha256": "15642499736ebae58c571ac8538a84dac757e68fc678e53193f6c702f720a13d",
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "source": "CureSkin Indian Skincare Ingredient Flags",
+  "source_url": "https://github.com/cureskin/indian-skincare-ingredient-flags",
+  "unique_ingredients": 1369
+}

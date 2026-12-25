@@ -71,9 +71,9 @@ def main() -> None:
                 "compare_ref_set_accuracy": (entities or {}).get("compare_ref_set_accuracy"),
             },
             "ingredient_coverage": {
-                "coverage_rate": ((coverage or {}).get("all") or {}).get("coverage"),
-                "parse_precision": ((coverage or {}).get("all") or {}).get("parse_precision"),
-                "parse_recall": ((coverage or {}).get("all") or {}).get("parse_recall"),
+                "exact_kb_coverage": ((coverage or {}).get("all") or {}).get("exact_kb_coverage"),
+                "oov_n": ((coverage or {}).get("all") or {}).get("oov_n"),
+                "token_coverage_mean": ((coverage or {}).get("all") or {}).get("token_coverage_mean"),
             },
             "families": {
                 "kb_consistency_f1": (((families or {}).get("kb_consistency") or {}).get("micro_f1")),
@@ -81,6 +81,12 @@ def main() -> None:
                 "alias_consistency": (((families or {}).get("aliases") or {}).get("consistency")),
                 "obf_determined_rate": (((families or {}).get("obf_corpus") or {}).get("determined_rate")),
                 "oov_abstention_rate": (((families or {}).get("oov_corpus") or {}).get("abstention_rate")),
+                "overlay_obf_determined_rate": (
+                    ((families or {}).get("obf_corpus_overlay") or {}).get("determined_rate")
+                ),
+                "overlay_oov_abstention_rate": (
+                    ((families or {}).get("oov_corpus_overlay") or {}).get("abstention_rate")
+                ),
             },
             "agent_e2e": {
                 "total": (agent or {}).get("n"),

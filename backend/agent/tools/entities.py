@@ -106,10 +106,14 @@ QUESTION_PATTERNS = [
 # split a query when one of these markers is present or when two brands are
 # found in the text.
 COMPARE_MARK_RE = re.compile(
-    r"\b(?:vs|versus|bandingkan|bandingin|compare|comparein|bedanya|beda|mending|"
-    r"pilih\s+mana|mana\s+yang|mana\s+yg)\b",
+    r"\b(?:vs|versus|bandingkan|bandingin|compare|comparein|dibanding|dibandingkan|"
+    r"dibandingin|bedanya|beda|mending|pilih\s+mana|mana\s+yang|mana\s+yg)\b",
     re.IGNORECASE,
 )
+
+
+def is_compare_request(text: str) -> bool:
+    return bool(COMPARE_MARK_RE.search(str(text or "")))
 COMPARE_SPLIT_RE = re.compile(
     r"\b(?:vs|versus|bandingkan|bandingin|compare|comparein|bedanya|beda|dengan|sama|atau|dan)\b|[:,;]",
     re.IGNORECASE,
@@ -182,6 +186,9 @@ FILLER_WORDS = {
     "manakah", "kasih", "kasih tau", "kasi", "tunjukin", "tunjukkan",
     "dalam", "pada", "terhadap", "soal", "mengenai", "menurut", "versi",
     "gak", "ga", "gk", "yah", "ya", "dong", "kan", "lah",
+    # Deictic/compare fillers: "bandingkan dengan produk lain" or "bandingkan
+    # sama produk tadi" name no product; they refer to the active session product.
+    "lain", "tadi", "sebelumnya", "tersebut", "pembanding", "banding",
 }
 
 BPOM_CODE_RE = re.compile(r"\bna\s?\d{7,}\b", re.IGNORECASE)

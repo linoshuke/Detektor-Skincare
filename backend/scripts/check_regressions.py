@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "eval/frozen/manifest_v3.json"
+MANIFEST_V4 = ROOT / "eval/frozen/manifest_v4.json"
+MANIFEST_V3 = ROOT / "eval/frozen/manifest_v3.json"
 LEGACY = ROOT / "eval/frozen/baseline_manifest.json"
 
 # (label, actual_path, manifest_path, minimum_drop_allowed)
@@ -46,10 +47,14 @@ def load(path: Path):
 
 
 def main() -> None:
-    manifest_path = MANIFEST if MANIFEST.exists() else LEGACY
+    manifest_path = (
+        MANIFEST_V4
+        if MANIFEST_V4.exists()
+        else (MANIFEST_V3 if MANIFEST_V3.exists() else LEGACY)
+    )
     manifest = load(manifest_path)
     if not manifest:
-        print(f"No manifest found at {MANIFEST} or {LEGACY}")
+        print(f"No manifest found at {MANIFEST_V4}, {MANIFEST_V3}, or {LEGACY}")
         raise SystemExit(2)
 
     failures = []

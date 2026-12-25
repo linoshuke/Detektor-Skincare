@@ -1,0 +1,12 @@
+{
+  "count": 82,
+  "licence": "MIT",
+  "output_file": "data/eu_allergens_2023_1545.json",
+  "output_sha256": "00f53452039a8ef5fc86cafab022889a84def64bcf4d0498ef036c2ab7d8a851",
+  "raw_bytes": 110349,
+  "raw_file": "data/raw/eu_allergens/eu_allergens.json",
+  "raw_sha256": "84d3fa3cf8370118edfbed61b098bb3d81c3e8df10eb54e15f9f84c002d8162c",
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "source": "EU 82 fragrance allergens dataset (Commission Regulation (EU) 2023/1545)",
+  "source_url": "https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545"
+}
