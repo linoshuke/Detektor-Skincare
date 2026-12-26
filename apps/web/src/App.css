@@ -239,6 +239,7 @@
 }
 
 .chat-new-button,
+.chat-load-more,
 .chat-composer button,
 .chat-chip,
 .chat-error button {
@@ -253,6 +254,28 @@
   background: var(--bg);
   color: var(--accent);
   font-size: 13px;
+}
+
+.chat-load-more {
+  margin: 0 12px 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 13px;
+}
+
+.chat-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .chat-session-list {
@@ -548,6 +571,7 @@
 .chat-composer button:focus-visible,
 .chat-chip:focus-visible,
 .chat-new-button:focus-visible,
+.chat-load-more:focus-visible,
 .chat-session-delete:focus-visible,
 .chat-session-link:focus-visible {
   outline: 2px solid var(--accent);

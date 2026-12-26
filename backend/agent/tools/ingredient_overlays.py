@@ -8,6 +8,7 @@ gaps (CosFunc functions when OBF has none), add source-tagged safety families
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -15,15 +16,21 @@ from typing import Any
 from agent.settings import DATA_DIR
 from agent.tools.ingredients import normalize_name
 
+logger = logging.getLogger(__name__)
+
 
 def _load_json(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
     except Exception:
+        logger.warning("Failed to load ingredient overlay %s", path, exc_info=True)
         return {}
+    if not isinstance(data, dict):
+        logger.warning("Ingredient overlay %s is not a JSON object", path)
+        return {}
+    return data
 
 
 @dataclass

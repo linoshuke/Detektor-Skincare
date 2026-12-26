@@ -31,10 +31,16 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from agent.tools.ingredients import normalize_name  # noqa: E402
+
 RAW_CURESKIN = ROOT / "data/raw/cureskin/cureskin.csv"
 RAW_COSFUNC = ROOT / "data/raw/cosfunc/cosfunc.csv"
 RAW_EU = ROOT / "data/raw/eu_allergens/eu_allergens.json"
@@ -50,18 +56,6 @@ RETRIEVED_AT = "2026-12-25T00:00:00Z"
 CURESKIN_URL = "https://github.com/cureskin/indian-skincare-ingredient-flags"
 COSFUNC_URL = "https://github.com/mhamdanhontor/CosFunc-HO"
 EU_URL = "https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545"
-
-TOKEN_RE = re.compile(r"[^a-z0-9\s\-]+")
-
-
-def normalize_name(name: str) -> str:
-    """Same normalization as agent.tools.ingredients.normalize_name."""
-    name = str(name or "").lower().strip()
-    name = name.replace("/", " ")
-    name = TOKEN_RE.sub(" ", name)
-    name = re.sub(r"\s+", " ", name)
-    return name.strip()
-
 
 def normalize_function(label: str) -> list[str]:
     parts = re.split(r"\s+-\s+|/", str(label or ""))

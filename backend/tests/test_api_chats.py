@@ -197,6 +197,13 @@ def test_follow_up_inherits_only_product_identity(monkeypatch):
         session = db.get(ChatSession, uuid.UUID(session_id))
         assert session.updated_at.isoformat() >= before
 
+    safety = client.post(
+        f"/api/v1/chats/{session_id}/messages",
+        json={"query": "apakah produk ini aman untuk ibu bayi"},
+    )
+    assert safety.status_code == 201
+    assert RecordingAgent.calls[-1]["context_product"].brand == "Wardah"
+
     # A message naming a different product must not inherit context.
     other = client.post(f"/api/v1/chats/{session_id}/messages", json={"query": "bandingkan Wardah vs Emina"})
     assert other.status_code == 201

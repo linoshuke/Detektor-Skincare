@@ -91,3 +91,30 @@ def test_compare_with_one_new_product_uses_active_product_as_first_side():
         "halal nggak?", context_product=active, context_check_id="source-id", pending_compare=False
     )
     assert "check_halal" in unrelated.intents
+
+
+def test_safety_question_runs_all_checks_and_never_says_safe():
+    agent = _agent()
+    active = Product(
+        barcode="8998866200123", name="Wardah UV Shield Aqua Fresh Essence", brand="Wardah"
+    )
+
+    contextual = agent.evaluate(
+        "apakah produk ini aman untuk ibu bayi", context_product=active, context_check_id="source-id"
+    )
+    assert "check_halal" in contextual.intents
+    assert "check_bpom" in contextual.intents
+    assert "check_expiry" in contextual.intents
+    assert "check_ingredients" in contextual.intents
+    assert contextual.product is not None
+    assert contextual.halal is not None
+    assert contextual.bpom is not None
+    assert contextual.expiry is not None
+    assert "Aman, nih" not in contextual.reply
+    assert "bukan jaminan medis" in contextual.reply
+    assert "dokter atau bidan" in contextual.reply
+
+    explicit = agent.evaluate("apakah Wardah UV Shield aman untuk ibu menyusui")
+    assert "menyusui" not in (explicit.entities.get("product_name") or "").lower()
+    assert "check_halal" in explicit.intents and "check_ingredients" in explicit.intents
+    assert "Aman, nih" not in explicit.reply

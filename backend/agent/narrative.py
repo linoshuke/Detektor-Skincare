@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -10,6 +11,7 @@ from agent.llm.client import GeminiClient, LlmResult
 from agent.llm.config import GeminiConfig
 from agent.llm.quota import get_quota_store
 from agent.schemas import AgentReport
+from agent.tools.entities import detect_safety_context
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +24,22 @@ FORBIDDEN_PHRASES = (
     "pasti aman",
     "tanpa efek samping",
 )
+SAFETY_NOTE_CUES = (
+    "dokter",
+    "bidan",
+    "tenaga kesehatan",
+    "konsultasi",
+    "bukan jaminan",
+)
+_SAFETY_CLAIM_RE = re.compile(r"\b(?:pasti\s+)?aman\s+(?:untuk|buat)\b")
+_NEGATION_RE = re.compile(r"\b(?:belum|tidak|bukan|nggak|gak|tak)\b")
+_CLAUSE_BOUNDARY_RE = re.compile(r"[.;,!?]|\b(?:tapi|namun|tetapi|melainkan)\b")
+SAFETY_LABEL_TEXT = {
+    "hamil": "ibu hamil",
+    "menyusui": "ibu menyusui",
+    "bayi": "bayi/anak",
+    "alergi": "kulit alergi/sensitif",
+}
 
 SYSTEM_PROMPT = """Kamu SkinDetektif, asisten cek skincare yang ramah, santai, jujur, dan to the point.
 Aturan wajib:
@@ -29,6 +47,7 @@ Aturan wajib:
 - Gunakan HANYA fakta dari DATA di bawah. Jangan menambah klaim halal, BPOM, kandungan, atau expiry baru.
 - Kalau status unknown/not_found/needs_review, bilang terus terang belum bisa diverifikasi.
 - Jangan memberi diagnosis medis, jaminan keamanan, atau klaim menyembuhkan.
+- Kalau ada safety_context (hamil/menyusui/bayi/anak/alergi/sensitif), jangan klaim produk aman/pasti aman untuk mereka; sebut keterbatasan data dan sarankan konsultasi dokter/bidan.
 - Jangan menyebut dirimu AI atau model bahasa. Jangan pakai markdown atau heading.
 - Boleh akhiri dengan satu pertanyaan follow-up singkat kalau relevan."""
 
@@ -53,6 +72,54 @@ def _join_reasons(reasons: Any) -> str:
         return ""
     cleaned = [str(item).strip().rstrip(".") for item in reasons if str(item).strip()]
     return "; ".join(cleaned[:3])
+
+
+def _safety_context(data: dict[str, Any]) -> list[str]:
+    entities = data.get("entities") if isinstance(data.get("entities"), dict) else {}
+    raw = entities.get("safety_context")
+    if isinstance(raw, str):
+        raw = [raw]
+    labels = [str(item) for item in raw if str(item).strip()] if isinstance(raw, list) else []
+    return labels or detect_safety_context(str(data.get("query") or ""))
+
+
+def _safety_note(data: dict[str, Any]) -> str:
+    safety = _safety_context(data)
+    if not safety:
+        return ""
+    context = ", ".join(SAFETY_LABEL_TEXT.get(item, item) for item in safety)
+    provider = "dokter" if set(safety) <= {"alergi"} else "dokter atau bidan"
+    return f"Untuk {context}, ini bukan jaminan medis; konsultasikan ke {provider}."
+
+
+def _with_safety_note(reply: str, data: dict[str, Any]) -> str:
+    note = _safety_note(data)
+    return f"{reply} {note}" if note else reply
+
+
+def _build_safety_reply(data: dict[str, Any], label: str, safety: list[str]) -> str:
+    verdict = data.get("verdict") or {}
+    risk = str(verdict.get("overall_risk") or "unknown")
+    reasons = _join_reasons(verdict.get("reasons"))
+    context = ", ".join(SAFETY_LABEL_TEXT.get(item, item) for item in safety)
+
+    if risk == "high":
+        opener = f"Hati-hati, {label} terindikasi bermasalah."
+    elif risk == "medium":
+        opener = f"Ada yang perlu diperhatikan dari {label}."
+    elif risk == "low":
+        opener = (
+            "Dari data yang dicek (halal, BPOM, expired, kandungan), "
+            f"belum ada masalah yang tercatat pada {label}."
+        )
+    else:
+        opener = f"Aku belum bisa memastikan {label} aman untuk {context}."
+
+    parts = [opener]
+    if reasons:
+        parts.append(f"Catatannya: {reasons}.")
+    parts.append(_safety_note(data))
+    return " ".join(parts)[:MAX_REPLY_CHARS]
 
 
 def build_template_reply(report: AgentReport | dict[str, Any]) -> str:
@@ -91,10 +158,15 @@ def build_template_reply(report: AgentReport | dict[str, Any]) -> str:
                 return str(clarifications[0]).strip()
         conclusion = str(comparison.get("conclusion") or "").strip()
         if conclusion:
-            return f"Hasil bandingnya: {conclusion}"
-        return "Perbandingannya belum bisa disimpulkan karena datanya belum cukup."
+            return _with_safety_note(f"Hasil bandingnya: {conclusion}", data)
+        return _with_safety_note(
+            "Perbandingannya belum bisa disimpulkan karena datanya belum cukup.", data
+        )
 
     label = _product_label(data)
+    safety = _safety_context(data)
+    if safety:
+        return _build_safety_reply(data, label, safety)
     if risk == "low":
         opener = f"Aman, nih. {label} nggak nunjukin masalah dari data yang aku cek."
     elif risk == "medium":
@@ -195,18 +267,35 @@ def _prompt_payload(report: AgentReport | dict[str, Any]) -> str:
         if hitl
         else None,
         "inherited_product": (inherited.get("product") or {}) if inherited else None,
+        "safety_context": _safety_context(data) or None,
     }
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
-def _valid_llm_reply(text: str | None) -> bool:
+def _has_unnegated_safety_claim(lowered: str) -> bool:
+    """True when 'aman untuk/buat' appears without a negation in its own clause."""
+    for clause in _CLAUSE_BOUNDARY_RE.split(lowered):
+        for match in _SAFETY_CLAIM_RE.finditer(clause):
+            if not _NEGATION_RE.search(clause[: match.end()]):
+                return True
+    return False
+
+
+def _valid_llm_reply(text: str | None, *, safety_context: bool = False) -> bool:
     if not isinstance(text, str):
         return False
     cleaned = " ".join(text.split())
     if not cleaned or len(cleaned) > MAX_REPLY_CHARS:
         return False
     lowered = cleaned.lower()
-    return not any(phrase in lowered for phrase in FORBIDDEN_PHRASES)
+    if any(phrase in lowered for phrase in FORBIDDEN_PHRASES):
+        return False
+    if safety_context:
+        if not any(cue in lowered for cue in SAFETY_NOTE_CUES):
+            return False
+        if _has_unnegated_safety_claim(lowered):
+            return False
+    return True
 
 
 def _gemini_config() -> GeminiConfig:
@@ -250,7 +339,12 @@ def compose_narrative(report: AgentReport, *, client: GeminiClient | None = None
     source = "template"
     try:
         result = _generate_reply(_prompt_payload(report), client)
-        if result is not None and result.ok and _valid_llm_reply(result.text):
+        safety = _safety_context(_as_dict(report))
+        if (
+            result is not None
+            and result.ok
+            and _valid_llm_reply(result.text, safety_context=bool(safety))
+        ):
             reply = " ".join(str(result.text).split())
             source = "llm"
     except Exception:  # pragma: no cover - never fail the check because narrative failed

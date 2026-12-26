@@ -10,6 +10,7 @@ from agent.settings import MODELS_DIR
 from agent.tools.entities import (
     COMPARE_MARK_RE,
     _brands_in_text,
+    detect_safety_context,
     extract_entities,
     has_specific_product,
 )
@@ -199,6 +200,10 @@ def _cue_labels(text: str) -> dict[str, list[str]]:
         cues["compare"] = ["compare_marker"]
     if _has_any(t, PRODUCT_EXISTENCE_CUES):
         cues["product_existence"] = _match_cues(t, PRODUCT_EXISTENCE_CUES)
+    if detect_safety_context(text):
+        # Safety questions need the full picture: halal, BPOM, expiry, ingredients.
+        for label in ("check_halal", "check_bpom", "check_expiry", "check_ingredients"):
+            cues.setdefault(label, ["safety_context"])
     return cues
 
 

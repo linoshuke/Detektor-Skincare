@@ -1,7 +1,7 @@
 ﻿from __future__ import annotations
 
 from agent.settings import DATA_DIR, MODELS_DIR
-from agent.tools.entities import extract_entities
+from agent.tools.entities import extract_entities, has_specific_product
 from agent.tools.ingredients import IngredientClassifier
 from agent.tools.intent import IntentClassifier
 
@@ -48,6 +48,25 @@ def test_intent_compare():
 def test_intent_clarify():
     c = IntentClassifier()
     assert c.predict("cek") == ["clarify"]
+
+
+def test_safety_words_are_not_product_identity():
+    e = extract_entities("apakah produk ini aman untuk ibu bayi")
+    assert "product_name" not in e
+    assert has_specific_product("apakah produk ini aman untuk ibu bayi", e) is False
+
+
+def test_safety_question_requests_all_checks():
+    c = IntentClassifier()
+    intents = c.predict("apakah Wardah UV Shield aman untuk ibu bayi")
+    assert {
+        "check_product",
+        "check_halal",
+        "check_bpom",
+        "check_expiry",
+        "check_ingredients",
+    }.issubset(intents)
+    assert c.predict("bandingkan Wardah dan Emina") == ["compare"]
 
 
 def test_ingredient_classifier_uses_configured_default_paths():

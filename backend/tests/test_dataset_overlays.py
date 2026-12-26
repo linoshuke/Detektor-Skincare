@@ -310,3 +310,17 @@ def test_runtime_overlay_fallback_and_source_tags():
     assert len(overlays.eu_allergens) >= 82
     assert overlays.is_eu_allergen("pinus mugo leaf oil")
     assert "eu-allergens" in overlay.classify("pinus mugo leaf oil").families
+
+
+def test_overlay_loader_logs_corrupt_json(tmp_path: Path, caplog):
+    (tmp_path / "ingredient_flags_cureskin.json").write_text("{bad", encoding="utf-8")
+    with caplog.at_level("WARNING"):
+        overlays = IngredientOverlays.load(tmp_path)
+    assert overlays.flags == {}
+    assert any("Failed to load ingredient overlay" in rec.getMessage() for rec in caplog.records)
+
+
+def test_overlay_builder_uses_runtime_normalize_name():
+    from agent.tools.ingredients import normalize_name
+
+    assert build_ingredient_overlays.normalize_name is normalize_name

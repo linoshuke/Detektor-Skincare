@@ -136,7 +136,7 @@ class FamilyClassifier:
             evidence = [f"INCI pattern: {f}" for f in sorted(rules)]
             evidence += [f"Overlay flag: {f}" for f in overlay]
             source = "pattern" if not overlay else ("overlay" if not rules else "pattern+overlay")
-            confidence = (0.9 if len(rules) == 1 else 0.85) if rules else 0.85
+            confidence = 0.9 if (len(rules) == 1 and not overlay) else 0.85
             return FamilyResult(
                 families=families,
                 confidence=confidence,
@@ -174,7 +174,9 @@ class FamilyClassifier:
         if self.overlays is None:
             return []
         found: set[str] = set()
-        keys = (normalize_name(name), canon, self.kb.synonyms.get(normalize_name(name), ""))
+        keys = dict.fromkeys(
+            (normalize_name(name), canon, self.kb.synonyms.get(normalize_name(name), ""))
+        )
         for key in keys:
             if not key:
                 continue

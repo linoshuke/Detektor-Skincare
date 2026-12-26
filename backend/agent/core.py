@@ -39,7 +39,7 @@ from agent.schemas import (
 )
 from agent.settings import LOGS_DIR, OBF_BASE_URL, USER_AGENT
 from agent.steps import RunState, StepRunner
-from agent.tools.entities import extract_entities
+from agent.tools.entities import detect_safety_context, extract_entities
 from agent.tools.halal import HalalClient
 from agent.tools.ingredients import IngredientClassifier
 from agent.tools.intent import IntentClassifier
@@ -153,6 +153,9 @@ class SkincareAgent:
             query, self.intent_clf.predict(query), context_product, self.intent_clf
         )
         fresh_entities = extract_entities(query)
+        safety_context = detect_safety_context(query)
+        if safety_context:
+            fresh_entities["safety_context"] = safety_context
         entities = inherit_entities(query, fresh_entities, context_product)
         if pending_compare:
             intents = ["compare"]

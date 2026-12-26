@@ -130,3 +130,76 @@ def test_narrative_fields_computes_legacy_fallback():
     assert "Aman" in reply
     assert isinstance(chips, list)
     assert narrative_fields(None) == ("", [])
+
+
+def test_safety_template_and_llm_guard():
+    safe_question = _report(
+        query="apakah Wardah UV Shield aman untuk ibu bayi",
+        entities={"safety_context": ["bayi"]},
+    )
+    reply = build_template_reply(safe_question)
+    assert "Aman, nih" not in reply
+    assert "bayi/anak" in reply
+    assert "bukan jaminan medis" in reply
+    assert "dokter atau bidan" in reply
+
+    rejected = FakeClient(
+        LlmResult(ok=True, status="ok", text="Aman untuk ibu hamil, tinggal pakai saja.")
+    )
+    report = compose_narrative(safe_question, client=rejected)
+    assert report.reply_source == "template"
+    assert "safety_context" in rejected.calls[0]["prompt"]
+
+    accepted = FakeClient(
+        LlmResult(
+            ok=True,
+            status="ok",
+            text="Dari data yang dicek belum ada masalah, tapi ini bukan jaminan medis untuk bayi; konsultasi ke dokter atau bidan dulu.",
+        )
+    )
+    report = compose_narrative(safe_question, client=accepted)
+    assert report.reply_source == "llm"
+
+
+def test_safety_guard_rejects_claim_with_negation_in_other_clause():
+    safe_question = _report(
+        query="apakah Wardah UV Shield aman untuk ibu bayi",
+        entities={"safety_context": ["bayi"]},
+    )
+    for text in (
+        "Konsultasikan ke dokter. Aman untuk ibu hamil. Tidak ada masalah.",
+        "Bukan jaminan medis, tapi produk ini aman untuk ibu hamil.",
+        "Tidak perlu khawatir, produk ini aman untuk ibu hamil. Konsultasi ke dokter bila perlu.",
+    ):
+        client = FakeClient(LlmResult(ok=True, status="ok", text=text))
+        report = compose_narrative(safe_question, client=client)
+        assert report.reply_source == "template", text
+
+    qualified = FakeClient(
+        LlmResult(
+            ok=True,
+            status="ok",
+            text="Konsultasi ke dokter ya. Produk ini belum tentu aman untuk ibu hamil.",
+        )
+    )
+    report = compose_narrative(safe_question, client=qualified)
+    assert report.reply_source == "llm"
+
+
+def test_safety_template_adds_note_to_comparison():
+    compare = _report(
+        query="bandingkan Wardah vs Azarine untuk ibu hamil",
+        entities={"safety_context": ["hamil"]},
+        intents=["compare"],
+        comparison={"conclusion": "Wardah lebih lengkap datanya.", "sides": [], "rows": [], "confidence": "medium"},
+    )
+    reply = build_template_reply(compare)
+    assert "Hasil bandingnya: Wardah lebih lengkap datanya." in reply
+    assert "bukan jaminan medis" in reply
+    assert "dokter atau bidan" in reply
+
+    allergy = _report(
+        query="apakah aman untuk kulit sensitif",
+        entities={"safety_context": ["alergi"]},
+    )
+    assert "konsultasikan ke dokter." in build_template_reply(allergy)

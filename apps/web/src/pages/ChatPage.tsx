@@ -51,6 +51,7 @@ export default function ChatPage() {
   const { sessionId } = useParams()
   const navigate = useNavigate()
   const [sessions, setSessions] = useState<ChatSession[]>([])
+  const [nextOffset, setNextOffset] = useState<number | null>(null)
   const [active, setActive] = useState<ChatDetail | null>(null)
   const [loading, setLoading] = useState(false)
   const [sending, setSending] = useState(false)
@@ -58,17 +59,34 @@ export default function ChatPage() {
   const [error, setError] = useState<string | null>(null)
   const [input, setInput] = useState('')
   const [animatedTurnId, setAnimatedTurnId] = useState<string | null>(null)
+  const [reloadKey, setReloadKey] = useState(0)
   const activeIdRef = useRef<string | null>(null)
   const endRef = useRef<HTMLDivElement>(null)
+  const sessionUnavailable = Boolean(sessionId) && active?.id !== sessionId
 
   const refreshSessions = useCallback(async () => {
     try {
       const data = await listChats()
       setSessions(data.items)
+      setNextOffset(data.next_offset)
     } catch {
       // Sidebar refresh failure should not interrupt the chat thread.
     }
   }, [])
+
+  async function loadMoreSessions() {
+    if (nextOffset === null) return
+    try {
+      const data = await listChats(30, nextOffset)
+      setSessions((prev) => {
+        const seen = new Set(prev.map((session) => session.id))
+        return [...prev, ...data.items.filter((session) => !seen.has(session.id))]
+      })
+      setNextOffset(data.next_offset)
+    } catch {
+      // Keep the current list; the user can retry.
+    }
+  }
 
   useEffect(() => {
     void refreshSessions()
@@ -105,7 +123,7 @@ export default function ChatPage() {
     return () => {
       cancelled = true
     }
-  }, [sessionId])
+  }, [sessionId, reloadKey])
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: 'end' })
@@ -113,7 +131,7 @@ export default function ChatPage() {
 
   async function submit(raw: string) {
     const query = raw.trim()
-    if (!query || sending) return
+    if (!query || sending || sessionUnavailable) return
     setSending(true)
     setError(null)
     setPendingUser(query)
@@ -166,7 +184,7 @@ export default function ChatPage() {
   async function removeSession(event: MouseEvent, id: string) {
     event.preventDefault()
     event.stopPropagation()
-    if (!window.confirm('Delete chat?')) return
+    if (!window.confirm('Hapus chat ini?')) return
     try {
       await deleteChat(id)
       if (sessionId === id) startNewChat()
@@ -179,12 +197,13 @@ export default function ChatPage() {
   const turns = active?.turns ?? []
   const lastTurn = turns[turns.length - 1]
   const lastTurnIndex = turns.length - 1
+  const lastAssistantReply = lastTurn ? assistantText(lastTurn) : ''
 
   return (
     <div className="chat-page">
       <aside className="chat-sidebar" aria-label="Riwayat chat">
         <div className="chat-sidebar-head">
-          <strong>Recent chats</strong>
+          <strong>Chat terbaru</strong>
           <button type="button" className="chat-new-button" onClick={startNewChat}>
             + Baru
           </button>
@@ -210,7 +229,7 @@ export default function ChatPage() {
                 type="button"
                 className="chat-session-delete"
                 aria-label={`Hapus chat ${session.title}`}
-                title="Delete chat"
+                title="Hapus chat"
                 onClick={(event) => void removeSession(event, session.id)}
               >
                 ×
@@ -218,12 +237,17 @@ export default function ChatPage() {
             </div>
           ))}
         </nav>
+        {nextOffset !== null && (
+          <button type="button" className="chat-load-more" onClick={() => void loadMoreSessions()}>
+            Muat lebih banyak
+          </button>
+        )}
       </aside>
 
       <main className="chat-main">
-        <div className="chat-thread" aria-live="polite">
+        <div className="chat-thread">
           {loading && <p className="chat-status">Memuat chat...</p>}
-          {!loading && turns.length === 0 && !sending && (
+          {!loading && !sessionUnavailable && turns.length === 0 && !sending && (
             <section className="chat-empty">
               <ChatAvatar large />
               <h1>Hai, aku SkinDetektif</h1>
@@ -307,9 +331,18 @@ export default function ChatPage() {
           <div ref={endRef} />
         </div>
 
+        <p className="chat-sr-only" role="status">
+          {sending ? '' : lastAssistantReply}
+        </p>
+
         {error && (
           <div className="chat-error" role="alert">
             <span>{error}</span>
+            {sessionId && !active && !loading && (
+              <button type="button" onClick={() => setReloadKey((key) => key + 1)}>
+                Coba lagi
+              </button>
+            )}
             <button type="button" onClick={() => setError(null)}>
               Tutup
             </button>
@@ -321,12 +354,18 @@ export default function ChatPage() {
             type="text"
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="Tanya produk skincare..."
+            placeholder={
+              sessionUnavailable
+                ? loading
+                  ? 'Memuat chat...'
+                  : 'Chat tidak tersedia'
+                : 'Tanya produk skincare...'
+            }
             aria-label="Pesan untuk SkinDetektif"
             maxLength={1000}
-            disabled={sending}
+            disabled={sending || sessionUnavailable}
           />
-          <button type="submit" disabled={sending || !input.trim()}>
+          <button type="submit" disabled={sending || sessionUnavailable || !input.trim()}>
             {sending ? 'Mengirim...' : 'Kirim'}
           </button>
         </form>

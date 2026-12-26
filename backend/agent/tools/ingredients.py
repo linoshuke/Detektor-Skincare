@@ -2,6 +2,7 @@
 
 import csv
 import json
+import logging
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -12,6 +13,8 @@ from joblib import load
 
 from agent.schemas import IngredientAnalysis
 from agent.settings import DATA_DIR, MODELS_DIR
+
+logger = logging.getLogger(__name__)
 
 TOKEN_RE = re.compile(r"[^a-z0-9\s\-]+")
 PERCENT_RE = re.compile(r"\b\d+(?:[.,]\d+)?\s*%")
@@ -96,7 +99,7 @@ class IngredientKB:
                     if alias and canonical and alias != canonical:
                         synonyms.setdefault(alias, canonical)
             except Exception:
-                pass
+                logger.warning("Failed to load ingredient aliases %s", ap, exc_info=True)
 
         sp = Path(synonyms_csv)
         if sp.exists():
@@ -108,7 +111,7 @@ class IngredientKB:
                         if alias and canonical:
                             synonyms[alias] = canonical
             except Exception:
-                pass
+                logger.warning("Failed to load ingredient synonyms %s", sp, exc_info=True)
 
         comedo = {}
         jp = Path(comedogenic_json)
@@ -131,6 +134,7 @@ class IngredientKB:
                         if a:
                             comedo.setdefault(a, entry)
             except Exception:
+                logger.warning("Failed to load comedogenic KB %s", jp, exc_info=True)
                 comedo = {}
 
         if not comedo:
@@ -155,6 +159,7 @@ class IngredientKB:
                             if a:
                                 comedo.setdefault(a, entry)
                 except Exception:
+                    logger.warning("Failed to load comedogenic CSV %s", cp, exc_info=True)
                     comedo = {}
 
         lexicon = set(by_name) | set(comedo) | set(synonyms)
@@ -163,6 +168,7 @@ class IngredientKB:
 
             overlays = IngredientOverlays.load()
         except Exception:
+            logger.warning("Failed to load ingredient overlays", exc_info=True)
             overlays = None
         return cls(
             by_name=by_name,
