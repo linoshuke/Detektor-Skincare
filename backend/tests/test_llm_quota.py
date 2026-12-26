@@ -52,6 +52,63 @@ def test_quota_blocks_tpd(tmp_path):
     assert decision.reason == "tpd_exceeded"
 
 
+def test_quota_is_isolated_per_key(tmp_path):
+    store = QuotaStore(tmp_path / "usage.db")
+    now = 1_700_000_000.0
+    store.record(model="m", kind="generate", status="ok", total_tokens=10, now_ts=now, key_id="key-a")
+    blocked = store.check(estimated_tokens=1, now_ts=now + 1, rpd=1, key_id="key-a")
+    allowed = store.check(estimated_tokens=1, now_ts=now + 1, rpd=1, key_id="key-b")
+    assert blocked.allowed is False
+    assert blocked.reason == "rpd_exceeded"
+    assert allowed.allowed is True
+
+
+def test_cooldown_skips_only_affected_key(tmp_path):
+    store = QuotaStore(tmp_path / "usage.db")
+    now = 1_700_000_000.0
+    store.record(
+        model="m", kind="generate", status="rate_limited", total_tokens=10,
+        now_ts=now, key_id="key-a", retry_after_s=60,
+    )
+    cooling = store.check(estimated_tokens=1, now_ts=now + 1, rpd=100, key_id="key-a")
+    assert cooling.allowed is False
+    assert cooling.reason == "cooldown"
+    assert cooling.retry_after_s == 59
+    allowed = store.check(estimated_tokens=1, now_ts=now + 1, rpd=100, key_id="key-b")
+    assert allowed.allowed is True
+    after = store.check(estimated_tokens=1, now_ts=now + 61, rpd=100, key_id="key-a")
+    assert after.allowed is True
+
+
+def test_sqlite_old_schema_gets_new_columns(tmp_path):
+    import sqlite3
+
+    db = tmp_path / "old.db"
+    con = sqlite3.connect(db)
+    con.execute(
+        """
+        CREATE TABLE llm_calls (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts REAL NOT NULL,
+            day TEXT NOT NULL,
+            model TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            prompt_tokens INTEGER NOT NULL DEFAULT 0,
+            output_tokens INTEGER NOT NULL DEFAULT 0,
+            total_tokens INTEGER NOT NULL DEFAULT 0,
+            status TEXT NOT NULL,
+            latency_ms INTEGER
+        )
+        """
+    )
+    con.commit()
+    con.close()
+    store = QuotaStore(db)
+    store.record(model="m", kind="ping", status="ok", total_tokens=5, key_id="key-a")
+    snap = store.snapshot(key_id="key-a")
+    assert snap.day_requests == 1
+
+
 def test_quota_window_rolls_off(tmp_path):
     store = QuotaStore(tmp_path / "usage.db")
     now = 1_700_000_000.0

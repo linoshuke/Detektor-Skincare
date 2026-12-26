@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from agent.llm import diagnostics
-from agent.llm.config import GeminiConfig
+from agent.llm.config import GeminiConfig, fingerprint_key
+from agent.llm.quota import QuotaStore
 
 
 class _FakeSnapshot:
@@ -48,3 +49,21 @@ def test_diagnostics_use_context_aware_quota_router(monkeypatch):
     assert ping["result"]["ok"] is True
     assert models["result"]["ok"] is True
     assert _FakeRouter.instances == [config.usage_db, config.usage_db]
+
+
+def test_status_report_lists_keys_without_leaking_secrets(tmp_path):
+    cfg = GeminiConfig(
+        enabled=True,
+        api_keys=("secret-one", "secret-two"),
+        usage_db=str(tmp_path / "usage.db"),
+    )
+    store = QuotaStore(cfg.usage_db)
+    store.record(model=cfg.model, kind="ping", status="ok", total_tokens=4, key_id=fingerprint_key("secret-one"))
+
+    report = diagnostics.status_report(cfg)
+    assert [item["id"] for item in report["keys"]] == list(cfg.key_ids)
+    assert report["keys"][0]["usage"]["day_requests"] == 1
+    assert report["keys"][1]["usage"]["day_requests"] == 0
+    rendered = str(report)
+    assert "secret-one" not in rendered
+    assert "secret-two" not in rendered

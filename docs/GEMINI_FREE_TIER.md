@@ -14,6 +14,8 @@ dengan fallback template bila gagal. Default: `GEMINI_ENABLED=0`.
 ```env
 GEMINI_ENABLED=1
 GEMINI_API_KEY=...key dari AI Studio...
+GEMINI_API_KEY2=...key cadangan (opsional)...
+GEMINI_API_KEY3=...key cadangan (opsional)...
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
@@ -54,7 +56,15 @@ Cek limit aktual:
 - RPD reset pada **tengah malam Pacific Time**.
 
 Karena limit per project, **rotasi beberapa key dari project yang sama tidak
-menambah kuota**. Guard lokal project ini sengaja memakai satu key.
+menambah kuota**. Rotasi `GEMINI_API_KEY` → `GEMINI_API_KEY2` → `GEMINI_API_KEY3`
+hanya bertindak sebagai failover: key yang kena `429` (rate limited) atau
+`401/403` (unauthorized) di-cooldown lalu request pindah ke key berikutnya.
+Kalau key berasal dari project Google Cloud berbeda, total kuota bertambah.
+
+Guard lokal dihitung **per key** (`key_id` = hash pendek key, bukan key asli).
+Key dipilih dari pemakaian hari ini paling sedikit yang tidak cooldown dan lolos
+guard lokal. Semua key cooldown → `quota_blocked`/`rate_limited` dengan
+`retry_after_s` paling cepat.
 
 ## Guard lokal (bukan limit resmi)
 
@@ -66,8 +76,8 @@ Env guard lokal:
 
 Perilaku:
 
-- Preflight: tolak request jika estimasi lokal melewati guard.
-- Postflight: catat `usageMetadata` aktual (prompt/output/total token).
+- Preflight: tolak request jika estimasi lokal melewati guard (per key).
+- Postflight: catat `usageMetadata` aktual (prompt/output/total token) + `key_id`.
 - Estimasi token preflight kasar (`~4/3 char per token + max_output_tokens`),
   jadi TPM bisa sedikit meleset; guard tetap konservatif.
 - Guard hanya melihat pemakaian dari repo ini. Request dari AI Studio/app lain

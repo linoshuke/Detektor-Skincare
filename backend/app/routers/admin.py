@@ -87,6 +87,8 @@ def llm_calls(
                 "total_tokens": int(row.total_tokens or 0),
                 "status": row.status,
                 "latency_ms": row.latency_ms,
+                "key_id": row.key_id,
+                "retry_after_s": row.retry_after_s,
             }
             for row in rows
         ]

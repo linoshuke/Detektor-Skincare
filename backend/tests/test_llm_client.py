@@ -5,7 +5,7 @@ import json
 import httpx
 
 from agent.llm.client import GeminiClient
-from agent.llm.config import GeminiConfig
+from agent.llm.config import GeminiConfig, fingerprint_key
 from agent.llm.quota import QuotaStore
 
 
@@ -124,6 +124,99 @@ def test_malformed_json_is_handled(tmp_path):
     res = client.generate("hello")
     assert res.ok is False
     assert res.status == "malformed_response"
+
+
+def _ok_response():
+    return httpx.Response(
+        200,
+        json={
+            "candidates": [{"content": {"parts": [{"text": "OK"}]}}],
+            "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 1, "totalTokenCount": 4},
+        },
+    )
+
+
+def test_rate_limited_key_rotates_to_next_and_stays_cooling(tmp_path):
+    seen: list[str] = []
+
+    def handler(request: httpx.Request):
+        key = request.headers.get("x-goog-api-key")
+        seen.append(key)
+        if key == "key-one":
+            return httpx.Response(429, headers={"retry-after": "30"}, json={"error": {"status": "RESOURCE_EXHAUSTED", "message": "Quota exceeded"}})
+        return _ok_response()
+
+    cfg = _cfg(tmp_path, api_keys=("key-one", "key-two"))
+    client = GeminiClient(config=cfg, transport=httpx.MockTransport(handler))
+
+    first = client.generate("hello")
+    assert first.ok is True
+    assert first.key_id == fingerprint_key("key-two")
+    assert seen == ["key-one", "key-two"]
+
+    second = client.generate("hello")
+    assert second.ok is True
+    assert second.key_id == fingerprint_key("key-two")
+    assert seen == ["key-one", "key-two", "key-two"]
+
+
+def test_exhausted_local_quota_key_is_skipped(tmp_path):
+    seen: list[str] = []
+
+    def handler(request: httpx.Request):
+        seen.append(request.headers.get("x-goog-api-key"))
+        return _ok_response()
+
+    cfg = _cfg(tmp_path, rpd=1, api_keys=("key-one", "key-two"))
+    store = QuotaStore(cfg.usage_db)
+    store.record(model=cfg.model, kind="generate", status="ok", total_tokens=10, key_id=fingerprint_key("key-one"))
+    client = GeminiClient(config=cfg, quota=store, transport=httpx.MockTransport(handler))
+
+    res = client.generate("hello")
+    assert res.ok is True
+    assert seen == ["key-two"]
+
+
+def test_unauthorized_key_rotates_to_next(tmp_path):
+    seen: list[str] = []
+
+    def handler(request: httpx.Request):
+        key = request.headers.get("x-goog-api-key")
+        seen.append(key)
+        if key == "key-one":
+            return httpx.Response(401, json={"error": {"status": "UNAUTHENTICATED", "message": "API key invalid"}})
+        return _ok_response()
+
+    cfg = _cfg(tmp_path, api_keys=("key-one", "key-two"))
+    client = GeminiClient(config=cfg, transport=httpx.MockTransport(handler))
+
+    res = client.generate("hello")
+    assert res.ok is True
+    assert seen == ["key-one", "key-two"]
+    assert res.key_id == fingerprint_key("key-two")
+
+
+def test_all_keys_rate_limited_returns_earliest_retry_and_skips_next_call(tmp_path):
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request):
+        calls["n"] += 1
+        return httpx.Response(429, headers={"retry-after": "5"}, json={"error": {"status": "RESOURCE_EXHAUSTED", "message": "Quota exceeded"}})
+
+    cfg = _cfg(tmp_path, api_keys=("key-one", "key-two"))
+    client = GeminiClient(config=cfg, transport=httpx.MockTransport(handler))
+
+    res = client.generate("hello")
+    assert res.ok is False
+    assert res.status == "rate_limited"
+    assert res.retry_after_s == 5
+    assert calls["n"] == 2
+
+    blocked = client.generate("hello")
+    assert blocked.ok is False
+    assert blocked.status == "rate_limited"
+    assert blocked.error == "cooldown"
+    assert calls["n"] == 2
 
 
 def test_quota_block_prevents_call(tmp_path):

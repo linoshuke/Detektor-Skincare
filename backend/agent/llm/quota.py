@@ -99,6 +99,8 @@ class QuotaSnapshot:
     tpm: int
     rpd: int
     tpd: int
+    key_id: str = ""
+    cooldown_until: float = 0.0
 
     @property
     def remaining_requests_today(self) -> int | None:
@@ -123,6 +125,8 @@ class QuotaSnapshot:
             "tpm": self.tpm,
             "rpd": self.rpd,
             "tpd": self.tpd,
+            "key_id": self.key_id,
+            "cooldown_until": self.cooldown_until,
             "remaining_requests_today": self.remaining_requests_today,
             "remaining_tokens_today": self.remaining_tokens_today,
         }
@@ -162,37 +166,70 @@ class QuotaStore:
                     output_tokens INTEGER NOT NULL DEFAULT 0,
                     total_tokens INTEGER NOT NULL DEFAULT 0,
                     status TEXT NOT NULL,
-                    latency_ms INTEGER
+                    latency_ms INTEGER,
+                    key_id TEXT NOT NULL DEFAULT '',
+                    retry_after_s INTEGER
                 )
                 """
             )
+            columns = {row["name"] for row in con.execute("PRAGMA table_info(llm_calls)")}
+            if "key_id" not in columns:
+                con.execute("ALTER TABLE llm_calls ADD COLUMN key_id TEXT NOT NULL DEFAULT ''")
+            if "retry_after_s" not in columns:
+                con.execute("ALTER TABLE llm_calls ADD COLUMN retry_after_s INTEGER")
             con.execute("CREATE INDEX IF NOT EXISTS idx_llm_calls_ts ON llm_calls(ts)")
             con.execute("CREATE INDEX IF NOT EXISTS idx_llm_calls_day ON llm_calls(day)")
+            con.execute("CREATE INDEX IF NOT EXISTS idx_llm_calls_key_day ON llm_calls(key_id, day)")
             con.commit()
         finally:
             con.close()
 
-    def snapshot(self, *, now_ts: float | None = None, rpm: int = 0, tpm: int = 0, rpd: int = 0, tpd: int = 0) -> QuotaSnapshot:
+    def snapshot(
+        self,
+        *,
+        now_ts: float | None = None,
+        rpm: int = 0,
+        tpm: int = 0,
+        rpd: int = 0,
+        tpd: int = 0,
+        key_id: str = "",
+    ) -> QuotaSnapshot:
         now = time.time() if now_ts is None else now_ts
         day = pacific_day(now)
         minute_start = now - 60
+        # legacy rows (key_id='') are counted for every key (conservative)
+        if key_id:
+            key_clause = "AND (key_id = ? OR key_id = '')"
+            key_params: tuple[Any, ...] = (key_id,)
+        else:
+            key_clause = ""
+            key_params = ()
         con = self._connect()
         try:
             minute = con.execute(
-                """
+                f"""
                 SELECT COUNT(*) AS reqs, COALESCE(SUM(total_tokens), 0) AS toks
                 FROM llm_calls
-                WHERE ts >= ? AND status IN ('ok', 'error', 'rate_limited')
+                WHERE ts >= ? AND status IN ('ok', 'error', 'rate_limited') {key_clause}
                 """,
-                (minute_start,),
+                (minute_start, *key_params),
             ).fetchone()
             dayrow = con.execute(
-                """
+                f"""
                 SELECT COUNT(*) AS reqs, COALESCE(SUM(total_tokens), 0) AS toks
                 FROM llm_calls
-                WHERE day = ? AND status IN ('ok', 'error', 'rate_limited')
+                WHERE day = ? AND status IN ('ok', 'error', 'rate_limited') {key_clause}
                 """,
-                (day,),
+                (day, *key_params),
+            ).fetchone()
+            cooldown = con.execute(
+                """
+                SELECT MAX(ts + COALESCE(retry_after_s, 0)) AS until
+                FROM llm_calls
+                WHERE key_id = ? AND status IN ('rate_limited', 'unauthorized')
+                  AND ts + COALESCE(retry_after_s, 0) > ?
+                """,
+                (key_id, now),
             ).fetchone()
         finally:
             con.close()
@@ -203,17 +240,44 @@ class QuotaStore:
             day_requests=int(dayrow["reqs"] or 0),
             day_tokens=int(dayrow["toks"] or 0),
             rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd,
+            key_id=key_id,
+            cooldown_until=float(cooldown["until"] or 0.0),
         )
 
     def estimate_tokens(self, prompt: str, max_output_tokens: int = 0) -> int:
         return estimate_prompt_tokens(prompt, max_output_tokens)
 
-    def check(self, *, estimated_tokens: int, now_ts: float | None = None, rpm: int = 0, tpm: int = 0, rpd: int = 0, tpd: int = 0) -> QuotaDecision:
+    def check(
+        self,
+        *,
+        estimated_tokens: int,
+        now_ts: float | None = None,
+        rpm: int = 0,
+        tpm: int = 0,
+        rpd: int = 0,
+        tpd: int = 0,
+        key_id: str = "",
+    ) -> QuotaDecision:
         now = time.time() if now_ts is None else now_ts
-        snap = self.snapshot(now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
+        snap = self.snapshot(now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd, key_id=key_id)
+        if snap.cooldown_until > now:
+            return QuotaDecision(False, "cooldown", max(int(math.ceil(snap.cooldown_until - now)), 1), snap)
         return evaluate_quota(snap, estimated_tokens=estimated_tokens, now_ts=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd)
 
-    def record(self, *, model: str, kind: str, status: str, prompt_tokens: int = 0, output_tokens: int = 0, total_tokens: int | None = None, latency_ms: int | None = None, now_ts: float | None = None) -> None:
+    def record(
+        self,
+        *,
+        model: str,
+        kind: str,
+        status: str,
+        prompt_tokens: int = 0,
+        output_tokens: int = 0,
+        total_tokens: int | None = None,
+        latency_ms: int | None = None,
+        now_ts: float | None = None,
+        key_id: str = "",
+        retry_after_s: int | None = None,
+    ) -> None:
         now = time.time() if now_ts is None else now_ts
         total = int(total_tokens) if total_tokens is not None else int(prompt_tokens) + int(output_tokens)
         day = pacific_day(now)
@@ -221,10 +285,22 @@ class QuotaStore:
         try:
             con.execute(
                 """
-                INSERT INTO llm_calls(ts, day, model, kind, prompt_tokens, output_tokens, total_tokens, status, latency_ms)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO llm_calls(ts, day, model, kind, prompt_tokens, output_tokens, total_tokens, status, latency_ms, key_id, retry_after_s)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (float(now), day, model, kind, int(prompt_tokens), int(output_tokens), int(total), status, int(latency_ms) if latency_ms is not None else None),
+                (
+                    float(now),
+                    day,
+                    model,
+                    kind,
+                    int(prompt_tokens),
+                    int(output_tokens),
+                    int(total),
+                    status,
+                    int(latency_ms) if latency_ms is not None else None,
+                    key_id,
+                    int(retry_after_s) if retry_after_s is not None else None,
+                ),
             )
             cutoff = now - 30 * 86400
             con.execute("DELETE FROM llm_calls WHERE ts < ?", (cutoff,))
@@ -259,3 +335,7 @@ class QuotaStoreRouter:
 
     def record(self, *args, **kwargs):
         return self._store().record(*args, **kwargs)
+
+    def cooldown_until(self, key_id: str, *, now_ts: float | None = None) -> float:
+        snap = self._store().snapshot(now_ts=now_ts, key_id=key_id)
+        return snap.cooldown_until

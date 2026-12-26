@@ -106,6 +106,7 @@ class LlmCall(Base):
     __table_args__ = (
         Index("ix_llm_calls_ts_status", "ts", "status"),
         Index("ix_llm_calls_day_status", "day", "status"),
+        Index("ix_llm_calls_key_day", "key_id", "day"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -118,6 +119,8 @@ class LlmCall(Base):
     total_tokens: Mapped[int] = mapped_column(Integer, default=0)
     status: Mapped[str] = mapped_column(String(32), index=True)
     latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    key_id: Mapped[str] = mapped_column(String(32), default="", server_default="")
+    retry_after_s: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

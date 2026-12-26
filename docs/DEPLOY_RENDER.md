@@ -43,6 +43,7 @@ startup paralel dapat menyebabkan race.
    | `HALAL_API_KEY` | key API Halal |
    | `USER_AGENT` | `DetektorSkincare/0.1 (contact: <email-atau-url>)` |
    | `GEMINI_API_KEY` | hanya bila Gemini diaktifkan |
+   | `GEMINI_API_KEY2`, `GEMINI_API_KEY3` | opsional, key cadangan untuk rotasi saat `429`/`401`; hanya menambah kuota bila beda project |
 
 Jangan isi `FIREBASE_AUTH_EMULATOR_HOST`. `AUTH_REQUIRED=true`,
 `ALLOW_DEV_AUTH=false`, dan `ENVIRONMENT=production` sudah diatur Blueprint.

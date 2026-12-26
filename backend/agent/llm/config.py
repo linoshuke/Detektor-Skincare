@@ -1,12 +1,38 @@
 from __future__ import annotations
 
+import hashlib
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 _DEFAULT_MODEL = "gemini-3.5-flash-lite"
 _DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 _DEFAULT_USAGE_DB = "data/cache/llm_usage.db"
+_KEY_ENV_RE = re.compile(r"^GEMINI_API_KEY(\d*)$")
+
+
+def fingerprint_key(key: str) -> str:
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
+
+
+def _collect_api_keys(source: Mapping[str, str]) -> tuple[str, ...]:
+    found: list[tuple[int, str]] = []
+    for name, raw in source.items():
+        match = _KEY_ENV_RE.fullmatch(name)
+        if not match or not isinstance(raw, str):
+            continue
+        key = raw.strip()
+        if not key:
+            continue
+        index = int(match.group(1)) if match.group(1) else 1
+        found.append((index, key))
+    found.sort(key=lambda item: item[0])
+    keys: list[str] = []
+    for _, key in found:
+        if key not in keys:
+            keys.append(key)
+    return tuple(keys)
 
 
 def _parse_bool(name: str, raw: str | None, default: bool) -> bool:
@@ -48,6 +74,7 @@ def _parse_float(name: str, raw: str | None, default: float, *, minimum: float =
 class GeminiConfig:
     enabled: bool = False
     api_key: str = ""
+    api_keys: tuple[str, ...] = ()
     model: str = _DEFAULT_MODEL
     base_url: str = _DEFAULT_BASE_URL
     rpm: int = 10
@@ -84,7 +111,8 @@ class GeminiConfig:
         read("GEMINI_TIMEOUT_S", _parse_float, 30.0, minimum=0.1)
         read("GEMINI_MAX_RETRIES", _parse_int, 1)
 
-        api_key = (source.get("GEMINI_API_KEY") or "").strip()
+        api_keys = _collect_api_keys(source)
+        api_key = api_keys[0] if api_keys else ""
         model = (source.get("GEMINI_MODEL") or _DEFAULT_MODEL).strip() or _DEFAULT_MODEL
         base_url = (source.get("GEMINI_BASE_URL") or _DEFAULT_BASE_URL).strip().rstrip("/")
         usage_db = (source.get("GEMINI_USAGE_DB") or _DEFAULT_USAGE_DB).strip() or _DEFAULT_USAGE_DB
@@ -96,6 +124,7 @@ class GeminiConfig:
         return cls(
             enabled=values["gemini_enabled"],
             api_key=api_key,
+            api_keys=api_keys,
             model=model,
             base_url=base_url,
             rpm=values["gemini_rpm"],
@@ -119,12 +148,22 @@ class GeminiConfig:
         return not self._errors
 
     @property
+    def keys(self) -> tuple[str, ...]:
+        if self.api_keys:
+            return self.api_keys
+        return (self.api_key,) if self.api_key else ()
+
+    @property
     def has_key(self) -> bool:
-        return bool(self.api_key)
+        return bool(self.keys)
 
     @property
     def key_state(self) -> str:
         return "set (hidden)" if self.has_key else "missing"
+
+    @property
+    def key_ids(self) -> tuple[str, ...]:
+        return tuple(fingerprint_key(key) for key in self.keys)
 
     def availability(self) -> tuple[bool, str | None]:
         if not self.is_valid:
@@ -139,6 +178,8 @@ class GeminiConfig:
         return {
             "enabled": self.enabled,
             "api_key": self.key_state,
+            "api_key_count": len(self.keys),
+            "api_keys": [{"id": kid, "state": "set (hidden)"} for kid in self.key_ids],
             "model": self.model,
             "base_url": self.base_url,
             "rpm": self.rpm,
@@ -158,6 +199,7 @@ class GeminiConfig:
         return (
             "GeminiConfig("
             f"enabled={self.enabled!r}, api_key={self.key_state!r}, "
+            f"api_keys={len(self.keys)!r}, "
             f"model={self.model!r}, base_url={self.base_url!r}, "
             f"rpm={self.rpm!r}, tpm={self.tpm!r}, rpd={self.rpd!r}, tpd={self.tpd!r})"
         )

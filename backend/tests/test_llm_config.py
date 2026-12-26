@@ -49,6 +49,30 @@ def test_config_parses_values_and_masks_key():
     assert "super-secret-key" not in str(masked)
 
 
+def test_config_collects_extra_keys_in_order_and_masks_them():
+    cfg = GeminiConfig.from_env(
+        {
+            "GEMINI_ENABLED": "1",
+            "GEMINI_API_KEY": "key-one-secret",
+            "GEMINI_API_KEY3": "key-three-secret",
+            "GEMINI_API_KEY2": "key-two-secret",
+            "GEMINI_API_KEY4": "key-two-secret",
+        }
+    )
+    assert cfg.keys == ("key-one-secret", "key-two-secret", "key-three-secret")
+    assert cfg.api_key == "key-one-secret"
+    assert cfg.has_key is True
+    assert len(cfg.key_ids) == 3
+    assert len(set(cfg.key_ids)) == 3
+    masked = cfg.masked_dict()
+    assert masked["api_key"] == "set (hidden)"
+    assert masked["api_key_count"] == 3
+    assert len(masked["api_keys"]) == 3
+    rendered = repr(cfg) + str(masked)
+    for secret in ("key-one-secret", "key-two-secret", "key-three-secret"):
+        assert secret not in rendered
+
+
 def test_config_invalid_values_reported_safely():
     cfg = GeminiConfig.from_env(
         {
