@@ -29,9 +29,6 @@ from agent.schemas import (
     AgentReport,
     BpomResult,
     ComparisonReport,
-    ComparisonRow,
-    ComparisonSide,
-    ExpiryResult,
     HalalResult,
     HitlEvent,
     Product,
@@ -329,11 +326,6 @@ class SkincareAgent:
         compose_narrative(report)
         return report
 
-    def _score_candidates(
-        self, candidates: list[Product], entities: dict[str, Any], query: str
-    ) -> list[tuple[int, int, Product, bool]]:
-        return resolution.score_candidates(candidates, entities, query)
-
     def _resolve_product(
         self,
         candidates: list[Product],
@@ -353,36 +345,11 @@ class SkincareAgent:
             add_evidence=add_evidence,
         )
 
-    def _add_product_evidence(
-        self,
-        product: Product,
-        query: str,
-        confidence: float = 0.8,
-        status: str = "verified",
-        match_type: str | None = None,
-        needs_verification: bool | None = None,
-    ):
-        return support.add_product_evidence(
-            self._ev,
-            product,
-            query,
-            confidence=confidence,
-            status=status,
-            match_type=match_type,
-            needs_verification=needs_verification,
-        )
-
     def _get_halal(self, product: Product | None, query: str, report: AgentReport) -> HalalResult:
         return assessments.get_halal(product, query, report, self._services())
 
     def _get_bpom(self, product: Product | None, query: str, report: AgentReport) -> BpomResult:
         return assessments.get_bpom(product, query, report, self._services())
-
-    def _get_ingredients(self, product: Product | None, report: AgentReport) -> list:
-        return assessments.get_ingredients(product, report, self._services())
-
-    def _get_expiry(self, product: Product | None, report: AgentReport) -> ExpiryResult:
-        return assessments.get_expiry(product, report, self._services())
 
     def _run_compare(
         self,
@@ -393,24 +360,11 @@ class SkincareAgent:
     ) -> ComparisonReport:
         return comparison.run_compare(refs, report, entities, query, self._services())
 
-    def _comparison_rows(self, sides: list[ComparisonSide]) -> list[ComparisonRow]:
-        return comparison.comparison_rows(sides, self._services())
-
-    @staticmethod
-    def _row_status(values: list[str]) -> str:
-        return comparison.row_status(values)
-
-    def _requested_checks(self, report: AgentReport) -> list[str]:
-        return verdict.requested_checks(report)
-
     def _build_verdict(self, report: AgentReport) -> dict[str, Any]:
         return verdict.build_verdict(report, self._ev)
 
     def _build_single_verdict(self, report: AgentReport) -> dict[str, Any]:
         return verdict.build_single_verdict(report, self._ev)
-
-    def _build_compare_verdict(self, report: AgentReport) -> dict[str, Any]:
-        return verdict.build_compare_verdict(report, self._ev)
 
     def _data_quality(self, report: AgentReport) -> dict[str, Any]:
         fields: dict[str, str] = {}

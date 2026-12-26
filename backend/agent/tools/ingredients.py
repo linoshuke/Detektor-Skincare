@@ -8,7 +8,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
 from joblib import load
 
 from agent.schemas import IngredientAnalysis
@@ -141,6 +140,8 @@ class IngredientKB:
             cp = Path(comedogenic_csv)
             if cp.exists():
                 try:
+                    import pandas as pd
+
                     df = pd.read_csv(cp)
                     for _, row in df.iterrows():
                         name = normalize_name(str(row.get("inci", "")))

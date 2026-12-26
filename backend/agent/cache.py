@@ -26,10 +26,6 @@ def reset_cache_store(token) -> None:
     _CACHE_STORE.reset(token)
 
 
-def get_cache_store() -> Any | None:
-    return _CACHE_STORE.get()
-
-
 def _iso(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat().replace("+00:00", "Z")
 

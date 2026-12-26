@@ -5,7 +5,7 @@ import uuid
 from typing import Any
 
 from fastapi import HTTPException
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from agent.conversation import apply_inherited_provenance, product_from_ref, product_from_report
@@ -90,14 +90,29 @@ def list_sessions(
 def _last_turns(db: Session, session_ids: list[uuid.UUID]) -> dict[uuid.UUID, dict[str, Any]]:
     if not session_ids:
         return {}
-    ranked = select(Check).where(Check.session_id.in_(session_ids)).order_by(
-        Check.created_at.desc(), Check.id.desc()
+    ranked = (
+        select(
+            Check.id.label("check_id"),
+            func.row_number()
+            .over(
+                partition_by=Check.session_id,
+                order_by=(Check.created_at.desc(), Check.id.desc()),
+            )
+            .label("rn"),
+        )
+        .where(Check.session_id.in_(session_ids))
+        .subquery()
     )
-    latest: dict[uuid.UUID, Check] = {}
-    for check in db.scalars(ranked).all():
-        if check.session_id not in latest:
-            latest[check.session_id] = check
-    return {sid: serialize_turn(check) for sid, check in latest.items()}
+    checks = db.scalars(
+        select(Check)
+        .join(ranked, Check.id == ranked.c.check_id)
+        .where(ranked.c.rn == 1)
+    ).all()
+    return {
+        check.session_id: serialize_turn(check)
+        for check in checks
+        if check.session_id is not None
+    }
 
 
 def get_session_detail(db: Session, session: ChatSession) -> dict[str, Any]:
@@ -118,17 +133,15 @@ def _active_product(
     db: Session, session_id: uuid.UUID
 ) -> tuple[Product | None, uuid.UUID | None]:
     """Most recent completed single-product check in this session."""
-    checks = list(
-        db.scalars(
-            select(Check)
-            .where(Check.session_id == session_id, Check.status == "completed")
-            .order_by(Check.created_at.desc(), Check.id.desc())
-        ).all()
-    )
-    for check in checks:
-        product = product_from_report(check.report)
+    rows = db.execute(
+        select(Check.id, Check.report)
+        .where(Check.session_id == session_id, Check.status == "completed")
+        .order_by(Check.created_at.desc(), Check.id.desc())
+    ).yield_per(10)
+    for check_id, report in rows:
+        product = product_from_report(report)
         if product is not None:
-            return product, check.id
+            return product, check_id
     return None, None
 
 
@@ -145,13 +158,13 @@ def _same_product(left: Product | None, right: Product | None) -> bool:
 
 def _pending_compare(db: Session, session_id: uuid.UUID) -> tuple[bool, Product | None]:
     """Whether the latest completed turn is still asking for a compare side."""
-    latest = db.scalars(
-        select(Check)
+    latest_report = db.scalar(
+        select(Check.report)
         .where(Check.session_id == session_id, Check.status == "completed")
         .order_by(Check.completed_at.desc(), Check.created_at.desc(), Check.id.desc())
         .limit(1)
-    ).first()
-    report = latest.report if latest is not None and isinstance(latest.report, dict) else {}
+    )
+    report = latest_report if isinstance(latest_report, dict) else {}
     missing = report.get("missing_data") or []
     if not any(
         marker in missing

@@ -191,10 +191,6 @@ class FamilyClassifier:
             return []
         return [str(f).lower().replace("-", "_") for f in entry.get("functions") or []]
 
-    @staticmethod
-    def _is_word(name: str, *words: str) -> bool:
-        return any(re.search(rf"(?<!\w){re.escape(w)}(?!\w)", name) for w in words)
-
     def _pattern(self, name: str) -> set[str]:
         out: set[str] = set()
 
@@ -241,8 +237,3 @@ class FamilyClassifier:
         ):
             out.add("sulfates")
         return out
-
-
-def family_labels(result: FamilyResult) -> list[str]:
-    """Stable, human-readable labels for reports."""
-    return [f"family:{f}" for f in result.families]

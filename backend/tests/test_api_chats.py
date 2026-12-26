@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import tempfile
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -172,6 +173,43 @@ def test_recent_chats_and_detail_shape(monkeypatch):
     with SessionLocal() as db:
         standalone = db.query(Check).filter(Check.session_id.is_(None)).all()
         assert len(standalone) == 1
+
+
+def test_recent_chats_lists_only_latest_turn_per_session(monkeypatch):
+    client, SessionLocal = _make_client(monkeypatch, uid="u1")
+    with SessionLocal() as db:
+        session = ChatSession(user_id="u1", title="multi")
+        db.add(session)
+        db.flush()
+        older = Check(
+            user_id="u1",
+            session_id=session.id,
+            status="completed",
+            query="Cek halal Wardah lama",
+            report={"reply": "older", "follow_ups": [], "verdict": {"overall_risk": "low"}},
+            verdict={"overall_risk": "low"},
+            created_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        )
+        newer = Check(
+            user_id="u1",
+            session_id=session.id,
+            status="completed",
+            query="Cek BPOM Emina baru",
+            report={"reply": "newer", "follow_ups": [], "verdict": {"overall_risk": "low"}},
+            verdict={"overall_risk": "low"},
+            created_at=datetime(2026, 1, 2, tzinfo=timezone.utc),
+        )
+        db.add_all([older, newer])
+        db.commit()
+        sid = str(session.id)
+        newer_id = str(newer.id)
+
+    data = client.get("/api/v1/chats").json()
+    assert len(data["items"]) == 1
+    assert data["items"][0]["id"] == sid
+    assert data["items"][0]["last_turn"]["id"] == newer_id
+    assert data["items"][0]["last_turn"]["query"] == "Cek BPOM Emina baru"
+    assert data["items"][0]["last_turn"]["reply"] == "newer"
 
 
 def test_follow_up_inherits_only_product_identity(monkeypatch):

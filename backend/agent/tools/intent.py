@@ -8,7 +8,6 @@ from typing import Any
 
 from agent.settings import MODELS_DIR
 from agent.tools.entities import (
-    COMPARE_MARK_RE,
     _brands_in_text,
     detect_safety_context,
     extract_entities,
