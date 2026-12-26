@@ -5,6 +5,7 @@ import logging
 import os
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -259,6 +260,13 @@ def build_follow_ups(report: AgentReport | dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(chips))[:3]
 
 
+def _clean_list(values: Any, *, max_items: int = 20) -> list[str]:
+    if not isinstance(values, list):
+        return []
+    cleaned = (_clean_untrusted(item) for item in values[:max_items])
+    return [item for item in cleaned if item]
+
+
 def _prompt_payload(report: AgentReport | dict[str, Any]) -> str:
     data = _as_dict(report)
     product = data.get("product") or {}
@@ -269,18 +277,18 @@ def _prompt_payload(report: AgentReport | dict[str, Any]) -> str:
             "name": _clean_untrusted(product.get("name")),
             "barcode": _clean_untrusted(product.get("barcode"), 64),
         },
-        "intents": data.get("intents") or [],
+        "intents": _clean_list(data.get("intents")),
         "verdict": {
-            "overall_risk": verdict.get("overall_risk"),
-            "halal": verdict.get("halal"),
-            "bpom": verdict.get("bpom"),
-            "expiry": verdict.get("expiry"),
-            "ingredient_flags": verdict.get("ingredient_flags") or [],
-            "reasons": verdict.get("reasons") or [],
-            "confidence": verdict.get("confidence"),
-            "requested": verdict.get("requested") or [],
+            "overall_risk": _clean_untrusted(verdict.get("overall_risk")),
+            "halal": _clean_untrusted(verdict.get("halal")),
+            "bpom": _clean_untrusted(verdict.get("bpom")),
+            "expiry": _clean_untrusted(verdict.get("expiry")),
+            "ingredient_flags": _clean_list(verdict.get("ingredient_flags")),
+            "reasons": _clean_list(verdict.get("reasons")),
+            "confidence": _clean_untrusted(verdict.get("confidence")),
+            "requested": _clean_list(verdict.get("requested")),
         },
-        "missing_data": data.get("missing_data") or [],
+        "missing_data": _clean_list(data.get("missing_data")),
     }
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     return f"<data>\n{body}\n</data>"
@@ -307,17 +315,30 @@ def _valid_llm_reply(text: str | None, *, risk: str) -> bool:
     return True
 
 
+_BACKEND_ENV = Path(__file__).resolve().parents[1] / ".env"
+
+
+@lru_cache(maxsize=4)
+def _read_env_file(path_str: str, mtime_ns: int, size: int) -> dict[str, str]:
+    from dotenv import dotenv_values
+
+    return {k: v for k, v in dotenv_values(path_str).items() if v is not None}
+
+
+def _env_file_values(path: Path) -> dict[str, str]:
+    try:
+        stat = path.stat()
+    except OSError:
+        return {}
+    return _read_env_file(str(path), stat.st_mtime_ns, stat.st_size)
+
+
 def _gemini_config() -> GeminiConfig:
     # API requests run inside api_runtime_stores(); only there we read backend/.env
     # so CLI/eval/tests keep explicit-env behavior and never spend quota by accident.
     env: dict[str, str] | None = None
-    if get_quota_store() is not None:
-        env_file = Path(__file__).resolve().parents[1] / ".env"
-        if env_file.is_file():
-            from dotenv import dotenv_values
-
-            values = {k: v for k, v in dotenv_values(env_file).items() if v is not None}
-            env = {**values, **os.environ}
+    if get_quota_store() is not None and _BACKEND_ENV.is_file():
+        env = {**_env_file_values(_BACKEND_ENV), **os.environ}
     return GeminiConfig.from_env(env)
 
 

@@ -118,3 +118,14 @@ def test_safety_question_runs_all_checks_and_never_says_safe():
     assert "menyusui" not in (explicit.entities.get("product_name") or "").lower()
     assert "check_halal" in explicit.intents and "check_ingredients" in explicit.intents
     assert "Aman, nih" not in explicit.reply
+
+    suffixed = agent.evaluate(
+        "apakah produk ini aman untuk anakku", context_product=active, context_check_id="source-id"
+    )
+    assert {"check_product", "check_halal", "check_bpom", "check_expiry", "check_ingredients"}.issubset(
+        suffixed.intents
+    )
+    assert suffixed.product is not None and suffixed.product.brand == "Wardah"
+    assert "anakku" not in (suffixed.entities.get("product_name") or "").lower()
+    assert "Aman, nih" not in suffixed.reply
+    assert "bukan jaminan medis" in suffixed.reply

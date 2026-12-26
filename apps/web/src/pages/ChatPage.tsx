@@ -61,6 +61,7 @@ export default function ChatPage() {
   const [animatedTurnId, setAnimatedTurnId] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const activeIdRef = useRef<string | null>(null)
+  const viewTokenRef = useRef(0)
   const endRef = useRef<HTMLDivElement>(null)
   const sessionUnavailable = Boolean(sessionId) && active?.id !== sessionId
 
@@ -93,6 +94,7 @@ export default function ChatPage() {
   }, [refreshSessions])
 
   useEffect(() => {
+    viewTokenRef.current += 1
     if (!sessionId) {
       activeIdRef.current = null
       setActive(null)
@@ -132,6 +134,7 @@ export default function ChatPage() {
   async function submit(raw: string) {
     const query = raw.trim()
     if (!query || sending || sessionUnavailable) return
+    const token = viewTokenRef.current
     setSending(true)
     setError(null)
     setPendingUser(query)
@@ -139,6 +142,10 @@ export default function ChatPage() {
     try {
       if (!sessionId || !active) {
         const res = await createChat(query)
+        if (token !== viewTokenRef.current) {
+          await refreshSessions()
+          return
+        }
         const detail: ChatDetail = { ...res.session, turns: [res.turn] }
         activeIdRef.current = detail.id
         setActive(detail)
@@ -146,6 +153,10 @@ export default function ChatPage() {
         navigate(`/chat/${res.session.id}`)
       } else {
         const res = await sendChatMessage(sessionId, query)
+        if (token !== viewTokenRef.current) {
+          await refreshSessions()
+          return
+        }
         activeIdRef.current = res.session.id
         setActive((prev) =>
           prev ? { ...prev, ...res.session, turns: [...prev.turns, res.turn] } : prev,
@@ -154,8 +165,10 @@ export default function ChatPage() {
       }
       await refreshSessions()
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal mengirim pesan.')
-      setInput(query)
+      if (token === viewTokenRef.current) {
+        setError(cause instanceof Error ? cause.message : 'Gagal mengirim pesan.')
+        setInput(query)
+      }
     } finally {
       setPendingUser(null)
       setSending(false)
@@ -168,6 +181,7 @@ export default function ChatPage() {
   }
 
   function startNewChat() {
+    viewTokenRef.current += 1
     activeIdRef.current = null
     setActive(null)
     setError(null)
@@ -177,6 +191,7 @@ export default function ChatPage() {
 
   function openSession(id: string) {
     if (id === active?.id) return
+    viewTokenRef.current += 1
     activeIdRef.current = null
     navigate(`/chat/${id}`)
   }
@@ -323,7 +338,7 @@ export default function ChatPage() {
                     <i />
                     <i />
                   </span>
-                  Sedang mikir...
+                  Sedang berfikir...
                 </div>
               </div>
             </div>

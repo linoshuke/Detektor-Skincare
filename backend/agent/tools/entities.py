@@ -200,13 +200,20 @@ SAFETY_CONTEXT_CUES: dict[str, tuple[str, ...]] = {
     "alergi": ("alergi", "sensitif"),
 }
 
+FILLER_WORDS.update(
+    f"{cue}{suffix}"
+    for cues in SAFETY_CONTEXT_CUES.values()
+    for cue in cues
+    for suffix in ("", "nya", "ku", "mu")
+)
+
 
 def detect_safety_context(text: str) -> list[str]:
     low = str(text or "").lower()
     return [
         label
         for label, cues in SAFETY_CONTEXT_CUES.items()
-        if any(re.search(rf"(?<!\w){re.escape(cue)}(?!\w)", low) for cue in cues)
+        if any(re.search(rf"(?<!\w){re.escape(cue)}(?:nya|ku|mu)?(?!\w)", low) for cue in cues)
     ]
 
 BPOM_CODE_RE = re.compile(r"\bna\s?\d{7,}\b", re.IGNORECASE)

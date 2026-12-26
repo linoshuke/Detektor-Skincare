@@ -48,6 +48,12 @@ class LlmResult:
         return data
 
 
+def _should_try_next_key(result: LlmResult) -> bool:
+    if result.status in {"rate_limited", "unauthorized", "timeout", "server_error"}:
+        return True
+    return result.status == "http_error" and (result.error or "").startswith("http_error:")
+
+
 def _parse_retry_delay(value: Any) -> int | None:
     if value is None:
         return None
@@ -367,7 +373,7 @@ class GeminiClient:
             if result.ok:
                 return result
             tried.append(result)
-            if result.status in {"rate_limited", "unauthorized"}:
+            if _should_try_next_key(result):
                 continue
             return result
 
@@ -418,22 +424,26 @@ class GeminiClient:
                     model=model_name, kind="models", status="error",
                     total_tokens=50, latency_ms=latency_ms, key_id=key_id,
                 )
-                return LlmResult(ok=False, status="timeout", error="Request timeout", latency_ms=latency_ms, key_id=key_id)
+                tried.append(LlmResult(ok=False, status="timeout", error="Request timeout", latency_ms=latency_ms, key_id=key_id))
+                continue
             if transport_error or response is None:
                 self.quota.record(
                     model=model_name, kind="models", status="error",
                     total_tokens=50, latency_ms=latency_ms, key_id=key_id,
                 )
-                return LlmResult(
+                tried.append(LlmResult(
                     ok=False, status="http_error",
                     error=transport_error or "No response object",
                     latency_ms=latency_ms, key_id=key_id,
-                )
+                ))
+                continue
 
             if response.status_code != 200 or not isinstance(payload, dict):
                 status = "unauthorized" if response.status_code in (401, 403) else "http_error"
                 if response.status_code == 429:
                     status = "rate_limited"
+                elif 500 <= response.status_code < 600:
+                    status = "server_error"
                 cooldown_s: int | None = None
                 record_status = "rate_limited" if status == "rate_limited" else "error"
                 if status == "rate_limited":
@@ -453,7 +463,7 @@ class GeminiClient:
                     key_id=key_id, raw=payload if isinstance(payload, dict) else {},
                 )
                 tried.append(result)
-                if status in {"rate_limited", "unauthorized"}:
+                if status in {"rate_limited", "unauthorized", "server_error"}:
                     continue
                 return result
 

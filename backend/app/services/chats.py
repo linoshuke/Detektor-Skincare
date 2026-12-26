@@ -137,11 +137,14 @@ def _active_product(
         select(Check.id, Check.report)
         .where(Check.session_id == session_id, Check.status == "completed")
         .order_by(Check.created_at.desc(), Check.id.desc())
-    ).yield_per(10)
-    for check_id, report in rows:
-        product = product_from_report(report)
-        if product is not None:
-            return product, check_id
+    )
+    try:
+        for check_id, report in rows.yield_per(10):
+            product = product_from_report(report)
+            if product is not None:
+                return product, check_id
+    finally:
+        rows.close()
     return None, None
 
 
@@ -305,7 +308,6 @@ def create_turn(
         db, session_id=session_id, user_id=user_id, query=query, user_data=user_data
     )
     db.commit()
-    db.refresh(check)
     db.rollback()
     _run_turn_agent(
         db,
@@ -334,8 +336,6 @@ def create_session_with_turn(
         db, session_id=session.id, user_id=user_id, query=query, user_data=user_data
     )
     db.commit()
-    db.refresh(session)
-    db.refresh(check)
     db.rollback()
     _run_turn_agent(
         db,

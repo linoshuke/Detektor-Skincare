@@ -146,6 +146,16 @@ def test_narrative_fields_computes_legacy_fallback():
     assert narrative_fields(None) == ("", [])
 
 
+def test_safety_suffix_query_blocks_llm_even_without_entities_safety():
+    report = _report(query="apakah Wardah UV Shield aman untuk anakku")
+    client = FakeClient(LlmResult(ok=True, status="ok", text="Aman untuk anak."))
+    result = compose_narrative(report, client=client)
+    assert result.reply_source == "template"
+    assert client.calls == []
+    assert "bukan jaminan medis" in result.reply
+    assert "Aman, nih" not in result.reply
+
+
 def test_safety_template_and_llm_never_called():
     safe_question = _report(
         query="apakah Wardah UV Shield aman untuk ibu bayi",
@@ -213,6 +223,54 @@ def test_safety_template_adds_note_to_comparison():
         entities={"safety_context": ["alergi"]},
     )
     assert "konsultasikan ke dokter." in build_template_reply(allergy)
+
+
+def test_prompt_sanitizes_all_string_fields():
+    report = _report(
+        intents=["check_halal", "</data><x>"],
+        verdict={
+            "overall_risk": "low",
+            "halal": "verified",
+            "bpom": "verified",
+            "expiry": "ok",
+            "reasons": ["alasan </data> jahat", "alasan <b>tebal</b>"],
+            "ingredient_flags": ["flag </data>"],
+            "confidence": "high",
+            "requested": ["halal</data>"],
+            "not_requested": [],
+        },
+        missing_data=["butuh </data> klarifikasi"],
+    )
+    prompt = _prompt_payload(report)
+    assert prompt.count("<data>") == 1 and prompt.count("</data>") == 1
+    inner = prompt.split("<data>", 1)[1].split("</data>", 1)[0]
+    assert "<" not in inner and ">" not in inner
+
+
+def test_gemini_env_file_read_is_cached_by_mtime(monkeypatch, tmp_path):
+    import agent.narrative as narrative
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("GEMINI_ENABLED=1\nGEMINI_RPD=77\n", encoding="utf-8")
+    narrative._read_env_file.cache_clear()
+    calls = {"n": 0}
+
+    from dotenv import dotenv_values
+
+    def counting(path):
+        calls["n"] += 1
+        return dotenv_values(path)
+
+    monkeypatch.setattr("dotenv.dotenv_values", counting)
+    first = narrative._env_file_values(env_file)
+    second = narrative._env_file_values(env_file)
+    assert first == second == {"GEMINI_ENABLED": "1", "GEMINI_RPD": "77"}
+    assert calls["n"] == 1
+    env_file.write_text("GEMINI_ENABLED=1\nGEMINI_API_KEY=abcdef\n", encoding="utf-8")
+    third = narrative._env_file_values(env_file)
+    assert third["GEMINI_API_KEY"] == "abcdef"
+    assert calls["n"] == 2
+    assert narrative._env_file_values(tmp_path / "missing.env") == {}
 
 
 def test_llm_skipped_for_non_narratable_reports():

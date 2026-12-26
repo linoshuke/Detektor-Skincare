@@ -69,6 +69,31 @@ def test_safety_question_requests_all_checks():
     assert c.predict("bandingkan Wardah dan Emina") == ["compare"]
 
 
+def test_safety_suffix_words_are_detected_and_not_product_identity():
+    from agent.tools.entities import detect_safety_context
+
+    for text, label in (
+        ("apakah Wardah UV Shield aman untuk anakku", "bayi"),
+        ("apakah Wardah UV Shield aman untuk bayiku", "bayi"),
+        ("aman untuk ibu hamilnya", "hamil"),
+        ("boleh gak buat alerginya", "alergi"),
+    ):
+        assert label in detect_safety_context(text), text
+        e = extract_entities(text)
+        name = (e.get("product_name") or "").lower()
+        assert "anakku" not in name and "bayiku" not in name and "hamilnya" not in name and "alerginya" not in name, text
+
+    c = IntentClassifier()
+    intents = c.predict("apakah Wardah UV Shield aman untuk anakku")
+    assert {
+        "check_product",
+        "check_halal",
+        "check_bpom",
+        "check_expiry",
+        "check_ingredients",
+    }.issubset(intents)
+
+
 def test_ingredient_classifier_uses_configured_default_paths():
     classifier = IngredientClassifier()
 
