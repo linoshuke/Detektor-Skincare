@@ -24,6 +24,7 @@ from agent.tools.intent import IntentClassifier
 from agent.tools.obf import OBFClient
 from app.config import get_settings
 from app.db.models import ChatSession, Check, CheckEvent, OcrScan
+from app.errors import get_request_id, mark_error_logged
 from app.services.guest_claims import ensure_guest_active
 from app.services.ocr import scan_upload
 from app.services.ocr_storage import (
@@ -180,13 +181,20 @@ def create_check(db: Session, *, query: str, user_id: str | None, user_data: dic
         db.refresh(check)
         return check
     except Exception as exc:
-        logger.exception("Check evaluation failed", extra={"check_id": str(check.id)})
+        request_id = get_request_id()
+        logger.exception(
+            "Check evaluation failed request_id=%s check_id=%s",
+            request_id,
+            check.id,
+            extra={"check_id": str(check.id), "request_id": request_id},
+        )
         check.status = "failed"
         check.error = "Check evaluation failed"
         check.updated_at = utcnow()
         add_event(db, check, "check_failed", {"error": check.error})
         db.commit()
         db.refresh(check)
+        mark_error_logged(exc)
         raise
     finally:
         agent.close()
@@ -413,7 +421,13 @@ def select_candidate(
         db.refresh(check)
         return check
     except Exception as exc:
-        logger.exception("Check resume failed", extra={"check_id": str(check.id)})
+        request_id = get_request_id()
+        logger.exception(
+            "Check resume failed request_id=%s check_id=%s",
+            request_id,
+            check.id,
+            extra={"check_id": str(check.id), "request_id": request_id},
+        )
         check.status = "failed"
         check.error = "Check evaluation failed"
         check.updated_at = utcnow()
@@ -424,6 +438,7 @@ def select_candidate(
             )
         db.commit()
         db.refresh(check)
+        mark_error_logged(exc)
         raise
     finally:
         agent.close()

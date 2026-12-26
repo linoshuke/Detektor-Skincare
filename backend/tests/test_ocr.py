@@ -11,7 +11,13 @@ from PIL import Image
 
 from app.config import Settings
 from app.services import ocr
-from app.services.ocr import OcrError, extract_text, parse_fields, save_upload
+from app.services.ocr import (
+    OcrError,
+    OcrServiceError,
+    extract_text,
+    parse_fields,
+    save_upload,
+)
 
 
 def test_parse_fields_extracts_label_values():
@@ -102,6 +108,34 @@ def test_save_upload_honors_stored_byte_cap_and_flattens_alpha_to_white(tmp_path
     with Image.open(flattened["path"]) as result:
         red, green, blue = result.getpixel((16, 16))
         assert min(red, green, blue) > 240
+
+
+def test_extract_text_reports_engine_failures_as_service_errors(tmp_path, monkeypatch):
+    image_path = tmp_path / "label.png"
+    image_path.write_bytes(_image_bytes())
+    settings = Settings(ocr_tesseract_cmd="tesseract")
+
+    monkeypatch.setattr(ocr.shutil, "which", lambda _command: None)
+    monkeypatch.setattr(ocr.Path, "exists", lambda self: False)
+    with pytest.raises(OcrServiceError, match="not available"):
+        extract_text(image_path, settings)
+
+    monkeypatch.setattr(ocr.shutil, "which", lambda _command: "tesseract")
+
+    def fail_tesseract(*_args, **_kwargs):
+        raise ocr.pytesseract.TesseractError(1, "stderr: /secret/internal/path")
+
+    monkeypatch.setattr(ocr.pytesseract, "image_to_string", fail_tesseract)
+    with pytest.raises(OcrServiceError) as err:
+        extract_text(image_path, settings)
+    assert "secret/internal/path" not in str(err.value)
+
+    def timeout_tesseract(*_args, **_kwargs):
+        raise RuntimeError("tesseract timed out")
+
+    monkeypatch.setattr(ocr.pytesseract, "image_to_string", timeout_tesseract)
+    with pytest.raises(OcrServiceError, match="timed out"):
+        extract_text(image_path, settings)
 
 
 def test_extract_text_serializes_global_tesseract_command(tmp_path, monkeypatch):

@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 import json
+import logging
 import uuid
 from typing import Any, Literal
 
@@ -13,10 +14,12 @@ from app.config import get_settings
 from app.db.session import get_db
 from app.services import checks as checks_service
 from app.services.inflight import inflight_guard
+from app.services.ocr import OcrError, OcrServiceError
 from app.services.ocr_storage import get_upload_quota
 from app.services.rate_limit import enforce_api_limits
 
 router = APIRouter(prefix="/checks", tags=["checks"])
+logger = logging.getLogger(__name__)
 
 
 class UserDataInput(BaseModel):
@@ -117,7 +120,10 @@ def create_ocr_scan(
         raw = image.file.read(settings.ocr_max_upload_bytes + 1)
         try:
             return checks_service.create_ocr_scan(db, user_id=user.uid, raw=raw)
-        except ValueError as exc:
+        except OcrServiceError as exc:
+            logger.exception("OCR service failure")
+            raise HTTPException(status_code=503, detail="OCR service unavailable") from exc
+        except OcrError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 

@@ -17,7 +17,11 @@ def acquire_inflight(key: str, per_user_limit: int, global_limit: int) -> None:
     with _RATE_LOCK:
         current = _INFLIGHT.get(key, 0)
         if _GLOBAL_INFLIGHT >= global_limit or current >= per_user_limit:
-            raise HTTPException(status_code=429, detail="Too many concurrent requests")
+            raise HTTPException(
+                status_code=429,
+                detail="Too many concurrent requests",
+                headers={"Retry-After": "1"},
+            )
         _INFLIGHT[key] = current + 1
         _GLOBAL_INFLIGHT += 1
 

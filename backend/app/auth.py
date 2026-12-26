@@ -142,7 +142,8 @@ def _verify_firebase_token(token: str) -> AuthUser:
             return AuthUser(
                 uid=f"local:{uid}", is_admin=False, claims={"local": True}, provider="dev"
             )
-        raise HTTPException(status_code=500, detail="Firebase auth is not configured")
+        logger.error("Firebase auth is not configured")
+        raise HTTPException(status_code=500, detail="Internal server error")
 
     _, firebase_auth, _ = _ensure_firebase_app(settings)
 
@@ -207,7 +208,8 @@ def get_current_user(
     settings = get_settings()
     if not settings.auth_required:
         if not settings.is_dev() or not settings.allow_dev_auth:
-            raise HTTPException(status_code=500, detail="Anonymous access is disabled")
+            logger.error("Anonymous access is disabled outside development")
+            raise HTTPException(status_code=500, detail="Internal server error")
         return AuthUser(
             uid="anonymous", is_admin=False, claims={"auth_required": False}, provider="open"
         )

@@ -34,7 +34,11 @@ _TESSERACT_LOCK = threading.Lock()
 
 
 class OcrError(ValueError):
-    pass
+    """Invalid user input for OCR (bad image, format, or size)."""
+
+
+class OcrServiceError(RuntimeError):
+    """OCR engine unavailable, failed, or timed out. Details belong in logs only."""
 
 
 def utcnow() -> datetime:
@@ -47,7 +51,7 @@ def extract_text(image_path: Path, settings: Settings) -> str:
         str(default_windows_cmd) if default_windows_cmd.exists() else "tesseract"
     )
     if not shutil.which(command) and not Path(command).exists():
-        raise OcrError("Tesseract is not installed or OCR_TESSERACT_CMD is invalid")
+        raise OcrServiceError("OCR engine is not available")
     try:
         with Image.open(image_path) as image:
             with _TESSERACT_LOCK:
@@ -59,11 +63,11 @@ def extract_text(image_path: Path, settings: Settings) -> str:
                     timeout=settings.ocr_timeout_s,
                 ).strip()
     except pytesseract.TesseractNotFoundError as exc:
-        raise OcrError("Tesseract is not installed or OCR_TESSERACT_CMD is invalid") from exc
+        raise OcrServiceError("OCR engine is not available") from exc
     except pytesseract.TesseractError as exc:
-        raise OcrError(f"OCR failed: {exc}") from exc
+        raise OcrServiceError("OCR engine failed") from exc
     except RuntimeError as exc:
-        raise OcrError("OCR timed out") from exc
+        raise OcrServiceError("OCR engine timed out") from exc
 
 
 def _flatten_rgb(image: Image.Image) -> Image.Image:

@@ -6,6 +6,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
+from app.errors import (
+    RequestIdMiddleware,
+    UnhandledErrorMiddleware,
+    install_error_handlers,
+)
 from app.routers import admin, auth, chats, checks, health
 from app.services.checks import close_shared_services
 
@@ -30,13 +35,19 @@ def create_app() -> FastAPI:
         openapi_url=openapi_url,
     )
 
+    # Middleware order is added inside-out: the last added middleware is the
+    # outermost one after Starlette's ServerErrorMiddleware. Final flow:
+    # RequestId -> CORS -> security headers -> unhandled errors -> FastAPI.
+    app.add_middleware(UnhandledErrorMiddleware)
+    install_error_handlers(app)
+
     @app.middleware("http")
     async def security_headers(request, call_next):
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
-        if request.url.path.startswith(settings.api_prefix):
+        if request.url.path.startswith(settings.api_prefix) or response.status_code >= 400:
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -48,8 +59,10 @@ def create_app() -> FastAPI:
             allow_credentials=True,
             allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
             allow_headers=["Authorization", "Content-Type", "Accept"],
-            expose_headers=["Retry-After"],
+            expose_headers=["Retry-After", "X-Request-ID"],
         )
+
+    app.add_middleware(RequestIdMiddleware)
 
     app.include_router(health.router)
     app.include_router(auth.router, prefix=settings.api_prefix)

@@ -116,6 +116,54 @@ untuk development tanpa Firebase dan jangan dipakai di production. Web app saat 
 tidak lagi memakai token lokal tersebut; untuk pengujian guest di dev, aktifkan
 Anonymous provider di Firebase Auth Emulator (atau Firebase Console).
 
+## Format error
+
+Semua error pada route API (termasuk 404 route tidak dikenal, 405, validasi, dan
+exception tak terduga) memakai JSON dengan bentuk yang sama:
+
+```json
+{
+  "detail": "Pesan aman untuk klien",
+  "error": {
+    "code": "RATE_LIMITED",
+    "request_id": "8f2c..."
+  }
+}
+```
+
+- `detail` selalu string agar kompatibel dengan web app dan CLI.
+- `error.request_id` sama dengan header respons `X-Request-ID`. ID dibuat server
+  untuk setiap request (termasuk respons sukses) dan tidak diambil dari klien.
+- Error validasi menambahkan `error.fields` berisi `{loc, message, type}` tanpa
+  nilai `input` mentah.
+
+| Status | `error.code` |
+| --- | --- |
+| 400 | `BAD_REQUEST` |
+| 401 | `UNAUTHENTICATED` |
+| 403 | `FORBIDDEN` |
+| 404 | `NOT_FOUND` |
+| 405 | `METHOD_NOT_ALLOWED` |
+| 409 | `CONFLICT` |
+| 413 | `PAYLOAD_TOO_LARGE` |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` |
+| 422 | `VALIDATION_ERROR` |
+| 429 | `RATE_LIMITED` |
+| 500 | `INTERNAL_ERROR` |
+| 503 | `SERVICE_UNAVAILABLE` |
+
+Header penting dipertahankan pada respons error: `Retry-After` pada 429 (rate
+limit, kuota OCR, dan batas request bersamaan), `Allow` pada 405, serta header
+keamanan, CORS, dan `Cache-Control: no-store` pada 5xx. `Retry-After` dan
+`X-Request-ID` diekspos lewat CORS.
+
+- Exception tak terduga → 500 `"Internal server error"`; stack trace hanya masuk
+  log server bersama `request_id`, method, dan path (tanpa query string/body).
+- Error layanan OCR (Tesseract tidak tersedia, gagal, atau timeout) → 503
+  `"OCR service unavailable"`; error input gambar tetap 422.
+- `GET /healthz` dan `GET /readyz` mempertahankan bentuk health-check masing-masing
+  (`{"status": ...}`), tetapi tetap membawa header `X-Request-ID`.
+
 Respons daftar:
 
 ```json

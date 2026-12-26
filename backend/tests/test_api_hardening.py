@@ -335,7 +335,9 @@ def test_cors_allows_ocr_correction_and_exposes_retry_after():
     assert response.status_code == 200
     assert "PATCH" in response.headers["access-control-allow-methods"]
     actual = client.get("/healthz", headers={"Origin": "http://localhost:5173"})
-    assert actual.headers["access-control-expose-headers"] == "Retry-After"
+    exposed = actual.headers["access-control-expose-headers"]
+    assert "Retry-After" in exposed
+    assert "X-Request-ID" in exposed
 
 
 def test_auth_header_parsing(monkeypatch):

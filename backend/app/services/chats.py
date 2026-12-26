@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import uuid
 from typing import Any
 
@@ -12,8 +13,11 @@ from agent.narrative import narrative_fields
 from agent.schemas import Product
 from agent.tools.entities import extract_entities, has_specific_product, is_compare_request
 from app.db.models import ChatSession, Check, CheckEvent, OcrScan
+from app.errors import get_request_id, mark_error_logged
 from app.services import checks as checks_service
 from app.services.guest_claims import ensure_guest_active
+
+logger = logging.getLogger(__name__)
 
 
 def _title_from_query(query: str) -> str:
@@ -249,8 +253,14 @@ def _run_turn_agent(
         )
         db.commit()
         db.refresh(check)
-    except Exception:
-        checks_service.logger.exception("Chat turn evaluation failed", extra={"check_id": str(check.id)})
+    except Exception as exc:
+        request_id = get_request_id()
+        logger.exception(
+            "Chat turn evaluation failed request_id=%s check_id=%s",
+            request_id,
+            check.id,
+            extra={"check_id": str(check.id), "request_id": request_id},
+        )
         check.status = "failed"
         check.error = "Check evaluation failed"
         check.updated_at = checks_service.utcnow()
@@ -262,6 +272,7 @@ def _run_turn_agent(
         )
         db.commit()
         db.refresh(check)
+        mark_error_logged(exc)
         raise
     finally:
         agent.close()

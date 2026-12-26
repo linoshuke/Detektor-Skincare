@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import tempfile
 import uuid
 from pathlib import Path
@@ -332,18 +333,24 @@ def test_chat_hitl_resume_restores_context(monkeypatch):
     assert RecordingAgent.calls[-1]["context_product"].brand == "Wardah"
 
 
-def test_failed_turn_keeps_session_with_turn(monkeypatch):
+def test_failed_turn_keeps_session_with_turn(monkeypatch, caplog):
     class FailingAgent(RecordingAgent):
         def evaluate(self, *args, **kwargs):
             raise RuntimeError("boom")
 
     monkeypatch.setattr("app.services.checks.SkincareAgent", FailingAgent)
     client, _ = _make_client(monkeypatch)
-    try:
+    with caplog.at_level(logging.ERROR):
         res = client.post("/api/v1/chats", json={"query": "Cek halal Wardah A"})
-        assert res.status_code == 500
-    except RuntimeError:
-        pass
+    assert res.status_code == 500
+    body = res.json()
+    assert body["detail"] == "Internal server error"
+    assert body["error"]["code"] == "INTERNAL_ERROR"
+    request_id = res.headers["x-request-id"]
+    assert body["error"]["request_id"] == request_id
+    assert "boom" not in res.text
+    assert f"Chat turn evaluation failed request_id={request_id}" in caplog.text
+    assert "Unhandled API error" not in caplog.text
 
     sessions = client.get("/api/v1/chats").json()["items"]
     assert len(sessions) == 1

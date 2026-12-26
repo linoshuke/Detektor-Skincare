@@ -260,8 +260,11 @@ def test_claim_rolls_back_all_changes_when_one_update_fails(monkeypatch):
             raise RuntimeError("injected update failure")
 
     try:
-        with pytest.raises(RuntimeError, match="injected update failure"):
-            client.post("/api/v1/auth/guest/claim", json={"guest_token": "guest-token"})
+        res = client.post("/api/v1/auth/guest/claim", json={"guest_token": "guest-token"})
+        assert res.status_code == 500
+        assert res.json()["detail"] == "Internal server error"
+        assert res.json()["error"]["code"] == "INTERNAL_ERROR"
+        assert "injected update failure" not in res.text
     finally:
         event.remove(engine, "before_cursor_execute", _fail_ocr_update)
 

@@ -112,7 +112,8 @@ def admin_users(
     try:
         page = firebase_auth.list_users(max_results=limit, page_token=page_token or None)
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        logger.warning("Firebase list_users rejected request", exc_info=True)
+        raise HTTPException(status_code=400, detail="Invalid page token") from exc
     except Exception as exc:
         logger.exception("Firebase list_users failed")
         raise HTTPException(status_code=503, detail="Authentication service unavailable") from exc
