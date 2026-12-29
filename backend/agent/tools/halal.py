@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 import httpx
 
@@ -11,9 +11,23 @@ from agent.cache import cache_get, cache_key, cache_set
 from agent.schemas import Evidence, HalalResult
 from agent.settings import HALAL_API_BASE, HALAL_API_KEY, HALAL_TIMEOUT_S, HTTP_RETRIES, REQUEST_BUDGET_S
 
+_MAX_REDIRECTS = 3
+_REDIRECT_STATUS_CODES = {301, 302, 303, 307, 308}
+
 
 def _iso_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _origin(url: str) -> tuple[str, str, int | None]:
+    parsed = urlparse(url)
+    scheme = parsed.scheme.lower()
+    default_port = 443 if scheme == "https" else 80
+    return scheme, (parsed.hostname or "").lower(), parsed.port or default_port
+
+
+def _same_origin(left: str, right: str) -> bool:
+    return _origin(left) == _origin(right)
 
 
 def is_public_url(url: str | None) -> bool:
@@ -83,15 +97,11 @@ class HalalClient:
         )
         self._transport = transport
         self._client = client
-        self._shared_client: httpx.Client | None = None
-        if client is not None:
-            self._shared_client = client
-        elif transport is not None:
-            self._shared_client = self._build_client()
+        self._shared_client: httpx.Client | None = client if client is not None else self._build_client()
 
     def _build_client(self) -> httpx.Client:
         kwargs: dict[str, Any] = {
-            "follow_redirects": True,
+            "follow_redirects": False,
             "headers": {"Accept": "application/json"},
         }
         if self._transport is not None:
@@ -113,6 +123,55 @@ class HalalClient:
     def _headers(self) -> dict[str, str]:
         return {"X-API-Key": self.api_key} if self.api_key else {}
 
+    def _error_meta(self) -> dict[str, Any]:
+        return {"from_cache": False, "fetched_at": _iso_now(), "cache_age_s": 0}
+
+    def _retry_wait(self, attempt: int, deadline: float | None) -> bool:
+        if attempt >= self.retries:
+            return False
+        backoff = 0.4 * (attempt + 1)
+        if deadline is not None and (deadline - time.monotonic()) <= backoff:
+            return False
+        time.sleep(backoff)
+        return True
+
+    def _fetch(
+        self,
+        client: httpx.Client,
+        url: str,
+        params: dict[str, Any],
+        timeout: float,
+        deadline: float | None,
+    ) -> tuple[httpx.Response | None, str | None]:
+        current_url = url
+        current_params: dict[str, Any] | None = params
+        for hop in range(_MAX_REDIRECTS + 1):
+            if deadline is not None and deadline - time.monotonic() <= 0:
+                return None, "request budget exceeded"
+            response = client.get(
+                current_url,
+                params=current_params,
+                headers=self._headers(),
+                timeout=timeout,
+                follow_redirects=False,
+            )
+            if response.status_code not in _REDIRECT_STATUS_CODES:
+                return response, None
+            location = response.headers.get("location")
+            if not location:
+                return None, f"HTTP {response.status_code} redirect without Location"
+            if hop >= _MAX_REDIRECTS:
+                return None, "too many redirects"
+            next_url = urljoin(str(response.url), location)
+            try:
+                same_origin = _same_origin(self.base_url, next_url)
+            except ValueError:
+                return None, "invalid redirect location"
+            if not same_origin:
+                return None, "blocked cross-origin redirect"
+            current_url, current_params = next_url, None
+        return None, "too many redirects"
+
     def _request(self, path: str, params: dict[str, Any], max_age_s: int = 3600) -> tuple[Any, dict[str, Any]]:
         if not self.api_key:
             return {"__no_key__": True}, {"from_cache": False, "fetched_at": _iso_now(), "cache_age_s": 0}
@@ -127,54 +186,44 @@ class HalalClient:
         last_error: Exception | None = None
         for attempt in range(self.retries + 1):
             if deadline is not None and deadline - time.monotonic() <= 0:
-                return {"__error__": "request budget exceeded"}, {
-                    "from_cache": False,
-                    "fetched_at": _iso_now(),
-                    "cache_age_s": 0,
-                }
+                return {"__error__": "request budget exceeded"}, self._error_meta()
             remaining = None if deadline is None else max(0.1, deadline - time.monotonic())
             timeout = self.timeout if remaining is None else min(self.timeout, remaining)
             client, should_close = self._get_client()
             try:
                 try:
-                    r = client.get(url, params=params, headers=self._headers(), timeout=timeout)
+                    r, fetch_error = self._fetch(client, url, params, timeout, deadline)
                 finally:
                     if should_close:
                         client.close()
+                if fetch_error is not None:
+                    return {"__error__": fetch_error}, self._error_meta()
+                assert r is not None
                 if r.status_code == 401:
-                    return {"__error__": "401 Unauthorized", "status_code": 401}, {
-                        "from_cache": False,
-                        "fetched_at": _iso_now(),
-                        "cache_age_s": 0,
-                    }
+                    return {"__error__": "401 Unauthorized", "status_code": 401}, self._error_meta()
                 if r.status_code == 429 or 500 <= r.status_code < 600:
                     last_error = httpx.HTTPStatusError(
                         f"HTTP {r.status_code}", request=r.request, response=r
                     )
-                    if attempt < self.retries:
-                        backoff = 0.4 * (attempt + 1)
-                        if deadline is not None and (deadline - time.monotonic()) <= backoff:
-                            break
-                        time.sleep(backoff)
+                    if self._retry_wait(attempt, deadline):
                         continue
+                    break
                 r.raise_for_status()
-                data = r.json()
+                try:
+                    data = r.json()
+                except ValueError:
+                    last_error = ValueError("Invalid JSON response")
+                    if self._retry_wait(attempt, deadline):
+                        continue
+                    break
                 meta = cache_set(key, data)
                 return data, meta
             except (httpx.TimeoutException, httpx.HTTPStatusError, httpx.TransportError) as exc:
                 last_error = exc
-                if attempt < self.retries:
-                    backoff = 0.4 * (attempt + 1)
-                    if deadline is not None and (deadline - time.monotonic()) <= backoff:
-                        break
-                    time.sleep(backoff)
+                if self._retry_wait(attempt, deadline):
                     continue
                 break
-        return {"__error__": str(last_error or "unknown error")}, {
-            "from_cache": False,
-            "fetched_at": _iso_now(),
-            "cache_age_s": 0,
-        }
+        return {"__error__": str(last_error or "unknown error")}, self._error_meta()
 
     def search(self, query: str, limit: int = 5) -> list[HalalResult]:
         data, meta = self._request("/v1/halal/search", {"q": query, "limit": limit}, max_age_s=3600)

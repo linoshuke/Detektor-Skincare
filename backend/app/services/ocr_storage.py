@@ -170,8 +170,9 @@ def maybe_cleanup_ocr_files(db: Session) -> None:
     with _CLEANUP_LOCK:
         if now - _LAST_CLEANUP < 86400:
             return
+        try:
+            cleanup_ocr_files(db)
+        except Exception:
+            logger.warning("OCR retention cleanup failed", exc_info=True)
+            return
         _LAST_CLEANUP = now
-    try:
-        cleanup_ocr_files(db)
-    except Exception:
-        logger.warning("OCR retention cleanup failed", exc_info=True)

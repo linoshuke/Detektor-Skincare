@@ -4,7 +4,7 @@ import io
 import threading
 import uuid
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,7 @@ from app.services.ocr_storage import (
 from app.services.runtime_stores import api_runtime_stores
 
 logger = logging.getLogger(__name__)
+_STALE_CHECK_ERROR = "Check evaluation timed out"
 
 # Per-process shared services. These are stateless (or thread-safe in
 # SkincareAgent's batch path) and expensive to rebuild on every request.
@@ -145,7 +146,14 @@ def _agent() -> SkincareAgent:
     )
 
 
-def create_check(db: Session, *, query: str, user_id: str | None, user_data: dict[str, Any] | None) -> Check:
+def _start_check(
+    db: Session,
+    *,
+    query: str,
+    user_id: str | None,
+    user_data: dict[str, Any] | None,
+    scan: OcrScan | None = None,
+) -> Check:
     ensure_guest_active(db, user_id)
     check = Check(
         user_id=user_id,
@@ -159,13 +167,36 @@ def create_check(db: Session, *, query: str, user_id: str | None, user_data: dic
     )
     db.add(check)
     db.flush()  # assigns check.id
+    if scan is not None:
+        claimed = db.execute(
+            update(OcrScan)
+            .where(
+                OcrScan.id == scan.id,
+                OcrScan.user_id == user_id,
+                OcrScan.check_id.is_(None),
+            )
+            .values(check_id=check.id, updated_at=utcnow())
+            .execution_options(synchronize_session=False)
+        )
+        if claimed.rowcount != 1:
+            db.rollback()
+            raise HTTPException(status_code=409, detail="OCR scan already linked to a check")
     add_event(db, check, "check_created", {"query": query, "user_data": dict(user_data or {})})
     db.commit()
     db.refresh(check)
     # End the read transaction before slow external calls; otherwise the
     # connection sits idle-in-transaction for the whole agent run.
     db.rollback()
+    return check
 
+
+def _evaluate_check(
+    db: Session,
+    check: Check,
+    *,
+    query: str,
+    user_data: dict[str, Any] | None,
+) -> Check:
     agent = _agent()
     try:
         with api_runtime_stores(db):
@@ -198,6 +229,11 @@ def create_check(db: Session, *, query: str, user_id: str | None, user_data: dic
         raise
     finally:
         agent.close()
+
+
+def create_check(db: Session, *, query: str, user_id: str | None, user_data: dict[str, Any] | None) -> Check:
+    check = _start_check(db, query=query, user_id=user_id, user_data=user_data)
+    return _evaluate_check(db, check, query=query, user_data=user_data)
 
 
 def _get_ocr_scan(db: Session, scan_id: uuid.UUID, user_id: str | None) -> OcrScan:
@@ -280,6 +316,7 @@ def create_check_from_ocr_scan(db: Session, *, scan_id: uuid.UUID, user_id: str 
     query = f"cek halal bpom kandungan expired {identity} {bpom_number}".strip()
     if not identity and not bpom_number:
         query = "cek halal bpom kandungan expired produk skincare dari foto"
+    corrected = bool(scan.corrections)
     user_data: dict[str, Any] = {"ocr_scan_id": str(scan.id), "ocr_text": scan.ocr_text}
     if fields.get("ingredients_text"):
         user_data["ingredients_text"] = fields["ingredients_text"]
@@ -287,15 +324,75 @@ def create_check_from_ocr_scan(db: Session, *, scan_id: uuid.UUID, user_id: str 
         user_data["expiry"] = fields["expiry"]
     if fields.get("pao_months"):
         user_data["pao"] = f"{fields['pao_months']}M"
-    check = create_check(db, query=query, user_id=user_id, user_data=user_data)
-    scan.check_id = check.id
-    scan.updated_at = utcnow()
-    add_event(db, check, "ocr_scan_used", {"ocr_scan_id": str(scan.id), "corrected": bool(scan.corrections)})
+    check = _start_check(
+        db, query=query, user_id=user_id, user_data=user_data, scan=scan
+    )
+    try:
+        check = _evaluate_check(db, check, query=query, user_data=user_data)
+    except Exception:
+        db.execute(
+            update(OcrScan)
+            .where(OcrScan.id == scan_id, OcrScan.check_id == check.id)
+            .values(check_id=None, updated_at=utcnow())
+            .execution_options(synchronize_session=False)
+        )
+        db.commit()
+        raise
+    add_event(db, check, "ocr_scan_used", {"ocr_scan_id": str(scan_id), "corrected": corrected})
     db.commit()
     return check
 
 
+def reap_stale_checks(db: Session, *, now: datetime | None = None) -> int:
+    timeout_s = get_settings().check_running_timeout_s
+    if timeout_s <= 0:
+        return 0
+    current = now or utcnow()
+    cutoff = current - timedelta(seconds=timeout_s)
+    stale = list(
+        db.scalars(
+            select(Check).where(Check.status == "running", Check.updated_at < cutoff)
+        ).all()
+    )
+    reaped = 0
+    for check in stale:
+        result = db.execute(
+            update(Check)
+            .where(
+                Check.id == check.id,
+                Check.status == "running",
+                Check.updated_at < cutoff,
+            )
+            .values(status="failed", error=_STALE_CHECK_ERROR, updated_at=current)
+            .execution_options(synchronize_session=False)
+        )
+        if result.rowcount != 1:
+            continue
+        check.status = "failed"
+        check.error = _STALE_CHECK_ERROR
+        check.updated_at = current
+        add_event(
+            db,
+            check,
+            "check_failed",
+            {"error": _STALE_CHECK_ERROR, "reason": "stale"},
+        )
+        if check.session_id is not None:
+            db.execute(
+                update(ChatSession)
+                .where(ChatSession.id == check.session_id)
+                .values(updated_at=current)
+            )
+        reaped += 1
+    if reaped:
+        db.commit()
+    elif stale:
+        db.rollback()
+    return reaped
+
+
 def get_check(db: Session, check_id: uuid.UUID, *, user_id: str | None = None, is_admin: bool = False) -> Check:
+    reap_stale_checks(db)
     check = db.get(Check, check_id)
     if check is None:
         raise HTTPException(status_code=404, detail="Check not found")
@@ -318,6 +415,7 @@ def list_checks(
     halal_status: str | None = None,
 ) -> tuple[list[Check], bool]:
     """Return one user's history only; unowned legacy rows are never listed."""
+    reap_stale_checks(db)
     stmt = select(Check).where(Check.user_id == user_id)
     if halal_status is not None:
         stmt = stmt.where(Check.verdict["halal"].as_string() == halal_status)

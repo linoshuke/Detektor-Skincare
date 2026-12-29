@@ -49,7 +49,7 @@ class LlmResult:
 
 
 def _should_try_next_key(result: LlmResult) -> bool:
-    if result.status in {"rate_limited", "unauthorized", "timeout", "server_error"}:
+    if result.status in {"rate_limited", "unauthorized", "timeout", "server_error", "quota_blocked"}:
         return True
     return result.status == "http_error" and (result.error or "").startswith("http_error:")
 
@@ -170,6 +170,39 @@ class GeminiClient:
             key_id=key_id,
         )
 
+    def _reserve(
+        self,
+        *,
+        model_name: str,
+        kind: str,
+        estimated_tokens: int,
+        key_id: str,
+        now_ts: float | None = None,
+    ):
+        return self.quota.reserve(
+            model=model_name,
+            kind=kind,
+            estimated_tokens=estimated_tokens,
+            now_ts=now_ts,
+            rpm=self.config.rpm,
+            tpm=self.config.tpm,
+            rpd=self.config.rpd,
+            tpd=self.config.tpd,
+            key_id=key_id,
+        )
+
+    def _denied_result(self, *, model_name: str, key_id: str, decision) -> LlmResult:
+        reason = decision.reason or "quota_blocked"
+        status = "rate_limited" if reason == "cooldown" else "quota_blocked"
+        return LlmResult(
+            ok=False,
+            status=status,
+            model=model_name,
+            error=reason,
+            retry_after_s=decision.retry_after_s,
+            key_id=key_id,
+        )
+
     def _key_candidates(
         self, *, estimated_tokens: int, now_ts: float
     ) -> tuple[list[tuple[str, str]], list[tuple[str, int | None]]]:
@@ -214,6 +247,18 @@ class GeminiClient:
         attempts = max(self.config.max_retries, 0) + 1
         last: LlmResult | None = None
         for attempt in range(attempts):
+            decision, reservation_id = self._reserve(
+                model_name=model_name,
+                kind=kind,
+                estimated_tokens=est,
+                key_id=key_id,
+            )
+            if not decision.allowed:
+                if last is not None:
+                    return last
+                return self._denied_result(
+                    model_name=model_name, key_id=key_id, decision=decision
+                )
             t0 = time.time()
             response, payload, transport_error = self._request_json(
                 "POST",
@@ -228,6 +273,7 @@ class GeminiClient:
                     model=model_name, kind=kind, status="error",
                     prompt_tokens=0, output_tokens=0, total_tokens=est,
                     latency_ms=latency_ms, key_id=key_id,
+                    reservation_id=reservation_id,
                 )
                 return LlmResult(
                     ok=False, status="timeout", model=model_name,
@@ -238,6 +284,7 @@ class GeminiClient:
                     model=model_name, kind=kind, status="error",
                     prompt_tokens=0, output_tokens=0, total_tokens=est,
                     latency_ms=latency_ms, key_id=key_id,
+                    reservation_id=reservation_id,
                 )
                 return LlmResult(
                     ok=False,
@@ -259,6 +306,7 @@ class GeminiClient:
                     model=model_name, kind=kind, status="ok",
                     prompt_tokens=prompt_tokens, output_tokens=output_tokens,
                     total_tokens=total_tokens, latency_ms=latency_ms, key_id=key_id,
+                    reservation_id=reservation_id,
                 )
                 if not text:
                     return LlmResult(
@@ -304,6 +352,7 @@ class GeminiClient:
                 model=model_name, kind=kind, status=record_status,
                 prompt_tokens=0, output_tokens=0, total_tokens=est,
                 latency_ms=latency_ms, key_id=key_id, retry_after_s=cooldown_s,
+                reservation_id=reservation_id,
             )
 
             last = LlmResult(
@@ -416,6 +465,19 @@ class GeminiClient:
 
         tried: list[LlmResult] = []
         for api_key, key_id in candidates:
+            decision, reservation_id = self._reserve(
+                model_name=model_name,
+                kind="models",
+                estimated_tokens=50,
+                key_id=key_id,
+            )
+            if not decision.allowed:
+                tried.append(
+                    self._denied_result(
+                        model_name=model_name, key_id=key_id, decision=decision
+                    )
+                )
+                continue
             t0 = time.time()
             response, payload, transport_error = self._request_json("GET", "models", api_key=api_key)
             latency_ms = int((time.time() - t0) * 1000)
@@ -423,6 +485,7 @@ class GeminiClient:
                 self.quota.record(
                     model=model_name, kind="models", status="error",
                     total_tokens=50, latency_ms=latency_ms, key_id=key_id,
+                    reservation_id=reservation_id,
                 )
                 tried.append(LlmResult(ok=False, status="timeout", error="Request timeout", latency_ms=latency_ms, key_id=key_id))
                 continue
@@ -430,6 +493,7 @@ class GeminiClient:
                 self.quota.record(
                     model=model_name, kind="models", status="error",
                     total_tokens=50, latency_ms=latency_ms, key_id=key_id,
+                    reservation_id=reservation_id,
                 )
                 tried.append(LlmResult(
                     ok=False, status="http_error",
@@ -454,7 +518,7 @@ class GeminiClient:
                 self.quota.record(
                     model=model_name, kind="models", status=record_status,
                     total_tokens=50, latency_ms=latency_ms, key_id=key_id,
-                    retry_after_s=cooldown_s,
+                    retry_after_s=cooldown_s, reservation_id=reservation_id,
                 )
                 result = LlmResult(
                     ok=False, status=status,
@@ -482,6 +546,7 @@ class GeminiClient:
             self.quota.record(
                 model=model_name, kind="models", status="ok",
                 total_tokens=50, latency_ms=latency_ms, key_id=key_id,
+                reservation_id=reservation_id,
             )
             return LlmResult(
                 ok=True, status="ok", model=model_name,

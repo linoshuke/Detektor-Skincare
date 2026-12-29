@@ -19,6 +19,8 @@ services:
         value: "2"
       - key: MAX_INFLIGHT_PER_USER
         value: "1"
+      - key: RATE_LIMIT_TRUSTED_PROXY_HOPS
+        value: "1"
       - key: GEMINI_ENABLED
         value: "1"
       - key: DATABASE_URL

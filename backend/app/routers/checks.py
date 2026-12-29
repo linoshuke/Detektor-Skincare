@@ -5,7 +5,7 @@ import logging
 import uuid
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy.orm import Session
 
@@ -16,7 +16,7 @@ from app.services import checks as checks_service
 from app.services.inflight import inflight_guard
 from app.services.ocr import OcrError, OcrServiceError
 from app.services.ocr_storage import get_upload_quota
-from app.services.rate_limit import enforce_api_limits
+from app.services.rate_limit import enforce_api_limits, resolve_client_ip
 
 router = APIRouter(prefix="/checks", tags=["checks"])
 logger = logging.getLogger(__name__)
@@ -68,12 +68,16 @@ class SelectCandidateRequest(BaseModel):
 @router.post("")
 def create_check(
     payload: CheckCreateRequest,
+    request: Request,
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
-    enforce_api_limits(db, subject=subject, scope="run")
+    client_ip = resolve_client_ip(
+        request, trusted_proxy_hops=settings.rate_limit_trusted_proxy_hops
+    )
+    enforce_api_limits(db, subject=subject, scope="run", client_ip=client_ip)
     with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         check = checks_service.create_check(
             db, query=payload.query, user_id=user.uid,
@@ -107,13 +111,17 @@ def list_checks(
 
 @router.post("/ocr-scans")
 def create_ocr_scan(
+    request: Request,
     image: UploadFile = File(...),
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
-    enforce_api_limits(db, subject=subject, scope="run")
+    client_ip = resolve_client_ip(
+        request, trusted_proxy_hops=settings.rate_limit_trusted_proxy_hops
+    )
+    enforce_api_limits(db, subject=subject, scope="run", client_ip=client_ip)
     with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         if image.content_type not in {"image/jpeg", "image/jpg", "image/png", "image/webp"}:
             raise HTTPException(status_code=415, detail="Only JPEG, PNG, and WEBP images are allowed")
@@ -157,12 +165,16 @@ def correct_ocr_scan(
 @router.post("/ocr-scans/{scan_id}/checks")
 def create_check_from_ocr_scan(
     scan_id: uuid.UUID,
+    request: Request,
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
-    enforce_api_limits(db, subject=subject, scope="run")
+    client_ip = resolve_client_ip(
+        request, trusted_proxy_hops=settings.rate_limit_trusted_proxy_hops
+    )
+    enforce_api_limits(db, subject=subject, scope="run", client_ip=client_ip)
     with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         check = checks_service.create_check_from_ocr_scan(db, scan_id=scan_id, user_id=user.uid)
         return checks_service.serialize_check(check, include_report=True)
@@ -197,12 +209,16 @@ def get_check_events(
 def select_candidate(
     check_id: uuid.UUID,
     payload: SelectCandidateRequest,
+    request: Request,
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     settings = get_settings()
     subject = f"user:{user.uid}" if user.uid else "anon"
-    enforce_api_limits(db, subject=subject, scope="run")
+    client_ip = resolve_client_ip(
+        request, trusted_proxy_hops=settings.rate_limit_trusted_proxy_hops
+    )
+    enforce_api_limits(db, subject=subject, scope="run", client_ip=client_ip)
     with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         check = checks_service.select_candidate(
             db,

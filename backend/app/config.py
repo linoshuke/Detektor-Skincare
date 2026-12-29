@@ -89,14 +89,19 @@ class Settings(BaseSettings):
     request_budget_s: float = 15.0
     max_inflight_per_user: int = 2
     max_inflight_global: int = 16
+    check_running_timeout_s: int = 600
 
     # Rate limits
     rate_limit_general_per_minute: int = 120
     rate_limit_run_per_minute: int = 6
     rate_limit_run_per_hour: int = 30
     rate_limit_run_per_day: int = 100
+    rate_limit_run_ip_per_minute: int = 30
+    rate_limit_run_ip_per_hour: int = 120
+    rate_limit_run_ip_per_day: int = 300
     rate_limit_run_global_per_minute: int = 60
     rate_limit_admin_llm_per_minute: int = 20
+    rate_limit_trusted_proxy_hops: int = 0
 
     # CORS
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

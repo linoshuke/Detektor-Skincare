@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.orm import Session
 
 from app.auth import AuthUser, get_current_user
@@ -12,7 +12,7 @@ from app.db.session import get_db
 from app.routers.checks import CheckCreateRequest
 from app.services import chats as chats_service
 from app.services.inflight import inflight_guard
-from app.services.rate_limit import enforce_api_limits
+from app.services.rate_limit import enforce_api_limits, resolve_client_ip
 
 router = APIRouter(prefix="/chats", tags=["chats"])
 
@@ -26,13 +26,17 @@ def _require_uid(user: AuthUser) -> str:
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_chat(
     payload: CheckCreateRequest,
+    request: Request,
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     uid = _require_uid(user)
     settings = get_settings()
     subject = f"user:{uid}"
-    enforce_api_limits(db, subject=subject, scope="run")
+    client_ip = resolve_client_ip(
+        request, trusted_proxy_hops=settings.rate_limit_trusted_proxy_hops
+    )
+    enforce_api_limits(db, subject=subject, scope="run", client_ip=client_ip)
     with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         session, check = chats_service.create_session_with_turn(
             db,
@@ -80,13 +84,17 @@ def get_chat(
 def post_message(
     session_id: uuid.UUID,
     payload: CheckCreateRequest,
+    request: Request,
     db: Session = Depends(get_db),
     user: AuthUser = Depends(get_current_user),
 ) -> dict[str, Any]:
     uid = _require_uid(user)
     settings = get_settings()
     subject = f"user:{uid}"
-    enforce_api_limits(db, subject=subject, scope="run")
+    client_ip = resolve_client_ip(
+        request, trusted_proxy_hops=settings.rate_limit_trusted_proxy_hops
+    )
+    enforce_api_limits(db, subject=subject, scope="run", client_ip=client_ip)
     with inflight_guard(subject, settings.max_inflight_per_user, settings.max_inflight_global):
         session = chats_service.get_session(db, session_id, user_id=uid)
         check = chats_service.create_turn(

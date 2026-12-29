@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import logging
+import threading
 import uuid
+import weakref
+from contextlib import contextmanager
 from typing import Any
 
 from fastapi import HTTPException
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.orm import Session
 
 from agent.conversation import apply_inherited_provenance, product_from_ref, product_from_report
@@ -18,6 +21,53 @@ from app.services import checks as checks_service
 from app.services.guest_claims import ensure_guest_active
 
 logger = logging.getLogger(__name__)
+_LOCK_NAMESPACE = 0x63686174
+_SESSION_LOCKS: weakref.WeakValueDictionary[uuid.UUID, threading.Lock] = weakref.WeakValueDictionary()
+_SESSION_LOCKS_GUARD = threading.Lock()
+
+
+def _local_session_lock(session_id: uuid.UUID) -> threading.Lock:
+    with _SESSION_LOCKS_GUARD:
+        lock = _SESSION_LOCKS.get(session_id)
+        if lock is None:
+            lock = threading.Lock()
+            _SESSION_LOCKS[session_id] = lock
+        return lock
+
+
+@contextmanager
+def _serialized_session_turn(db: Session, session_id: uuid.UUID):
+    local_lock = _local_session_lock(session_id)
+    local_lock.acquire()
+    lock_conn = None
+    locked = False
+    try:
+        bind = db.get_bind()
+        if bind is not None and bind.dialect.name == "postgresql":
+            lock_conn = bind.connect()
+            lock_conn.execute(
+                text("SELECT pg_advisory_lock(:namespace, hashtext(:session_id))"),
+                {"namespace": _LOCK_NAMESPACE, "session_id": str(session_id)},
+            )
+            lock_conn.commit()
+            locked = True
+        yield
+    finally:
+        try:
+            if lock_conn is not None and locked:
+                try:
+                    lock_conn.execute(
+                        text("SELECT pg_advisory_unlock(:namespace, hashtext(:session_id))"),
+                        {"namespace": _LOCK_NAMESPACE, "session_id": str(session_id)},
+                    )
+                    lock_conn.commit()
+                except Exception:
+                    lock_conn.invalidate()
+                    raise
+        finally:
+            if lock_conn is not None:
+                lock_conn.close()
+            local_lock.release()
 
 
 def _title_from_query(query: str) -> str:
@@ -303,20 +353,21 @@ def create_turn(
     user_data: dict[str, Any] | None = None,
 ) -> Check:
     """Append one check (turn) to an existing chat session and run the agent."""
-    ensure_guest_active(db, user_id)
-    check, context_product, context_check_id, pending_compare = _start_turn(
-        db, session_id=session_id, user_id=user_id, query=query, user_data=user_data
-    )
-    db.commit()
-    db.rollback()
-    _run_turn_agent(
-        db,
-        check,
-        context_product=context_product,
-        context_check_id=context_check_id,
-        user_data=user_data,
-        pending_compare=pending_compare,
-    )
+    with _serialized_session_turn(db, session_id):
+        ensure_guest_active(db, user_id)
+        check, context_product, context_check_id, pending_compare = _start_turn(
+            db, session_id=session_id, user_id=user_id, query=query, user_data=user_data
+        )
+        db.commit()
+        db.rollback()
+        _run_turn_agent(
+            db,
+            check,
+            context_product=context_product,
+            context_check_id=context_check_id,
+            user_data=user_data,
+            pending_compare=pending_compare,
+        )
     return check
 
 
