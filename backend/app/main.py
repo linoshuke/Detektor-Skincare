@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,13 +13,22 @@ from app.errors import (
     install_error_handlers,
 )
 from app.routers import admin, auth, chats, checks, health
+from app.services.check_reaper import run_check_reaper
 from app.services.checks import close_shared_services
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    yield
-    close_shared_services()
+    interval_s = get_settings().check_reaper_interval_s
+    task = asyncio.create_task(run_check_reaper(interval_s)) if interval_s > 0 else None
+    try:
+        yield
+    finally:
+        if task is not None:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+        close_shared_services()
 
 
 def create_app() -> FastAPI:

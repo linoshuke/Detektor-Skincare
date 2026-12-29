@@ -392,7 +392,6 @@ def reap_stale_checks(db: Session, *, now: datetime | None = None) -> int:
 
 
 def get_check(db: Session, check_id: uuid.UUID, *, user_id: str | None = None, is_admin: bool = False) -> Check:
-    reap_stale_checks(db)
     check = db.get(Check, check_id)
     if check is None:
         raise HTTPException(status_code=404, detail="Check not found")
@@ -415,7 +414,6 @@ def list_checks(
     halal_status: str | None = None,
 ) -> tuple[list[Check], bool]:
     """Return one user's history only; unowned legacy rows are never listed."""
-    reap_stale_checks(db)
     stmt = select(Check).where(Check.user_id == user_id)
     if halal_status is not None:
         stmt = stmt.where(Check.verdict["halal"].as_string() == halal_status)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import os
 import threading
 import time
@@ -26,10 +27,12 @@ from agent.schemas import AgentReport, Product
 from app.auth import AuthUser, get_current_user
 from app.config import get_settings
 from app.db.base import Base
+from app.db import session as db_session
 from app.db.models import ChatSession, Check, OcrScan
 from app.db.session import get_db
 from app.main import create_app
 from app.services import chats as chats_service
+from app.services import check_reaper
 from app.services import checks as checks_service
 from app.services import ocr_storage, rate_limit
 from app.services.rate_limit import enforce_api_limits, resolve_client_ip
@@ -880,7 +883,7 @@ def test_stale_running_checks_are_reaped_and_fresh_checks_are_not(monkeypatch):
         assert len(checks_service.list_events(db, stale_id)) == 1
 
 
-def test_get_check_and_list_checks_reap_stale_running_checks(monkeypatch):
+def test_get_check_and_list_checks_do_not_reap_stale_running_checks(monkeypatch):
     monkeypatch.setenv("CHECK_RUNNING_TIMEOUT_S", "600")
     SessionLocal = _memory_session_factory()
     now = datetime.now(timezone.utc)
@@ -904,14 +907,72 @@ def test_get_check_and_list_checks_reap_stale_running_checks(monkeypatch):
     get_id = create_stale("via-get")
     with SessionLocal() as db:
         check = checks_service.get_check(db, get_id, user_id="u1")
-        assert check.status == "failed"
-        assert check.error == "Check evaluation timed out"
+        assert check.status == "running"
 
     list_id = create_stale("via-list")
     with SessionLocal() as db:
         items, _has_more = checks_service.list_checks(db, user_id="u1", limit=10, offset=0)
         items_by_id = {item.id: item for item in items}
         assert set(items_by_id) == {get_id, list_id}
-        assert items_by_id[get_id].status == "failed"
-        assert items_by_id[list_id].status == "failed"
-        assert items_by_id[list_id].error == "Check evaluation timed out"
+        assert items_by_id[get_id].status == "running"
+        assert items_by_id[list_id].status == "running"
+        assert checks_service.list_events(db, get_id) == []
+
+
+async def _inline_to_thread(func, *args):
+    return func(*args)
+
+
+def test_check_reaper_runs_only_while_db_is_recently_active(monkeypatch):
+    calls: list[float] = []
+    monkeypatch.setattr(check_reaper, "reap_once", lambda: calls.append(time.monotonic()) or 0)
+    monkeypatch.setattr(check_reaper.asyncio, "to_thread", _inline_to_thread)
+    monkeypatch.setattr(db_session, "_last_activity", None)
+
+    async def scenario() -> None:
+        task = asyncio.create_task(check_reaper.run_check_reaper(0.01))
+        try:
+            await asyncio.sleep(0.05)
+            assert calls == []
+            db_session.mark_db_activity()
+            await asyncio.sleep(0.05)
+            assert len(calls) >= 1
+            monkeypatch.setattr(db_session, "_last_activity", time.monotonic() - 1000)
+            await asyncio.sleep(0.02)
+            before = len(calls)
+            await asyncio.sleep(0.05)
+            assert len(calls) == before
+        finally:
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+
+    asyncio.run(scenario())
+
+
+def test_check_reaper_survives_failures(monkeypatch):
+    attempts: list[int] = []
+
+    def flaky() -> int:
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise RuntimeError("db down")
+        return 0
+
+    monkeypatch.setattr(check_reaper, "reap_once", flaky)
+    monkeypatch.setattr(check_reaper.asyncio, "to_thread", _inline_to_thread)
+    monkeypatch.setattr(db_session, "_last_activity", None)
+
+    async def scenario() -> None:
+        db_session.mark_db_activity()
+        task = asyncio.create_task(check_reaper.run_check_reaper(0.01))
+        try:
+            await asyncio.sleep(0.06)
+            assert len(attempts) >= 2
+            assert not task.done()
+        finally:
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+
+    asyncio.run(scenario())

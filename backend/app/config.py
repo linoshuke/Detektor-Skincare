@@ -90,6 +90,7 @@ class Settings(BaseSettings):
     max_inflight_per_user: int = 2
     max_inflight_global: int = 16
     check_running_timeout_s: int = 600
+    check_reaper_interval_s: int = 60
 
     # Rate limits
     rate_limit_general_per_minute: int = 120

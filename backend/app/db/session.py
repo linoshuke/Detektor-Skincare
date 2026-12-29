@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import time
 from collections.abc import Generator
 
 from sqlalchemy import create_engine
@@ -9,6 +10,20 @@ from app.config import get_settings
 
 _engines: dict[str, object] = {}
 _sessionmakers: dict[str, sessionmaker] = {}
+# Neon Free scales to zero after ~5 minutes idle; skip background DB work past that.
+_IDLE_WINDOW_S = 300.0
+_last_activity: float | None = None
+
+
+def mark_db_activity() -> None:
+    global _last_activity
+    _last_activity = time.monotonic()
+
+
+def db_active_recently(now: float | None = None) -> bool:
+    if _last_activity is None:
+        return False
+    return (time.monotonic() if now is None else now) - _last_activity <= _IDLE_WINDOW_S
 
 
 def get_engine(database_url: str | None = None):
@@ -41,6 +56,7 @@ def get_sessionmaker(database_url: str | None = None) -> sessionmaker:
 
 
 def get_db() -> Generator[Session, None, None]:
+    mark_db_activity()
     session_local = get_sessionmaker()
     db = session_local()
     try:
