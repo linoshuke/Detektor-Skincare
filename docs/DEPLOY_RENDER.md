@@ -42,11 +42,12 @@ startup paralel dapat menyebabkan race.
    | `CORS_ORIGINS` | `https://<domain-frontend>` tanpa trailing slash |
    | `HALAL_API_KEY` | key API Halal |
    | `USER_AGENT` | `DetektorSkincare/0.1 (contact: <email-atau-url>)` |
-   | `GEMINI_API_KEY` | hanya bila Gemini diaktifkan |
+   | `GEMINI_API_KEY` | wajib; Blueprint menyetel `GEMINI_ENABLED=1` untuk narasi jawaban |
    | `GEMINI_API_KEY2`, `GEMINI_API_KEY3` | opsional, key cadangan untuk rotasi saat `429`/`401`; hanya menambah kuota bila beda project |
 
 Jangan isi `FIREBASE_AUTH_EMULATOR_HOST`. `AUTH_REQUIRED=true`,
-`ALLOW_DEV_AUTH=false`, dan `ENVIRONMENT=production` sudah diatur Blueprint.
+`ALLOW_DEV_AUTH=false`, `ENVIRONMENT=production`, dan `GEMINI_ENABLED=1` sudah
+diatur Blueprint.
 Jangan pernah commit `.env`, Neon URL, API key, atau Firebase service-account
 JSON.
 
@@ -75,13 +76,19 @@ tanpa koneksi database sehingga Neon tetap dapat scale-to-zero. Maksimum 31 ×
 
 ## 5. Smoke test
 
+Jalankan checklist lengkap di `docs/PREDEPLOY_CHECKLIST.md`. Ringkasnya, dari
+`backend`:
+
 ```powershell
-Invoke-WebRequest https://<service>.onrender.com/healthz
-Invoke-WebRequest https://<service>.onrender.com/readyz
+uv run python scripts/predeploy_check.py
+uv run python scripts/smoke_backend.py --base-url https://<service>.onrender.com --origin https://<domain-frontend> --timeout 60
 ```
 
-Kemudian uji Firebase login, guest claim, upload OCR, check, chat, rate limit,
-dan preflight CORS dari frontend. Produksi sengaja tidak menyediakan `/docs`.
+Smoke memeriksa `/healthz`, `/readyz`, `/docs` 404, format error, header
+keamanan, CORS, dan auth 401. Set `SMOKE_BEARER_TOKEN` berisi ID token akun
+tes untuk cek read-only `/me`, chat, check, dan kuota OCR. Kemudian uji manual
+Firebase login, guest claim, upload OCR, check, chat, rate limit, dan Gemini
+(ping + fallback). Produksi sengaja tidak menyediakan `/docs`.
 
 ## Operasional
 

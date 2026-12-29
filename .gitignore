@@ -17,3 +17,6 @@ backend/models/metrics.json
 apps/*/node_modules/
 apps/*/dist/
 frontend/
+.neon
+node_modules/
+.env.local

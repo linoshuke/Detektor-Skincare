@@ -4,7 +4,9 @@ Modul ini menambahkan konfigurasi + client + quota guard untuk Gemini API.
 **Pipeline inti detektor skincare tetap tanpa LLM**: planner, verdict, evidence,
 dan eval deterministik. Saat `GEMINI_ENABLED=1`, Gemini dipakai untuk menulis
 `reply` narasi chat dari JSON report (`agent/narrative.py`, kind `narrative`),
-dengan fallback template bila gagal. Default: `GEMINI_ENABLED=0`.
+dengan fallback template bila gagal. Default aplikasi: `GEMINI_ENABLED=0`.
+Deployment Render repo ini menyetel `GEMINI_ENABLED=1` lewat `render.yaml`,
+jadi produksi memakai Gemini bila `GEMINI_API_KEY` diisi di Dashboard.
 
 ## Cara pakai
 

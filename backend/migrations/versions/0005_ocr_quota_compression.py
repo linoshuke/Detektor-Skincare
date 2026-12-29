@@ -1,6 +1,6 @@
 """add OCR upload quota index and compression metadata
 
-Revision ID: 0005_add_ocr_quota_and_compression
+Revision ID: 0005_ocr_quota_compression
 Revises: 0004_add_claimed_guest_uids
 """
 from __future__ import annotations
@@ -8,7 +8,7 @@ from __future__ import annotations
 from alembic import op
 import sqlalchemy as sa
 
-revision = "0005_add_ocr_quota_and_compression"
+revision = "0005_ocr_quota_compression"
 down_revision = "0004_add_claimed_guest_uids"
 branch_labels = None
 depends_on = None

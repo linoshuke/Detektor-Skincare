@@ -1,7 +1,7 @@
 """add llm call key id and retry after for key rotation
 
 Revision ID: 0006_add_llm_call_key_id
-Revises: 0005_add_ocr_quota_and_compression
+Revises: 0005_ocr_quota_compression
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from alembic import op
 import sqlalchemy as sa
 
 revision = "0006_add_llm_call_key_id"
-down_revision = "0005_add_ocr_quota_and_compression"
+down_revision = "0005_ocr_quota_compression"
 branch_labels = None
 depends_on = None
 
