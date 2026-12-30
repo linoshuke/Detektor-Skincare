@@ -170,6 +170,20 @@
           "position": 1
         }
       ]
+    },
+    "brand": {
+      "$type": "gradient",
+      "$description": "03_DESIGN_SPEC.md §2.3; fungsi final menunggu inspeksi node-id=24-8.",
+      "$value": [
+        {
+          "color": "#0F766E",
+          "position": 0
+        },
+        {
+          "color": "#14B8A6",
+          "position": 1
+        }
+      ]
     }
   },
   "font": {

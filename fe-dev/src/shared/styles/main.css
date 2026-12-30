@@ -1,0 +1,10 @@
+/*
+ * main.css — entry gaya utama (Fase 1).
+ * Urutan: Tailwind + animasi shadcn, token, tipografi, base.
+ * Diimpor oleh src/main.ts.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './tokens.css';
+@import './typography.css';
+@import './base.css';

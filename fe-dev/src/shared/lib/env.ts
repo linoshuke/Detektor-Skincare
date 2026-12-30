@@ -23,8 +23,10 @@ const GAP_FEATURES: readonly GapFeature[] = [
 
 export const MOCK_BADGE_TEXT = 'MOCK · CR-024'
 
+// Menangkap placeholder penuh (`<FIREBASE_PROJECT_ID>`) maupun yang tertanam
+// di dalam nilai (`<FIREBASE_PROJECT_ID>.firebaseapp.com` dari .env.example).
 const isPlaceholder = (value: string | undefined): boolean =>
-  !value || /^<.*>$/.test(value.trim())
+  !value || /<[^>]+>/.test(value.trim())
 
 function assertSafeForProduction(enabled: boolean, label: string): void {
   if (import.meta.env.PROD && enabled) {

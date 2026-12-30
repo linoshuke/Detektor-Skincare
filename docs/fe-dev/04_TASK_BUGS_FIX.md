@@ -133,7 +133,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 
 | Fase | Judul | Status |
 |---|---|---|
-| 1 | Fondasi, tokens, struktur | Not Started |
+| 1 | Fondasi, tokens, struktur | Done (LOG-008 s.d. LOG-019, 2026-12-30 22:04 WIB) |
 | 2 | Auth, role, screen size | Not Started |
 | 3 | Shared components | Not Started |
 | 4 | Sesi User | Not Started |
@@ -168,7 +168,7 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 
 | ID | Feature | Fase | Status | Tanggal selesai |
 |---|---|---|:-:|---|
-| F-01 | Fondasi, token, struktur `fe-dev` | 1 | ⬜ | |
+| F-01 | Fondasi, token, struktur `fe-dev` | 1 | ✅ | 2026-12-30 |
 | F-02 | Auth tunggal dan guard role | 2 | ⬜ | |
 | F-03 | Aturan screen size | 2 | ⬜ | |
 | F-04 | Shared components | 3 | ⬜ | |
@@ -199,7 +199,7 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | A-06 | Laporan sistem | 5e | ⛔ | gap CR-024; mock sementara CR-027 |
 | R-01 | Review visual, edge cases, finalisasi | 6 | ⬜ | |
 
-**Progres:** 0 / 20 aktif selesai · 10 gap ⛔ (CR-024 / desain) *(perbarui setiap ada feature yang ✅)*
+**Progres:** 1 / 20 aktif selesai · 10 gap ⛔ (CR-024 / desain) *(perbarui setiap ada feature yang ✅)*
 
 ---
 
@@ -215,15 +215,15 @@ fe-dev/src/
   admin/      # layouts, pages, components, services
 ```
 
-- [ ] Inisialisasi atau rapikan proyek Vite di `fe-dev`
-- [ ] Sinkronkan `../../fe-dev/src/style/design-tokens.json` ke `src/shared/styles/tokens.css` (cocokan dengan `03`, catat selisih di `05_BACKLOGS.md`)
-- [ ] Tailwind + `tokens.css` sesuai `03` bagian 6 dan JSON
-- [ ] Muat hanya Merriweather Sans dan Inter; token tipografi `03` bagian 3
-- [ ] Pasang `vue-router`, `pinia`, `firebase`, ESLint, `vue-sonner`, shadcn-vue; path alias; breakpoint `tablet` dan `desktop`
-- [ ] Verifikasi `src/vite-env.d.ts` + `src/shared/lib/env.ts` (guard `VITE_AUTH_MODE=dev` & `VITE_USE_MOCK_DATA=true` di produksi; placeholder Firebase ditolak)
-- [ ] Siapkan `src/shared/services/api.ts` (fetch Bearer token + error envelope) dan kerangka `src/shared/services/mock/` (hanya gap CR-027)
-- [ ] Tampilkan `environmentNotice` bila mode `DEV AUTH` / `DEMO`
-- [ ] Aturan lint: `user` dan `admin` tidak saling impor; `shared` tidak mengimpor keduanya
+- [x] Inisialisasi atau rapikan proyek Vite di `fe-dev`
+- [x] Sinkronkan `../../fe-dev/src/style/design-tokens.json` ke `src/shared/styles/tokens.css` (cocokan dengan `03`, catat selisih di `05_BACKLOGS.md`)
+- [x] Tailwind + `tokens.css` sesuai `03` bagian 6 dan JSON
+- [x] Muat hanya Merriweather Sans dan Inter; token tipografi `03` bagian 3
+- [x] Pasang `vue-router`, `pinia`, `firebase`, ESLint, `vue-sonner`, shadcn-vue; path alias; breakpoint `tablet` dan `desktop`
+- [x] Verifikasi `src/vite-env.d.ts` + `src/shared/lib/env.ts` (guard `VITE_AUTH_MODE=dev` & `VITE_USE_MOCK_DATA=true` di produksi; placeholder Firebase ditolak)
+- [x] Siapkan `src/shared/services/api.ts` (fetch Bearer token + error envelope) dan kerangka `src/shared/services/mock/` (hanya gap CR-027)
+- [x] Tampilkan `environmentNotice` bila mode `DEV AUTH` / `DEMO`
+- [x] Aturan lint: `user` dan `admin` tidak saling impor; `shared` tidak mengimpor keduanya
 
 **Done criteria:** dev server dan build sukses; halaman contoh menampilkan warna dan font token; env tervalidasi (nilai asli/emulator, bukan placeholder); lint batas modul gagal jika dilanggar; tidak ada hex baru di komponen; entri `START`/`CHANGE`/`DONE` + timestamp & acuan style tercatat di `05_BACKLOGS.md`.
 
