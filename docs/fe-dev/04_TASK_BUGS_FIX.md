@@ -134,7 +134,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 | Fase | Judul | Status |
 |---|---|---|
 | 1 | Fondasi, tokens, struktur | Done (LOG-008 s.d. LOG-019, 2026-12-30 22:04 WIB) |
-| 2 | Auth, role, screen size | Not Started |
+| 2 | Auth, role, screen size | Needs Review (LOG-020–029; kode + 41 tes selesai, switch Firebase/CR-028 & verifikasi live/device menunggu env) |
 | 3 | Shared components | Not Started |
 | 4 | Sesi User | Not Started |
 | 5 | Sesi Admin | Not Started |
@@ -169,8 +169,8 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | ID | Feature | Fase | Status | Tanggal selesai |
 |---|---|---|:-:|---|
 | F-01 | Fondasi, token, struktur `fe-dev` | 1 | ✅ | 2026-12-30 |
-| F-02 | Auth tunggal dan guard role | 2 | ⬜ | |
-| F-03 | Aturan screen size | 2 | ⬜ | |
+| F-02 | Auth tunggal dan guard role | 2 | 🟡 | Needs Review — kode+tes selesai; switch `dev→firebase`, tutup CR-028, dan `/me` live menunggu Firebase env + Postgres (LOG-029) |
+| F-03 | Aturan screen size | 2 | 🟡 | Needs Review — aturan 744 + sisi pendek, MobileBlocked, dan tes unit/komponen selesai; uji perangkat nyata & frame menyusul Fase 6 (LOG-029) |
 | F-04 | Shared components | 3 | ⬜ | |
 | F-05 | Flag bahan dan badge status (shared) | 3 | ⬜ | |
 | U-16 | Komponen percakapan | 4d | ⬜ | |
@@ -235,13 +235,13 @@ fe-dev/src/
 
 **Scope file:** `src/shared/auth/`, `src/shared/composables/useScreenClass.ts`, `src/shared/stores/auth.ts`, `src/app/router*`, `src/admin/components/MobileBlockedScreen.vue`.
 
-- [ ] Satu `AuthService` (Firebase JS SDK) dan store Pinia `useAuthStore`: guest Anonymous, Google, email+sandi+verifikasi, logout; role dari `GET /api/v1/me`; pasang provider via `setTokenProvider`, ganti `VITE_AUTH_MODE=dev` → `firebase`, tutup CR-028
-- [ ] Role berasal dari respons sesi
-- [ ] Guard Vue Router (`beforeEach`) berurutan: sesi → role → screen size
-- [ ] Rute admin di-lazy load; `/forbidden`
-- [ ] Guard layar admin sesuai `01` bagian 5
-- [ ] Idle timeout admin 30 menit; sinkron logout antar-tab
-- [ ] Tes unit guard
+- [ ] Satu `AuthService` (Firebase JS SDK) dan store Pinia `useAuthStore`: guest Anonymous, Google, email+sandi+verifikasi, logout; role dari `GET /api/v1/me`; pasang provider via `setTokenProvider`, ganti `VITE_AUTH_MODE=dev` → `firebase`, tutup CR-028 — 🟡 **SEBAGIAN (LOG-022/024/029):** `FirebaseAuthService` (dua app guest, Google, email+verifikasi, guest anon, logout, reset password), `DevAuthService`, store, dan `setTokenProvider` selesai & teruji; **switch env ke `firebase` + penutupan CR-028 menunggu kredensial Firebase/Emulator + DB**, sehingga kotak ini belum dicentang.
+- [x] Role berasal dari respons sesi (`GET /api/v1/me` → `is_admin`/`is_guest`; tidak ada klaim role di klien) — teruji dengan `/me` di-mock (`auth.spec.ts`, `guards-router.spec.ts`); verifikasi live menunggu Postgres.
+- [x] Guard Vue Router (`beforeEach`) berurutan: sesi → role → screen size (`src/app/router/guards.ts`; 10 tes guard + 5 integrasi router).
+- [x] Rute admin di-lazy load (`AdminLayout` + `AdminDashboardPlaceholderPage` dynamic import; chunk terpisah); `/forbidden` tersedia.
+- [x] Guard layar admin sesuai `01` bagian 5 (`useScreenClass.evaluateAdminScreen`: viewport ≥744 DAN sisi pendek layar ≥744; `MobileBlockedScreen` + `AdminLayout` tidak me-mount child admin saat diblokir) — teruji unit + komponen; uji perangkat nyata/frame 390/834/1440 menyusul Fase 6.
+- [x] Idle timeout admin 30 menit (`useIdleTimeout` + `AdminLayout`); sinkron logout antar-tab (`crossTab` storage event + wiring `App.vue`).
+- [x] Tes unit guard — **41 tes / 8 file** lulus (`vitest` + `@vue/test-utils` + `happy-dom`); `npm run build` & `npm run lint` hijau.
 
 **Done criteria:** user tidak bisa melihat konten admin; admin di ponsel (portrait dan landscape) terblokir tanpa request data admin; admin di 744px+ pada iPad/desktop lolos; refresh tidak menimbulkan kilasan halaman salah.
 

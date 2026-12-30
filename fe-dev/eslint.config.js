@@ -70,6 +70,17 @@ export default tseslint.config(
         ...globals.browser,
       },
     },
+    rules: {
+      // Selaraskan dengan tsc: parameter/variabel berawalan `_` disengaja tidak dipakai.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+        },
+      ],
+    },
   },
 
   // Parser TypeScript di dalam <script setup> Vue.
@@ -114,6 +125,14 @@ export default tseslint.config(
       globals: {
         ...globals.node,
       },
+    },
+  },
+
+  // File tes: izinkan `any` untuk mock/stub; global browser tetap berlaku.
+  {
+    files: ['**/*.spec.ts', '**/*.test.ts'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
     },
   },
 )
