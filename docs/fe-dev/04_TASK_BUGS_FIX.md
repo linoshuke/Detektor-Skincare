@@ -136,7 +136,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 | 1 | Fondasi, tokens, struktur | Done (LOG-008 s.d. LOG-019, 2026-12-30 22:04 WIB) |
 | 2 | Auth, role, screen size | Needs Review (LOG-020–032; kode + 41 tes selesai; verifikasi API live dua mode auth + Postgres 18 & Auth Emulator sudah jalan; tersisa uji browser/device, alur login UI Fase 4a/5a, dan switch default `.env.local` untuk menutup CR-028) |
 | 3 | Shared components | Needs Review (LOG-033–035; 64 tes + lint + build + SSR pratinjau hijau; tinjauan visual/keyboard browser & frame 390/834/1440 menyusul Fase 6) |
-| 4 | Sesi User | Not Started |
+| 4 | Sesi User | In Progress — 4a selesai (LOG-036–038); 4b–4e menyusul |
 | 5 | Sesi Admin | Not Started |
 | 6 | Review dan finalisasi | Not Started |
 
@@ -177,8 +177,8 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | U-15 | Permintaan produk (Note) | 4d | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-07 | Antrean permintaan produk | 5f | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-08 | Flag bahan oleh admin | 5g | ⛔ | gap CR-024; mock sementara CR-027 |
-| U-01 | Opener dan consent | 4a | ⬜ | |
-| U-02 | Login Google, guest, logout | 4a | ⬜ | |
+| U-01 | Opener dan consent | 4a | 🟡 | Opener + ConsentCard/Dialog + C3 turunan + penyimpanan versi teks selesai; 14 tes consent + SSR render; tinjauan visual/keyboard browser vs mobile-user-opener.png tertunda (LOG-037/038) |
+| U-02 | Login Google, guest, logout | 4a | 🟡 | Tombol Google/guest ter-wire ke `useAuthStore` (adapter Firebase + Dev Jalur A); logout & menu akun menyusul 4b; verifikasi Firebase asli/emulator menunggu env (CR-028) |
 | U-14 | Sinkronisasi riwayat guest ke akun Google (`/auth/guest/claim`) | 4b | ⬜ | |
 | U-09 | Sidebar dan riwayat chat | 4b | ⬜ | |
 | U-03 | Beranda chat | 4c | ⬜ | |
@@ -271,9 +271,9 @@ fe-dev/src/
 
 **Scope file:** `src/user/**`, registrasi rute user. Perubahan di `shared/` harus dicatat di backlog.
 
-- [ ] **4a** Opener, consent, login/guest via Firebase (U-01, U-02)
-  - [ ] C3 turunan dari C1 dan C2; tes keempat kombinasi; consent disimpan lokal + versi teks
-  - [ ] Tombol masuk nonaktif sampai consent lengkap
+- [x] **4a** Opener, consent, login/guest via Firebase (U-01, U-02)
+  - [x] C3 turunan dari C1 dan C2; tes keempat kombinasi; consent disimpan lokal + versi teks
+  - [x] Tombol masuk nonaktif sampai consent lengkap
 - [ ] **4b-sync** Klaim riwayat guest via `POST /api/v1/auth/guest/claim`: `guest_account_deleted`, `401 claimed`, retry (U-14)
 - [ ] **4b** Layout responsif: header, drawer (mobile), rail (tablet), sidebar (desktop), menu akun (U-09)
 - [ ] **4c** Beranda, composer, sheet lampiran (U-03, U-04)

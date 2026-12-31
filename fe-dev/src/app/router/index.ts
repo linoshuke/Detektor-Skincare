@@ -35,15 +35,12 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/welcome',
     name: ROUTE_NAMES.welcome,
-    component: PlaceholderPage,
+    component: () => import('@/user/pages/OpenerPage.vue'),
     meta: {
       public: true,
       guestOnly: true,
       area: 'user',
       title: 'Welcome',
-      placeholderTitle: 'AReal · Opener & Consent (Fase 4a)',
-      placeholderBody:
-        'Halaman opener, consent bertingkat, login Google/email dan guest dibangun pada Fase 4a. Guard sesi Fase 2 sudah aktif.',
     },
   },
   {
