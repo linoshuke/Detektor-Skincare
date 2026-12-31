@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
-import { Toaster } from 'vue-sonner'
 import EnvironmentNotice from '@/shared/components/EnvironmentNotice.vue'
 import BootScreen from '@/app/components/BootScreen.vue'
+import { Sonner } from '@/shared/ui/sonner'
 import { useAuthStore } from '@/shared/stores/auth'
 import { onRemoteLogout } from '@/shared/auth/crossTab'
 
@@ -42,6 +42,6 @@ onBeforeUnmount(() => {
   <BootScreen v-if="auth.initializing" />
   <RouterView v-else />
 
-  <!-- Toast global; styling final mengikuti token pada Fase 3. -->
-  <Toaster position="top-center" />
+  <!-- Toast global bertoken (Fase 3). -->
+  <Sonner position="top-center" />
 </template>

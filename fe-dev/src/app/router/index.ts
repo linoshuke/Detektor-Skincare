@@ -19,6 +19,17 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/app/pages/FoundationPreviewPage.vue'),
     meta: { public: true, title: 'Foundation tokens' },
   },
+  // Pratinjau komponen Fase 3 — hanya terdaftar pada build/dev mode development.
+  ...(import.meta.env.DEV
+    ? ([
+        {
+          path: '/dev/components',
+          name: 'component-preview',
+          component: () => import('@/app/pages/ComponentPreviewPage.vue'),
+          meta: { public: true, title: 'Component Preview', devOnly: true },
+        },
+      ] as RouteRecordRaw[])
+    : []),
 
   // ---- User / publik -------------------------------------------------------
   {

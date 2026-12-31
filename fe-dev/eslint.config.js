@@ -135,4 +135,15 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'off',
     },
   },
+
+  // Design system (Fase 3): nama satu kata sesuai 03 §8 (Button, Input,
+  // Avatar, Skeleton, Sonner, ...) dan props opsional tanpa default pada
+  // primitif yang meneruskan atribut native adalah disengaja.
+  {
+    files: ['src/shared/ui/**/*.vue', 'src/shared/components/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off',
+      'vue/require-default-prop': 'off',
+    },
+  },
 )

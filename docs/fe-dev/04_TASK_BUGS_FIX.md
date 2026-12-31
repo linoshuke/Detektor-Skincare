@@ -135,7 +135,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 |---|---|---|
 | 1 | Fondasi, tokens, struktur | Done (LOG-008 s.d. LOG-019, 2026-12-30 22:04 WIB) |
 | 2 | Auth, role, screen size | Needs Review (LOG-020–032; kode + 41 tes selesai; verifikasi API live dua mode auth + Postgres 18 & Auth Emulator sudah jalan; tersisa uji browser/device, alur login UI Fase 4a/5a, dan switch default `.env.local` untuk menutup CR-028) |
-| 3 | Shared components | Not Started |
+| 3 | Shared components | Needs Review (LOG-033–035; 64 tes + lint + build + SSR pratinjau hijau; tinjauan visual/keyboard browser & frame 390/834/1440 menyusul Fase 6) |
 | 4 | Sesi User | Not Started |
 | 5 | Sesi Admin | Not Started |
 | 6 | Review dan finalisasi | Not Started |
@@ -171,8 +171,8 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | F-01 | Fondasi, token, struktur `fe-dev` | 1 | ✅ | 2026-12-30 |
 | F-02 | Auth tunggal dan guard role | 2 | 🟡 | Needs Review — kode+41 tes selesai; `/me` live terverifikasi (dev-token & token Auth Emulator) di SQLite lalu Postgres 18 (LOG-030–032); tersisa switch default `.env.local` ke mode emulator/Firebase + uji alur login di browser (UI Fase 4a/5a) sebelum CR-028 ditutup |
 | F-03 | Aturan screen size | 2 | 🟡 | Needs Review — aturan 744 + sisi pendek, MobileBlocked, dan tes unit/komponen selesai; uji perangkat nyata & frame menyusul Fase 6 (LOG-029) |
-| F-04 | Shared components | 3 | ⬜ | |
-| F-05 | Flag bahan dan badge status (shared) | 3 | ⬜ | |
+| F-04 | Shared components | 3 | 🟡 | Implementasi + pratinjau `/dev/components` + smoke test selesai; review visual/keyboard browser tertunda (Fase 6) — LOG-034/035 |
+| F-05 | Flag bahan dan badge status (shared) | 3 | 🟡 | Katalog 6 flag + 14 family + severity turunan & StatusBadge 6/4 enum selesai + 23 tes; konfirmasi visual & diskresi cert_expired (01 vs 03) tertunda — LOG-034/035 |
 | U-16 | Komponen percakapan | 4d | ⬜ | |
 | U-15 | Permintaan produk (Note) | 4d | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-07 | Antrean permintaan produk | 5f | ⛔ | gap CR-024; mock sementara CR-027 |
@@ -253,13 +253,13 @@ fe-dev/src/
 
 **Scope file:** `src/shared/components/`, `src/shared/ui/`, `src/shared/types/`.
 
-- [ ] Button, IconButton, Input, Textarea, Checkbox
-- [ ] Dialog, Sheet, Toast
-- [ ] BrandLogo, Avatar, StatusBadge (Halal, BPOM)
-- [ ] `FlagChip` + katalog string flag backend (`01` 6.4, CR-022) dengan severity turunan UI di `shared/types` (F-05)
-- [ ] EmptyState, ErrorState, Skeleton
-- [ ] Varian bentuk kontrol lewat `data-area`
-- [ ] Halaman pratinjau komponen (khusus dev)
+- [x] Button, IconButton, Input, Textarea, Checkbox
+- [x] Dialog, Sheet, Toast
+- [x] BrandLogo, Avatar, StatusBadge (Halal, BPOM)
+- [x] `FlagChip` + katalog string flag backend (`01` 6.4, CR-022) dengan severity turunan UI di `shared/types` (F-05)
+- [x] EmptyState, ErrorState, Skeleton
+- [x] Varian bentuk kontrol lewat `data-area`
+- [x] Halaman pratinjau komponen (khusus dev) — `/dev/components`, rute dev-only (tidak masuk build produksi)
 
 **Done criteria:** semua varian dan state tampil di pratinjau; bisa dipakai dengan keyboard; tidak ada logika role; sesuai matriks `03` bagian 8.
 
