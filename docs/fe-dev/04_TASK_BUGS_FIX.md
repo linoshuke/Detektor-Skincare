@@ -137,7 +137,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 | 2 | Auth, role, screen size | Needs Review (LOG-020–032; kode + 41 tes selesai; verifikasi API live dua mode auth + Postgres 18 & Auth Emulator sudah jalan; tersisa uji browser/device, alur login UI Fase 4a/5a, dan switch default `.env.local` untuk menutup CR-028) |
 | 3 | Shared components | Needs Review (LOG-033–035; 64 tes + lint + build + SSR pratinjau hijau; tinjauan visual/keyboard browser & frame 390/834/1440 menyusul Fase 6) |
 | 4 | Sesi User | In Progress — 4a–4e selesai kode (LOG-036–052); 149 tes + lint + build hijau; smoke API checks/quota/detail hijau; uji perangkat/browser/visual frame 390/834/1440 dan OCR kamera/upload nyata tertunda Fase 6 |
-| 5 | Sesi Admin | Not Started |
+| 5 | Sesi Admin | In Progress — 5a-5b selesai kode (LOG-053–056); verifikasi visual/browser + login admin Firebase/emulator nyata tertunda |
 | 6 | Review dan finalisasi | Not Started |
 
 ### Gate sebelum Fase 1
@@ -191,15 +191,15 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | U-08 | Favorites | 4e | 🟡 | Mock localStorage `favorites` + `FavoriteButton`/`FavoritesPage` berbadge `MOCK · CR-024`, hanya aktif via CR-027; endpoint nyata tetap gap (LOG-047–052) |
 | U-10 | Settings akun | 4e | 🟡 | `GET /me` via auth store, UID/role/verification, `DELETE /me/data` + refresh chats; edit profil mock `profile_edit` berbadge CR-024; desain final U-10 tetap perlu konfirmasi PO (LOG-047–052) |
 | U-11 | Laporan error | 4e | 🟡 | `ReportErrorDialog` + mock localStorage `reports` berbadge `MOCK · CR-024`, entry AccountMenu → `/settings?report=1`; endpoint nyata tetap gap (LOG-047–052) |
-| A-01 | Login dan layout admin | 5a | ⬜ | |
-| A-02 | Dashboard diagnostik LLM & user | 5b | ⬜ | |
+| A-01 | Login dan layout admin | 5a | 🟡 | Kode+tes+build selesai (LOG-053–056); butuh verifikasi visual 744/834/1024/1440 + login Firebase/emulator + claim admin nyata |
+| A-02 | Dashboard diagnostik LLM & user | 5b | 🟡 | Kode+tes+build selesai (LOG-053–056); data dari `/api/v1/admin/llm/*` + `/users`; butuh verifikasi live akun admin + browser |
 | A-03 | Tabel, cari, filter produk | 5c | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-04 | Tambah, ubah, hapus produk | 5c | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-05 | Impor CSV | 5d | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-06 | Laporan sistem | 5e | ⛔ | gap CR-024; mock sementara CR-027 |
 | R-01 | Review visual, edge cases, finalisasi | 6 | ⬜ | |
 
-**Progres:** 1 / 20 fitur ✅ penuh · Fase 4a–4e selesai kode dengan status 🟡/Needs Review visual & device · 10 gap CR-024/desain (gap yang diizinkan memiliki mock berpenanda `MOCK · CR-024`) *(perbarui setiap ada feature yang ✅)*
+**Progres:** 1 / 20 fitur ✅ penuh · Fase 4a–4e selesai kode dengan status 🟡/Needs Review visual & device · Fase 5a-5b selesai kode (🟡, butuh verifikasi live) · 8 gap CR-024/desain tersisa (mock berpenanda `MOCK · CR-024` hanya jika diaktifkan) *(perbarui setiap ada feature yang ✅)*
 
 ---
 

@@ -17,7 +17,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/admin',
     component: AdminLayout,
-    children: [{ path: '', component: AdminChild }],
+    children: [{ path: '', name: 'admin-dashboard', component: AdminChild, meta: { title: 'Dashboard' } }],
   },
   { path: '/admin/login', name: 'admin-login', component: LoginChild },
 ]
@@ -59,6 +59,7 @@ describe('AdminLayout — gerbang layar admin (01 §5)', () => {
     const router = createRouter({ history: createMemoryHistory(), routes })
     const wrapper = mount({ template: '<RouterView />' }, { global: { plugins: [createPinia(), router] } })
     await router.push('/admin')
+    await router.isReady()
     await nextTick()
     expect(wrapper.find('[data-admin-blocked]').exists()).toBe(true)
 
@@ -76,6 +77,7 @@ describe('AdminLayout — gerbang layar admin (01 §5)', () => {
     const pinia = createPinia()
     const wrapper = mount({ template: '<RouterView />' }, { global: { plugins: [pinia, router] } })
     await router.push('/admin')
+    await router.isReady()
     await nextTick()
 
     await wrapper.find('[data-admin-blocked] button').trigger('click')

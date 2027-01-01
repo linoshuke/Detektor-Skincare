@@ -1,48 +1,127 @@
 <script setup lang="ts">
 /**
- * Gerbang area admin (Fase 2):
+ * Shell area admin (Fase 5a/5b):
  * - menandai `data-area="admin"` sehingga radius kontrol memakai md (03 §6);
  * - memblokir layar ponsel secara reaktif TANPA me-mount halaman admin anak
  *   (jadi tidak ada request data admin saat diblokir);
- * - memasang idle timeout 30 menit (CR-017).
- *
- * Sidebar/header/dashboard shell final dibangun Fase 5a; file ini sengaja
- * tipis. Saat Fase 5 menambah form, pertahankan state dengan keep-alive/
- * pemisahan gate agar input tidak hilang saat resize (02 §5).
+ * - memasang idle timeout 30 menit (CR-017);
+ * - layout responsif: tablet = rail 92 + overlay 260, desktop = sidebar 260 (03 §5.3).
  */
-import { computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
 import MobileBlockedScreen from '@/admin/components/MobileBlockedScreen.vue'
+import AdminHeader from '@/admin/components/AdminHeader.vue'
+import AdminSidebar from '@/admin/components/AdminSidebar.vue'
 import { useScreenClass } from '@/shared/composables/useScreenClass'
 import { ADMIN_IDLE_TIMEOUT_MS, useIdleTimeout } from '@/shared/composables/useIdleTimeout'
 import { useAuthStore } from '@/shared/stores/auth'
+import { ROUTE_NAMES } from '@/app/router/guards'
 
-const { isAdminScreenAllowed } = useScreenClass()
+const { isAdminScreenAllowed, screenClass } = useScreenClass()
 const auth = useAuthStore()
 const router = useRouter()
+const route = useRoute()
 
 const blocked = computed(() => !isAdminScreenAllowed.value)
+const collapsed = ref(false)
+const mobileOpen = ref(false)
+const search = ref('')
+
+const pageTitle = computed(() => (typeof route.meta.title === 'string' ? route.meta.title : 'Dashboard'))
+const isTablet = computed(() => screenClass.value === 'tablet')
+
+watch(screenClass, (value) => {
+  // Tablet: rail tetap, drawer tertutup saat berganti mode; desktop: sidebar penuh default.
+  if (value === 'tablet') {
+    collapsed.value = true
+    mobileOpen.value = false
+  } else if (value === 'desktop') {
+    collapsed.value = false
+    mobileOpen.value = false
+  }
+}, { immediate: true })
+
+watch(
+  () => route.fullPath,
+  () => {
+    mobileOpen.value = false
+  },
+)
 
 useIdleTimeout(ADMIN_IDLE_TIMEOUT_MS, async () => {
   await auth.logout()
-  await router.replace({ name: 'admin-login', query: { reason: 'idle' } })
+  await router.replace({ name: ROUTE_NAMES.adminLogin, query: { reason: 'idle' } })
 })
 
 async function exitBlocked(): Promise<void> {
   await auth.logout()
-  await router.replace({ name: 'admin-login' })
+  await router.replace({ name: ROUTE_NAMES.adminLogin })
+}
+
+async function onLogout(): Promise<void> {
+  await auth.logout()
+  await router.replace({ name: ROUTE_NAMES.adminLogin })
+}
+
+function onMenu(): void {
+  if (screenClass.value === 'desktop') {
+    collapsed.value = !collapsed.value
+    return
+  }
+  mobileOpen.value = !mobileOpen.value
+}
+
+function onSidebarExpand(): void {
+  if (screenClass.value === 'desktop') collapsed.value = false
+  else mobileOpen.value = true
+}
+
+function onSidebarCollapse(): void {
+  if (screenClass.value === 'desktop') collapsed.value = true
+  else mobileOpen.value = false
 }
 </script>
 
 <template>
   <div
     data-area="admin"
-    class="min-h-dvh bg-bg-admin"
+    class="min-h-dvh bg-bg-admin text-ink"
   >
     <MobileBlockedScreen
       v-if="blocked"
       @exit="exitBlocked"
     />
-    <RouterView v-else />
+
+    <div
+      v-else
+      class="min-h-dvh"
+    >
+      <AdminSidebar
+        :collapsed="collapsed"
+        :mobile-open="mobileOpen"
+        :mode="isTablet ? 'tablet' : 'desktop'"
+        @collapse="onSidebarCollapse"
+        @expand="onSidebarExpand"
+        @close-mobile="mobileOpen = false"
+        @logout="onLogout"
+      />
+
+      <div
+        class="flex min-h-dvh min-w-0 flex-col transition-[padding-left] duration-200 tablet:pl-[92px]"
+        :class="collapsed ? 'desktop:pl-[92px]' : 'desktop:pl-[260px]'"
+      >
+        <AdminHeader
+          :title="pageTitle"
+          :search="search"
+          @update:search="search = $event"
+          @menu="onMenu"
+        />
+
+        <main class="min-w-0 flex-1 px-4 py-5 tablet:px-6 tablet:py-6 desktop:px-8">
+          <RouterView :search="search" />
+        </main>
+      </div>
+    </div>
   </div>
 </template>

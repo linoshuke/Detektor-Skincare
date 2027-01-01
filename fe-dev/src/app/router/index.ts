@@ -9,8 +9,6 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { registerGuards, ROUTE_NAMES } from './guards'
 import './types'
 
-const PlaceholderPage = () => import('@/app/pages/PlaceholderPage.vue')
-
 const routes: RouteRecordRaw[] = [
   // Pratinjau token Fase 1 — tetap publik sebagai alat dev, dipindah dari `/`.
   {
@@ -115,14 +113,12 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/admin/login',
     name: ROUTE_NAMES.adminLogin,
-    component: PlaceholderPage,
+    component: () => import('@/admin/pages/AdminLoginPage.vue'),
     meta: {
       public: true,
+      guestOnly: true,
       area: 'admin',
       title: 'Masuk Admin',
-      placeholderTitle: 'Admin Login (Fase 5a)',
-      placeholderBody:
-        'Form email+sandi, verifikasi, dan panel brand grad-admin dibangun pada Fase 5a. Guard role & layar Fase 2 sudah siap.',
     },
   },
   {
@@ -134,8 +130,8 @@ const routes: RouteRecordRaw[] = [
       {
         path: '',
         name: ROUTE_NAMES.adminDashboard,
-        component: () => import('@/admin/pages/AdminDashboardPlaceholderPage.vue'),
-        meta: { area: 'admin', requiresAdmin: true, title: 'Dashboard Admin' },
+        component: () => import('@/admin/pages/AdminDashboardPage.vue'),
+        meta: { area: 'admin', requiresAdmin: true, title: 'Dashboard' },
       },
     ],
   },
