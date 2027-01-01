@@ -136,7 +136,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 | 1 | Fondasi, tokens, struktur | Done (LOG-008 s.d. LOG-019, 2026-12-30 22:04 WIB) |
 | 2 | Auth, role, screen size | Needs Review (LOG-020–032; kode + 41 tes selesai; verifikasi API live dua mode auth + Postgres 18 & Auth Emulator sudah jalan; tersisa uji browser/device, alur login UI Fase 4a/5a, dan switch default `.env.local` untuk menutup CR-028) |
 | 3 | Shared components | Needs Review (LOG-033–035; 64 tes + lint + build + SSR pratinjau hijau; tinjauan visual/keyboard browser & frame 390/834/1440 menyusul Fase 6) |
-| 4 | Sesi User | In Progress — 4a + 4b + 4c (home, composer, attachment sheet) selesai kode (LOG-036–046); verifikasi visual browser & 4d–4e menyusul |
+| 4 | Sesi User | In Progress — 4a–4e selesai kode (LOG-036–052); 149 tes + lint + build hijau; smoke API checks/quota/detail hijau; uji perangkat/browser/visual frame 390/834/1440 dan OCR kamera/upload nyata tertunda Fase 6 |
 | 5 | Sesi Admin | Not Started |
 | 6 | Review dan finalisasi | Not Started |
 
@@ -173,8 +173,8 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | F-03 | Aturan screen size | 2 | 🟡 | Needs Review — aturan 744 + sisi pendek, MobileBlocked, dan tes unit/komponen selesai; uji perangkat nyata & frame menyusul Fase 6 (LOG-029) |
 | F-04 | Shared components | 3 | 🟡 | Implementasi + pratinjau `/dev/components` + smoke test selesai; review visual/keyboard browser tertunda (Fase 6) — LOG-034/035 |
 | F-05 | Flag bahan dan badge status (shared) | 3 | 🟡 | Katalog 6 flag + 14 family + severity turunan & StatusBadge 6/4 enum selesai + 23 tes; konfirmasi visual & diskresi cert_expired (01 vs 03) tertunda — LOG-034/035 |
-| U-16 | Komponen percakapan | 4d | ⬜ | |
-| U-15 | Permintaan produk (Note) | 4d | ⛔ | gap CR-024; mock sementara CR-027 |
+| U-16 | Komponen percakapan | 4d | 🟡 | 2027-01-01 — `UserMessage` varian text/scan/product, `AiAnswer`, `MessageActions` copy/edit/ask-again, `AskNext`, integrasi thread + hydrate report via `GET /checks/{id}`; review visual/keyboard tertunda Fase 6 (LOG-047–052) |
+| U-15 | Permintaan produk (Note) | 4d | 🟡 | 2027-01-01 — Form + localStorage mock `product_requests` dengan badge `MOCK · CR-024`, hanya aktif via CR-027; endpoint nyata tetap gap CR-024 (LOG-047–052) |
 | A-07 | Antrean permintaan produk | 5f | ⛔ | gap CR-024; mock sementara CR-027 |
 | A-08 | Flag bahan oleh admin | 5g | ⛔ | gap CR-024; mock sementara CR-027 |
 | U-01 | Opener dan consent | 4a | 🟡 | Opener + ConsentCard/Dialog + C3 turunan + penyimpanan versi teks selesai; 14 tes consent + SSR render; tinjauan visual/keyboard browser vs mobile-user-opener.png tertunda (LOG-037/038) |
@@ -183,14 +183,14 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | U-09 | Sidebar dan riwayat chat | 4b | 🟡 | Shell responsif header/drawer 280/rail 92/sidebar 280-ciut-92 + AccountMenu + recent chats `GET /chats` + rute library/favorites/settings; smoke SSR 12/12; tinjauan visual 390/834/1440 & interaksi drawer/ciutkan di browser tertunda — LOG-040/041 |
 | U-03 | Beranda chat | 4c | 🟡 | 2027-01-01 — Home, 4 saran, Scan promo, composer, disclaimer, POST `/chats`, dan slice thread selesai; 129 tes + lint + build + smoke API hijau; tinjauan visual/keyboard frame 390/834/1440 tertunda Fase 6 (LOG-042–046) |
 | U-04 | Sheet lampiran | 4c | 🟡 | 2027-01-01 — Sheet Photos/OCR Camera + PAO/BPJPH-BPOM/Ingredients Check, validasi 8 MB/20 MP/kuota 10/hari, popover desktop 360, handoff `/scan` selesai; upload/kamera/OCR penuh di 4d; review browser tertunda Fase 6 (LOG-042–046) |
-| U-05 | Pindai produk (Photo/Barcode) | 4d | ⬜ | |
-| U-12 | Kamera depan/belakang, ganti kamera, izin (Mobile, iPad) | 4d | ⬜ | |
-| U-13 | Upload, screenshot, screen capture (Desktop) | 4d | ⬜ | |
-| U-06 | Hasil analisis | 4d | ⬜ | |
-| U-07 | Library | 4e | ⬜ | |
-| U-08 | Favorites | 4e | ⛔ | gap CR-024; mock sementara CR-027 |
-| U-10 | Settings akun | 4e | ⛔ | desain belum dipastikan; CR-024 |
-| U-11 | Laporan error | 4e | ⛔ | gap CR-024; mock sementara CR-027 |
+| U-05 | Pindai produk (Photo/Barcode) | 4d | 🟡 | 2027-01-01 — Toggle Photo/Barcode, alur capture/upload → preview → koreksi OCR → `POST /checks/ocr-scans/{id}/checks`; mode Barcode memakai pipeline gambar yang sama; uji OCR live/kamera fisik tertunda Fase 6 (LOG-047–052) |
+| U-12 | Kamera depan/belakang, ganti kamera, izin (Mobile, iPad) | 4d | 🟡 | `useCamera` + `CameraView`: izin, denied/unavailable/in-use state, switch hanya jika >1 kamera, shutter 84, frame 240, stop tracks/unmount; belum diuji perangkat nyata (LOG-047–052) |
+| U-13 | Upload, screenshot, screen capture (Desktop) | 4d | 🟡 | `ImageUploadView`: file picker, drag/drop, paste, `getDisplayMedia` satu frame + stop track, validasi JPEG/PNG/WEBP 8 MB/20 MP; belum diuji browser/OS (LOG-047–052) |
+| U-06 | Hasil analisis | 4d | 🟡 | `AnalysisResult`, `AiRegistrationCheck`, `IngredientsToWatch/Card`, `GoodToKnow`, `AskNext`, HITL candidates, clarification, expiry, flag chips; smoke `GET /checks/{id}` live; review visual tertunda (LOG-047–052) |
+| U-07 | Library | 4e | 🟡 | 2027-01-01 — Tab Chats (`GET /chats`, delete) + Checks (`GET /checks`, pagination, filter badge Halal/BPOM), dialog detail `GET /checks/{id}`; smoke API list/detail hijau; review visual tertunda (LOG-047–052) |
+| U-08 | Favorites | 4e | 🟡 | Mock localStorage `favorites` + `FavoriteButton`/`FavoritesPage` berbadge `MOCK · CR-024`, hanya aktif via CR-027; endpoint nyata tetap gap (LOG-047–052) |
+| U-10 | Settings akun | 4e | 🟡 | `GET /me` via auth store, UID/role/verification, `DELETE /me/data` + refresh chats; edit profil mock `profile_edit` berbadge CR-024; desain final U-10 tetap perlu konfirmasi PO (LOG-047–052) |
+| U-11 | Laporan error | 4e | 🟡 | `ReportErrorDialog` + mock localStorage `reports` berbadge `MOCK · CR-024`, entry AccountMenu → `/settings?report=1`; endpoint nyata tetap gap (LOG-047–052) |
 | A-01 | Login dan layout admin | 5a | ⬜ | |
 | A-02 | Dashboard diagnostik LLM & user | 5b | ⬜ | |
 | A-03 | Tabel, cari, filter produk | 5c | ⛔ | gap CR-024; mock sementara CR-027 |
@@ -199,7 +199,7 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | A-06 | Laporan sistem | 5e | ⛔ | gap CR-024; mock sementara CR-027 |
 | R-01 | Review visual, edge cases, finalisasi | 6 | ⬜ | |
 
-**Progres:** 1 / 20 aktif selesai · 10 gap ⛔ (CR-024 / desain) *(perbarui setiap ada feature yang ✅)*
+**Progres:** 1 / 20 fitur ✅ penuh · Fase 4a–4e selesai kode dengan status 🟡/Needs Review visual & device · 10 gap CR-024/desain (gap yang diizinkan memiliki mock berpenanda `MOCK · CR-024`) *(perbarui setiap ada feature yang ✅)*
 
 ---
 
@@ -277,14 +277,14 @@ fe-dev/src/
 - [x] **4b-sync** Klaim riwayat guest via `POST /api/v1/auth/guest/claim`: `guest_account_deleted`, `401 claimed`, retry (U-14) — service + classifier + state machine `useGuestClaim` + `claimWithAuth`; 14 tes; integrasi toast upgrade-akun menyusul alur Firebase live (Jalur A dev token non-anon → claim 403, tak bisa live)
 - [x] **4b** Layout responsif: header, drawer (mobile), rail (tablet), sidebar (desktop), menu akun (U-09) — `UserLayout` + `UserHeader`/`UserDrawer`/`UserRail`/`UserSidebar`/`UserNavContent`/`AccountMenu`; recent chats `GET /chats`; rute `/library` `/favorites` `/settings` (placeholder); smoke SSR 12/12; tinjauan visual/responsif browser tertunda (Fase 6)
 - [x] **4c** Beranda, composer, sheet lampiran (U-03, U-04) — selesai kode + tes/lint/build/smoke API (LOG-042–046); review visual browser frame 390/834/1440 dan alur scan penuh ditunda ke Fase 4d/6
-- [ ] **4d-1** Kamera Mobile/iPad (U-05, U-12): `useCamera`, izin, depan/belakang, ganti kamera, pratinjau, matikan stream
-- [ ] **4d-2** Gambar Desktop (U-05, U-13): upload, drag & drop, tempel, screen capture, validasi
-- [ ] **4d-3** Hasil analisis (U-06): IngredientsToWatch, IngredientCard, GoodToKnow, AskNext dari `reply`, `follow_ups`, `verdict`, `report.*`; tangani `pending_hitl` & `needs_clarification`
-- [ ] **4d-4** Komponen percakapan sesuai `03` 8.1 (U-16)
-- [ ] **4d-5** ProductRequestNote dan form (U-15): **gap v1 (CR-024)**; mock sementara hanya bila `isMockEnabled('product_requests')` + badge `MOCK · CR-024` (CR-027)
-- [ ] **4e** Library dari `/checks` & `/chats`, settings baca `/me` (U-07, U-10); favorit (`isMockEnabled('favorites')`), lapor error (`isMockEnabled('reports')`), edit profil (`isMockEnabled('profile_edit')`) = **gap v1 (CR-024)** + badge `MOCK · CR-024` (CR-027)
+- [x] **4d-1** Kamera Mobile/iPad (U-05, U-12): `useCamera`, izin, depan/belakang, ganti kamera, pratinjau, matikan stream — kode + tes device/camera helper; uji perangkat nyata/izin/kamera fisik tertunda Fase 6
+- [x] **4d-2** Gambar Desktop (U-05, U-13): upload, drag & drop, tempel, screen capture, validasi — kode + tes validasi/service; uji browser/OS dan screen-capture tertunda Fase 6
+- [x] **4d-3** Hasil analisis (U-06): IngredientsToWatch, IngredientCard, GoodToKnow, AskNext dari `reply`, `follow_ups`, `verdict`, `report.*`; tangani `pending_hitl` & `needs_clarification` — kode + tes mapping/komponen; verifikasi visual frame menyusul
+- [x] **4d-4** Komponen percakapan sesuai `03` 8.1 (U-16) — `UserMessage`, `AiAnswer`, `MessageActions`, integrasi `ChatSessionPage` + hydrate report `GET /checks/{id}`; tinjauan visual/keyboard tertunda Fase 6
+- [x] **4d-5** ProductRequestNote dan form (U-15): **gap v1 (CR-024)**; mock sementara hanya bila `isMockEnabled('product_requests')` + badge `MOCK · CR-024` (CR-027) — service/localStorage + form selesai dan tidak tampil saat flag mati
+- [x] **4e** Library dari `/checks` & `/chats`, settings baca `/me` (U-07, U-10); favorit (`isMockEnabled('favorites')`), lapor error (`isMockEnabled('reports')`), edit profil (`isMockEnabled('profile_edit')`) = **gap v1 (CR-024)** + badge `MOCK · CR-024` (CR-027) — Library live + delete chat + `DELETE /me/data`; mock gap berpenanda; review visual tertunda Fase 6
 
-> Jalankan sub-fase satu per satu agar prompt tetap kecil. U-10 desain settings masih `Blocked`; U-08/U-11/U-15 `⛔` CR-024, mock hanya untuk uji visual dengan penanda.
+> Catatan implementasi 4d–4e: seluruh sub-fase sudah selesai kode (LOG-047–051). U-10 tetap memerlukan konfirmasi Product Owner untuk detail desain lanjutan; U-08/U-11/U-15 adalah gap endpoint CR-024 dan hanya memakai mock localStorage berpenanda `MOCK · CR-024` ketika flag CR-027 aktif. Verifikasi perangkat/kamera/browser/visual frame 390/834/1440 ditunda ke Fase 6.
 
 **Done criteria OCR:** diuji pada perangkat nyata (iPhone/Safari, Android/Chrome, iPad/Safari); kamera depan dan belakang berganti; izin ditolak tetap punya jalur unggah; indikator kamera mati setelah keluar; gambar kamera depan tidak tercermin; desktop tidak pernah meminta izin kamera; iPad landscape tetap memakai kamera.
 

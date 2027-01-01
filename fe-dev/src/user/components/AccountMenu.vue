@@ -27,11 +27,6 @@ async function onLogout(): Promise<void> {
   await router.replace('/welcome')
 }
 
-function reportError(): void {
-  toast.info('Report system error', {
-    description: 'Fitur lapor error adalah gap CR-024 dan dijadwalkan pada Fase 4e.',
-  })
-}
 </script>
 
 <template>
@@ -75,15 +70,17 @@ function reportError(): void {
         </DropdownMenuItem>
 
         <DropdownMenuItem
+          as-child
           class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 type-body text-ink outline-none transition-colors hover:bg-tint focus:bg-tint"
-          @select="reportError"
         >
-          <Flag
-            class="size-4 shrink-0 text-muted-foreground"
-            aria-hidden="true"
-          />
-          Report system error
-          <span class="ml-auto rounded-pill bg-warning-soft px-1.5 py-0.5 type-badge text-warning">Soon</span>
+          <RouterLink to="/settings?report=1">
+            <Flag
+              class="size-4 shrink-0 text-muted-foreground"
+              aria-hidden="true"
+            />
+            Report system error
+            <span class="ml-auto rounded-pill bg-warning-soft px-1.5 py-0.5 type-badge text-warning">Gap</span>
+          </RouterLink>
         </DropdownMenuItem>
 
         <DropdownMenuSeparator class="my-1 h-px bg-line-soft" />

@@ -13,6 +13,11 @@ vi.mock('../services/chats', () => ({
   listChatSessions: vi.fn().mockResolvedValue({ items: [] }),
 }))
 
+vi.mock('../services/checks', () => ({
+  getCheck: vi.fn().mockRejectedValue(new Error('Report hydration is not required for this test.')),
+  selectCheckCandidate: vi.fn(),
+}))
+
 function turn(overrides: Partial<ChatSessionDetail['turns'][number]> = {}) {
   return {
     id: 'turn-1',

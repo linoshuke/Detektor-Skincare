@@ -76,37 +76,28 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'library',
         name: 'library',
-        component: PlaceholderPage,
+        component: () => import('@/user/pages/LibraryPage.vue'),
         meta: {
           area: 'user',
           title: 'Library',
-          placeholderTitle: 'Library (Fase 4e)',
-          placeholderBody:
-            'Riwayat check & chat dari GET /checks dan GET /chats, dengan status Halal/BPOM, dibangun pada Fase 4e.',
         },
       },
       {
         path: 'favorites',
         name: 'favorites',
-        component: PlaceholderPage,
+        component: () => import('@/user/pages/FavoritesPage.vue'),
         meta: {
           area: 'user',
           title: 'Favorites',
-          placeholderTitle: 'Favorites — gap CR-024',
-          placeholderBody:
-            'Fitur favorit belum memiliki endpoint backend. Penyimpanan sementara berpenanda MOCK · CR-024 hanya untuk uji visual (Fase 4e).',
         },
       },
       {
         path: 'settings',
         name: 'settings',
-        component: PlaceholderPage,
+        component: () => import('@/user/pages/SettingsPage.vue'),
         meta: {
           area: 'user',
           title: 'Settings',
-          placeholderTitle: 'Settings akun (U-10)',
-          placeholderBody:
-            'Desain detail Settings masih belum final (U-10). Data akun dibaca dari GET /me; edit profil adalah gap CR-024.',
         },
       },
     ],
@@ -116,7 +107,7 @@ const routes: RouteRecordRaw[] = [
     // tanpa sidebar (03 §5.2).
     path: '/scan',
     name: 'scan-product',
-    component: () => import('@/user/pages/ScanEntryPage.vue'),
+    component: () => import('@/user/pages/ScanPage.vue'),
     meta: { area: 'user', title: 'Scan product' },
   },
 

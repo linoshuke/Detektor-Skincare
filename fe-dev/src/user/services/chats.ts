@@ -105,3 +105,9 @@ export function sendChatMessage(
     },
   )
 }
+
+export function deleteChatSession(sessionId: string): Promise<{
+  deleted: { chat_sessions: number; checks: number; check_events: number }
+}> {
+  return apiFetch(`/api/v1/chats/${encodeURIComponent(sessionId)}`, { method: 'DELETE' })
+}
