@@ -1,22 +1,35 @@
 <script setup lang="ts">
 /**
- * Shell area admin (Fase 5a/5b):
- * - menandai `data-area="admin"` sehingga radius kontrol memakai md (03 §6);
+ * Shell area admin (Fase 5a–5g):
+ * - menandai `data-area="admin"` pada root DAN `<body>` sehingga radius kontrol
+ *   memakai md, termasuk konten teleport (Dialog/Sheet) (03 §6);
  * - memblokir layar ponsel secara reaktif TANPA me-mount halaman admin anak
  *   (jadi tidak ada request data admin saat diblokir);
  * - memasang idle timeout 30 menit (CR-017);
- * - layout responsif: tablet = rail 92 + overlay 260, desktop = sidebar 260 (03 §5.3).
+ * - layout responsif: tablet = rail 92 + overlay 260, desktop = sidebar 260 (03 §5.3);
+ * - banner `DEMO` / `DEV AUTH` dari `EnvironmentNotice` (CR-027).
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import MobileBlockedScreen from '@/admin/components/MobileBlockedScreen.vue'
 import AdminHeader from '@/admin/components/AdminHeader.vue'
 import AdminSidebar from '@/admin/components/AdminSidebar.vue'
+import EnvironmentNotice from '@/shared/components/EnvironmentNotice.vue'
 import { useScreenClass } from '@/shared/composables/useScreenClass'
 import { ADMIN_IDLE_TIMEOUT_MS, useIdleTimeout } from '@/shared/composables/useIdleTimeout'
 import { useAuthStore } from '@/shared/stores/auth'
 import { ROUTE_NAMES } from '@/app/router/guards'
+
+let previousBodyArea: string | undefined
+onMounted(() => {
+  previousBodyArea = document.body.dataset.area
+  document.body.dataset.area = 'admin'
+})
+onUnmounted(() => {
+  if (previousBodyArea === undefined) delete document.body.dataset.area
+  else document.body.dataset.area = previousBodyArea
+})
 
 const { isAdminScreenAllowed, screenClass } = useScreenClass()
 const auth = useAuthStore()
@@ -88,6 +101,8 @@ function onSidebarCollapse(): void {
     data-area="admin"
     class="min-h-dvh bg-bg-admin text-ink"
   >
+    <EnvironmentNotice />
+
     <MobileBlockedScreen
       v-if="blocked"
       @exit="exitBlocked"

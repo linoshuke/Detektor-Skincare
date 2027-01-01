@@ -133,6 +133,30 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/admin/pages/AdminDashboardPage.vue'),
         meta: { area: 'admin', requiresAdmin: true, title: 'Dashboard' },
       },
+      {
+        path: 'products',
+        name: 'admin-products',
+        component: () => import('@/admin/pages/AdminProductsPage.vue'),
+        meta: { area: 'admin', requiresAdmin: true, title: 'Data Produk' },
+      },
+      {
+        path: 'csv',
+        name: 'admin-csv-import',
+        component: () => import('@/admin/pages/AdminCsvImportPage.vue'),
+        meta: { area: 'admin', requiresAdmin: true, title: 'Impor CSV' },
+      },
+      {
+        path: 'reports',
+        name: 'admin-reports',
+        component: () => import('@/admin/pages/AdminReportsPage.vue'),
+        meta: { area: 'admin', requiresAdmin: true, title: 'Laporan Sistem' },
+      },
+      {
+        path: 'requests',
+        name: 'admin-requests',
+        component: () => import('@/admin/pages/AdminRequestsPage.vue'),
+        meta: { area: 'admin', requiresAdmin: true, title: 'Permintaan Produk' },
+      },
     ],
   },
 

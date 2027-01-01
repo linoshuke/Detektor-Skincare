@@ -137,7 +137,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 | 2 | Auth, role, screen size | Needs Review (LOG-020–032; kode + 41 tes selesai; verifikasi API live dua mode auth + Postgres 18 & Auth Emulator sudah jalan; tersisa uji browser/device, alur login UI Fase 4a/5a, dan switch default `.env.local` untuk menutup CR-028) |
 | 3 | Shared components | Needs Review (LOG-033–035; 64 tes + lint + build + SSR pratinjau hijau; tinjauan visual/keyboard browser & frame 390/834/1440 menyusul Fase 6) |
 | 4 | Sesi User | In Progress — 4a–4e selesai kode (LOG-036–052); 149 tes + lint + build hijau; smoke API checks/quota/detail hijau; uji perangkat/browser/visual frame 390/834/1440 dan OCR kamera/upload nyata tertunda Fase 6 |
-| 5 | Sesi Admin | In Progress — 5a-5b selesai kode (LOG-053–056); verifikasi visual/browser + login admin Firebase/emulator nyata tertunda |
+| 5 | Sesi Admin | In Progress — 5a–5g selesai kode (LOG-053–060); verifikasi visual/browser + login admin Firebase/emulator nyata tertunda |
 | 6 | Review dan finalisasi | Not Started |
 
 ### Gate sebelum Fase 1
@@ -175,8 +175,8 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | F-05 | Flag bahan dan badge status (shared) | 3 | 🟡 | Katalog 6 flag + 14 family + severity turunan & StatusBadge 6/4 enum selesai + 23 tes; konfirmasi visual & diskresi cert_expired (01 vs 03) tertunda — LOG-034/035 |
 | U-16 | Komponen percakapan | 4d | 🟡 | 2027-01-01 — `UserMessage` varian text/scan/product, `AiAnswer`, `MessageActions` copy/edit/ask-again, `AskNext`, integrasi thread + hydrate report via `GET /checks/{id}`; review visual/keyboard tertunda Fase 6 (LOG-047–052) |
 | U-15 | Permintaan produk (Note) | 4d | 🟡 | 2027-01-01 — Form + localStorage mock `product_requests` dengan badge `MOCK · CR-024`, hanya aktif via CR-027; endpoint nyata tetap gap CR-024 (LOG-047–052) |
-| A-07 | Antrean permintaan produk | 5f | ⛔ | gap CR-024; mock sementara CR-027 |
-| A-08 | Flag bahan oleh admin | 5g | ⛔ | gap CR-024; mock sementara CR-027 |
+| A-07 | Antrean permintaan produk | 5f | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
+| A-08 | Flag bahan oleh admin | 5g | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
 | U-01 | Opener dan consent | 4a | 🟡 | Opener + ConsentCard/Dialog + C3 turunan + penyimpanan versi teks selesai; 14 tes consent + SSR render; tinjauan visual/keyboard browser vs mobile-user-opener.png tertunda (LOG-037/038) |
 | U-02 | Login Google, guest, logout | 4a | 🟡 | Tombol Google/guest ter-wire ke `useAuthStore` (adapter Firebase + Dev Jalur A); logout & menu akun menyusul 4b; verifikasi Firebase asli/emulator menunggu env (CR-028) |
 | U-14 | Sinkronisasi riwayat guest ke akun Google (`/auth/guest/claim`) | 4b | 🟡 | Service `claimGuestHistory` + classifier deleted/401/403/429/5xx + `useGuestClaim` retry + `claimGuestAfterUpgrade`; 14 tes. Live claim menunggu Firebase anonymous token (Jalur A dev token → 403); toast alur upgrade menyusul — LOG-040 |
@@ -193,13 +193,13 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | U-11 | Laporan error | 4e | 🟡 | `ReportErrorDialog` + mock localStorage `reports` berbadge `MOCK · CR-024`, entry AccountMenu → `/settings?report=1`; endpoint nyata tetap gap (LOG-047–052) |
 | A-01 | Login dan layout admin | 5a | 🟡 | Kode+tes+build selesai (LOG-053–056); butuh verifikasi visual 744/834/1024/1440 + login Firebase/emulator + claim admin nyata |
 | A-02 | Dashboard diagnostik LLM & user | 5b | 🟡 | Kode+tes+build selesai (LOG-053–056); data dari `/api/v1/admin/llm/*` + `/users`; butuh verifikasi live akun admin + browser |
-| A-03 | Tabel, cari, filter produk | 5c | ⛔ | gap CR-024; mock sementara CR-027 |
-| A-04 | Tambah, ubah, hapus produk | 5c | ⛔ | gap CR-024; mock sementara CR-027 |
-| A-05 | Impor CSV | 5d | ⛔ | gap CR-024; mock sementara CR-027 |
-| A-06 | Laporan sistem | 5e | ⛔ | gap CR-024; mock sementara CR-027 |
+| A-03 | Tabel, cari, filter produk | 5c | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
+| A-04 | Tambah, ubah, hapus produk | 5c | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
+| A-05 | Impor CSV | 5d | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
+| A-06 | Laporan sistem | 5e | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
 | R-01 | Review visual, edge cases, finalisasi | 6 | ⬜ | |
 
-**Progres:** 1 / 20 fitur ✅ penuh · Fase 4a–4e selesai kode dengan status 🟡/Needs Review visual & device · Fase 5a-5b selesai kode (🟡, butuh verifikasi live) · 8 gap CR-024/desain tersisa (mock berpenanda `MOCK · CR-024` hanya jika diaktifkan) *(perbarui setiap ada feature yang ✅)*
+**Progres:** 1 / 20 fitur ✅ penuh · Fase 4a–4e selesai kode dengan status 🟡/Needs Review visual & device · Fase 5a–5g selesai kode (🟡, butuh verifikasi live & visual) · 8 gap CR-024/desain tersisa (mock berpenanda `MOCK · CR-024` hanya jika diaktifkan) *(perbarui setiap ada feature yang ✅)*
 
 ---
 
@@ -298,9 +298,9 @@ fe-dev/src/
 
 **Scope file:** `src/admin/**`, registrasi rute admin.
 
-- [ ] **5a** Login Firebase + claim admin + layout, guard screen size (A-01)
-- [ ] **5b** Panel diagnostik LLM & daftar user Firebase dari `/api/v1/admin/*` (A-02 disesuaikan Opsi A)
-- [ ] **5c–5g** Data produk/CRUD, impor CSV, laporan sistem, permintaan produk, FlagPicker: **gap v1 (CR-024)**; mock sementara in-memory/localStorage hanya bila `isMockEnabled('admin_catalog')` + banner `MOCK · CR-024` (CR-027), tanpa POST/upsert ke backend
+- [x] **5a** Login Firebase + claim admin + layout, guard screen size (A-01) — LOG-053–058
+- [x] **5b** Panel diagnostik LLM & daftar user Firebase dari `/api/v1/admin/*` (A-02 disesuaikan Opsi A) — LOG-053–058
+- [x] **5c–5g** Data produk/CRUD, impor CSV, laporan sistem, permintaan produk, FlagPicker: **gap v1 (CR-024)**; mock sementara in-memory/localStorage hanya bila `isMockEnabled('admin_catalog')` + banner `MOCK · CR-024` (CR-027), tanpa POST/upsert ke backend — LOG-059–060
 
 **Done criteria:** login admin & panel `/api/v1/admin/*` jalan dengan API aktif (tanpa mock); layout sesuai `03` bagian 5.3 & `reference/admin-dashboard.png` di 744, 834, 1024, 1440; teks berbahasa Indonesia; seluruh gap CR-024 tercatat di `05_BACKLOGS.md`.
 

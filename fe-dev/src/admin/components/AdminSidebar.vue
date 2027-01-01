@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
-import { LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
+import {
+  ClipboardList,
+  FileSpreadsheet,
+  Inbox,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from 'lucide-vue-next'
 import BrandLogo from '@/shared/components/BrandLogo.vue'
 import IconButton from '@/shared/ui/icon-button/IconButton.vue'
 import { ROUTE_NAMES } from '@/app/router/guards'
+import { isAdminCatalogMockEnabled, useAdminCatalogMock } from '../services/adminCatalogMock'
 
 const props = defineProps<{
   collapsed: boolean
@@ -21,10 +31,52 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
+const catalog = useAdminCatalogMock()
+const mockEnabled = isAdminCatalogMockEnabled()
 
-const navItems = [
-  { name: ROUTE_NAMES.adminDashboard, to: { name: ROUTE_NAMES.adminDashboard }, label: 'Dashboard', icon: LayoutDashboard },
-] as const
+const newRequestCount = computed(() =>
+  mockEnabled
+    ? catalog.value.requests.filter((item) => item.status === 'Baru').length
+    : 0,
+)
+
+const navItems = computed(() => [
+  {
+    name: ROUTE_NAMES.adminDashboard,
+    to: { name: ROUTE_NAMES.adminDashboard },
+    label: 'Dashboard',
+    icon: LayoutDashboard,
+    badge: 0,
+  },
+  {
+    name: 'admin-products',
+    to: { name: 'admin-products' },
+    label: 'Data Produk',
+    icon: Package,
+    badge: 0,
+  },
+  {
+    name: 'admin-csv-import',
+    to: { name: 'admin-csv-import' },
+    label: 'Impor CSV',
+    icon: FileSpreadsheet,
+    badge: 0,
+  },
+  {
+    name: 'admin-reports',
+    to: { name: 'admin-reports' },
+    label: 'Laporan Sistem',
+    icon: ClipboardList,
+    badge: 0,
+  },
+  {
+    name: 'admin-requests',
+    to: { name: 'admin-requests' },
+    label: 'Permintaan Produk',
+    icon: Inbox,
+    badge: newRequestCount.value,
+  },
+])
 
 function isActive(name: string): boolean {
   return route.name === name
@@ -51,26 +103,34 @@ const showDesktopSidebar = computed(() => props.mode === 'desktop')
     aria-label="Navigasi admin ringkas"
   >
     <div class="flex h-16 shrink-0 items-center justify-center border-b border-line-soft px-2">
-      <span
-        class="type-badge text-primary"
-        aria-label="AReal"
-      >AR</span>
+      <IconButton
+        label="Buka navigasi"
+        variant="ghost"
+        @click="emit('expand')"
+      >
+        <PanelLeftOpen />
+      </IconButton>
     </div>
     <nav class="flex min-h-0 flex-1 flex-col items-center gap-2 px-3 py-4">
       <RouterLink
         v-for="item in navItems"
         :key="item.name + '-rail'"
         :to="item.to"
-        class="flex size-11 items-center justify-center rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="relative flex size-11 items-center justify-center rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         :class="isActive(item.name) ? 'bg-tint text-primary' : 'text-muted-foreground hover:bg-bg-admin hover:text-ink-deep'"
         :aria-current="isActive(item.name) ? 'page' : undefined"
         :title="item.label"
-        :aria-label="item.label"
+        :aria-label="item.badge > 0 ? `${item.label} (${item.badge} Baru)` : item.label"
       >
         <component
           :is="item.icon"
           class="size-5"
           :stroke-width="1.8"
+          aria-hidden="true"
+        />
+        <span
+          v-if="item.badge > 0"
+          class="absolute top-1 right-1 size-2 rounded-full bg-warning"
           aria-hidden="true"
         />
       </RouterLink>
@@ -127,7 +187,14 @@ const showDesktopSidebar = computed(() => props.mode === 'desktop')
           :stroke-width="1.8"
           aria-hidden="true"
         />
-        <span>{{ item.label }}</span>
+        <span class="min-w-0 flex-1">{{ item.label }}</span>
+        <span
+          v-if="item.badge > 0"
+          class="rounded-pill bg-warning-soft px-2 py-0.5 type-badge text-warning"
+          :aria-label="`${item.badge} permintaan Baru`"
+        >
+          {{ item.badge }}
+        </span>
       </RouterLink>
       <div class="mt-auto border-t border-line-soft pt-3">
         <button
@@ -196,11 +263,11 @@ const showDesktopSidebar = computed(() => props.mode === 'desktop')
         v-for="item in navItems"
         :key="item.name + '-desk'"
         :to="item.to"
-        class="group flex min-h-11 items-center gap-3 rounded-md px-3 py-2 type-label transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="group relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 type-label transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         :class="isActive(item.name) ? 'bg-tint text-primary' : 'text-muted-foreground hover:bg-bg-admin hover:text-ink-deep'"
         :aria-current="isActive(item.name) ? 'page' : undefined"
         :title="collapsed ? item.label : undefined"
-        :aria-label="collapsed ? item.label : undefined"
+        :aria-label="collapsed && item.badge > 0 ? `${item.label} (${item.badge} Baru)` : collapsed ? item.label : undefined"
       >
         <component
           :is="item.icon"
@@ -208,7 +275,22 @@ const showDesktopSidebar = computed(() => props.mode === 'desktop')
           :stroke-width="1.8"
           aria-hidden="true"
         />
-        <span v-if="!collapsed">{{ item.label }}</span>
+        <span
+          v-if="!collapsed"
+          class="min-w-0 flex-1"
+        >{{ item.label }}</span>
+        <span
+          v-if="!collapsed && item.badge > 0"
+          class="rounded-pill bg-warning-soft px-2 py-0.5 type-badge text-warning"
+          :aria-label="`${item.badge} permintaan Baru`"
+        >
+          {{ item.badge }}
+        </span>
+        <span
+          v-else-if="collapsed && item.badge > 0"
+          class="absolute top-1 right-1 size-2 rounded-full bg-warning"
+          aria-hidden="true"
+        />
       </RouterLink>
 
       <div class="mt-auto border-t border-line-soft pt-3">

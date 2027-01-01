@@ -19,6 +19,11 @@ const routes: RouteRecordRaw[] = [
     component: AdminLayout,
     children: [{ path: '', name: 'admin-dashboard', component: AdminChild, meta: { title: 'Dashboard' } }],
   },
+  ...['admin-products', 'admin-csv-import', 'admin-reports', 'admin-requests'].map((name) => ({
+    path: `/admin/${name}`,
+    name,
+    component: AdminChild,
+  })),
   { path: '/admin/login', name: 'admin-login', component: LoginChild },
 ]
 
