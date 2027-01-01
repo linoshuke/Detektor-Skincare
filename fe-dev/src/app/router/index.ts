@@ -58,24 +58,19 @@ const routes: RouteRecordRaw[] = [
       {
         path: '',
         name: ROUTE_NAMES.home,
-        component: PlaceholderPage,
+        component: () => import('@/user/pages/ChatHomePage.vue'),
         meta: {
           area: 'user',
-          title: 'Beranda',
-          placeholderTitle: 'Beranda chat (Fase 4c)',
-          placeholderBody:
-            'Composer, saran pertanyaan, dan alur chat /api/v1/chats dibangun pada Fase 4c. Rute ini kini dilindungi guard sesi.',
+          title: 'Home',
         },
       },
       {
         path: 'chat/:id',
         name: 'chat-session',
-        component: PlaceholderPage,
+        component: () => import('@/user/pages/ChatSessionPage.vue'),
         meta: {
           area: 'user',
           title: 'Chat',
-          placeholderTitle: 'Percakapan (Fase 4c/4d-4)',
-          placeholderBody: 'Detail sesi chat dan komponen percakapan dibangun pada Fase 4.',
         },
       },
       {
@@ -115,6 +110,14 @@ const routes: RouteRecordRaw[] = [
         },
       },
     ],
+  },
+  {
+    // Fase 4d akan mengganti halaman handoff ini dengan layar scan full-screen
+    // tanpa sidebar (03 §5.2).
+    path: '/scan',
+    name: 'scan-product',
+    component: () => import('@/user/pages/ScanEntryPage.vue'),
+    meta: { area: 'user', title: 'Scan product' },
   },
 
   // ---- Admin ---------------------------------------------------------------

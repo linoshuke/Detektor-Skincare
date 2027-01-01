@@ -35,12 +35,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- Banner DEV AUTH / DEMO (CR-027); tidak boleh dihapus sampai mode produksi normal. -->
-  <EnvironmentNotice />
+  <div class="flex h-dvh flex-col overflow-y-auto">
+    <!-- Banner DEV AUTH / DEMO (CR-027); tidak boleh dihapus sampai mode produksi normal. -->
+    <EnvironmentNotice class="shrink-0" />
 
-  <!-- Tahan render rute sampai sesi selesai dipulihkan (cegah kilasan halaman salah). -->
-  <BootScreen v-if="auth.initializing" />
-  <RouterView v-else />
+    <!-- Tahan render rute sampai sesi selesai dipulihkan (cegah kilasan halaman salah). -->
+    <BootScreen v-if="auth.initializing" />
+    <RouterView v-else />
+  </div>
 
   <!-- Toast global bertoken (Fase 3). -->
   <Sonner position="top-center" />
