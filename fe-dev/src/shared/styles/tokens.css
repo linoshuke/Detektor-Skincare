@@ -173,6 +173,8 @@
   /* §4 Shadow */
   --shadow-primary: 0 8px 24px rgb(15 125 116 / 30%);
   --shadow-glow-accent: 0 0 12px rgb(92 224 207 / 70%);
+  /* Elevasi netral untuk menu/dropdown/popover (bukan kartu; kartu tanpa shadow). */
+  --shadow-overlay: 0 12px 32px rgb(18 48 45 / 16%);
 }
 
 /* Warna dijembatani secara inline agar utility selalu merujuk token mentah. */

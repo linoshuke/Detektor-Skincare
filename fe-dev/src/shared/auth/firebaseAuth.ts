@@ -173,6 +173,18 @@ export class FirebaseAuthService implements AuthService {
     this.sync()
   }
 
+  async getGuestAccessToken(): Promise<string | null> {
+    // Aplikasi guest tetap signed-in setelah upgrade ke akun utama (app terpisah).
+    return this.guestAuth.currentUser ? this.guestAuth.currentUser.getIdToken() : null
+  }
+
+  async signOutGuest(): Promise<void> {
+    // Dipanggil setelah claim terminal (akun anonim dihapus backend / 401 claimed).
+    if (this.guestAuth.currentUser) {
+      await firebaseSignOut(this.guestAuth).catch(() => undefined)
+    }
+  }
+
   async sendPasswordResetEmail(email: string): Promise<void> {
     await sendPasswordResetEmail(this.mainAuth, email)
   }

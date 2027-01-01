@@ -98,6 +98,21 @@ export class DevAuthService implements AuthService {
     this.emit()
   }
 
+  async getGuestAccessToken(): Promise<string | null> {
+    // Jalur A hanya punya satu sesi; token guest dev adalah token lokal yang sama.
+    return this.session?.provider === 'guest' ? DEV_AUTH_TOKEN : null
+  }
+
+  async signOutGuest(): Promise<void> {
+    // Tidak ada aplikasi guest terpisah di Jalur A; jangan hapus sesi akun utama.
+    if (this.session?.provider === 'guest') {
+      this.session = null
+      this.user = null
+      writeSession(null)
+      this.emit()
+    }
+  }
+
   async sendPasswordResetEmail(_email: string): Promise<void> {
     // Tidak ada Firebase pada Jalur A; reset password ditangani Firebase (Fase 5a).
   }

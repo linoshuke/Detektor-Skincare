@@ -47,5 +47,9 @@ export interface AuthService {
   /** Guest anonymous memakai app Firebase terpisah (persistence terisolasi). */
   signInAsGuest(): Promise<AuthUser>
   signOut(): Promise<void>
+  /** ID token aplikasi guest terpisah (untuk POST /auth/guest/claim). */
+  getGuestAccessToken(): Promise<string | null>
+  /** Hanya keluarkan sesi aplikasi guest (setelah claim terminal). */
+  signOutGuest(): Promise<void>
   sendPasswordResetEmail(email: string): Promise<void>
 }

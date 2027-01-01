@@ -49,28 +49,72 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/app/pages/ForbiddenPage.vue'),
     meta: { public: true, title: 'Akses ditolak' },
   },
+  // ---- User area (responsive shell Fase 4b) --------------------------------
   {
     path: '/',
-    name: ROUTE_NAMES.home,
-    component: PlaceholderPage,
-    meta: {
-      area: 'user',
-      title: 'Beranda',
-      placeholderTitle: 'Beranda chat (Fase 4c)',
-      placeholderBody:
-        'Composer, saran pertanyaan, dan alur chat /api/v1/chats dibangun pada Fase 4c. Rute ini kini dilindungi guard sesi.',
-    },
-  },
-  {
-    path: '/chat/:id',
-    name: 'chat-session',
-    component: PlaceholderPage,
-    meta: {
-      area: 'user',
-      title: 'Chat',
-      placeholderTitle: 'Percakapan (Fase 4c/4d-4)',
-      placeholderBody: 'Detail sesi chat dan komponen percakapan dibangun pada Fase 4.',
-    },
+    component: () => import('@/user/layouts/UserLayout.vue'),
+    meta: { area: 'user' },
+    children: [
+      {
+        path: '',
+        name: ROUTE_NAMES.home,
+        component: PlaceholderPage,
+        meta: {
+          area: 'user',
+          title: 'Beranda',
+          placeholderTitle: 'Beranda chat (Fase 4c)',
+          placeholderBody:
+            'Composer, saran pertanyaan, dan alur chat /api/v1/chats dibangun pada Fase 4c. Rute ini kini dilindungi guard sesi.',
+        },
+      },
+      {
+        path: 'chat/:id',
+        name: 'chat-session',
+        component: PlaceholderPage,
+        meta: {
+          area: 'user',
+          title: 'Chat',
+          placeholderTitle: 'Percakapan (Fase 4c/4d-4)',
+          placeholderBody: 'Detail sesi chat dan komponen percakapan dibangun pada Fase 4.',
+        },
+      },
+      {
+        path: 'library',
+        name: 'library',
+        component: PlaceholderPage,
+        meta: {
+          area: 'user',
+          title: 'Library',
+          placeholderTitle: 'Library (Fase 4e)',
+          placeholderBody:
+            'Riwayat check & chat dari GET /checks dan GET /chats, dengan status Halal/BPOM, dibangun pada Fase 4e.',
+        },
+      },
+      {
+        path: 'favorites',
+        name: 'favorites',
+        component: PlaceholderPage,
+        meta: {
+          area: 'user',
+          title: 'Favorites',
+          placeholderTitle: 'Favorites — gap CR-024',
+          placeholderBody:
+            'Fitur favorit belum memiliki endpoint backend. Penyimpanan sementara berpenanda MOCK · CR-024 hanya untuk uji visual (Fase 4e).',
+        },
+      },
+      {
+        path: 'settings',
+        name: 'settings',
+        component: PlaceholderPage,
+        meta: {
+          area: 'user',
+          title: 'Settings',
+          placeholderTitle: 'Settings akun (U-10)',
+          placeholderBody:
+            'Desain detail Settings masih belum final (U-10). Data akun dibaca dari GET /me; edit profil adalah gap CR-024.',
+        },
+      },
+    ],
   },
 
   // ---- Admin ---------------------------------------------------------------

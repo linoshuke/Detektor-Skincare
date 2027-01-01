@@ -136,7 +136,7 @@ dibaca melalui `fe-dev/src/shared/lib/env.ts` dan `src/vite-env.d.ts`.
 | 1 | Fondasi, tokens, struktur | Done (LOG-008 s.d. LOG-019, 2026-12-30 22:04 WIB) |
 | 2 | Auth, role, screen size | Needs Review (LOG-020–032; kode + 41 tes selesai; verifikasi API live dua mode auth + Postgres 18 & Auth Emulator sudah jalan; tersisa uji browser/device, alur login UI Fase 4a/5a, dan switch default `.env.local` untuk menutup CR-028) |
 | 3 | Shared components | Needs Review (LOG-033–035; 64 tes + lint + build + SSR pratinjau hijau; tinjauan visual/keyboard browser & frame 390/834/1440 menyusul Fase 6) |
-| 4 | Sesi User | In Progress — 4a selesai (LOG-036–038); 4b–4e menyusul |
+| 4 | Sesi User | In Progress — 4a + 4b (sync & layout) selesai (LOG-036–041); 4c–4e menyusul |
 | 5 | Sesi Admin | Not Started |
 | 6 | Review dan finalisasi | Not Started |
 
@@ -179,8 +179,8 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | A-08 | Flag bahan oleh admin | 5g | ⛔ | gap CR-024; mock sementara CR-027 |
 | U-01 | Opener dan consent | 4a | 🟡 | Opener + ConsentCard/Dialog + C3 turunan + penyimpanan versi teks selesai; 14 tes consent + SSR render; tinjauan visual/keyboard browser vs mobile-user-opener.png tertunda (LOG-037/038) |
 | U-02 | Login Google, guest, logout | 4a | 🟡 | Tombol Google/guest ter-wire ke `useAuthStore` (adapter Firebase + Dev Jalur A); logout & menu akun menyusul 4b; verifikasi Firebase asli/emulator menunggu env (CR-028) |
-| U-14 | Sinkronisasi riwayat guest ke akun Google (`/auth/guest/claim`) | 4b | ⬜ | |
-| U-09 | Sidebar dan riwayat chat | 4b | ⬜ | |
+| U-14 | Sinkronisasi riwayat guest ke akun Google (`/auth/guest/claim`) | 4b | 🟡 | Service `claimGuestHistory` + classifier deleted/401/403/429/5xx + `useGuestClaim` retry + `claimGuestAfterUpgrade`; 14 tes. Live claim menunggu Firebase anonymous token (Jalur A dev token → 403); toast alur upgrade menyusul — LOG-040 |
+| U-09 | Sidebar dan riwayat chat | 4b | 🟡 | Shell responsif header/drawer 280/rail 92/sidebar 280-ciut-92 + AccountMenu + recent chats `GET /chats` + rute library/favorites/settings; smoke SSR 12/12; tinjauan visual 390/834/1440 & interaksi drawer/ciutkan di browser tertunda — LOG-040/041 |
 | U-03 | Beranda chat | 4c | ⬜ | |
 | U-04 | Sheet lampiran | 4c | ⬜ | |
 | U-05 | Pindai produk (Photo/Barcode) | 4d | ⬜ | |
@@ -274,8 +274,8 @@ fe-dev/src/
 - [x] **4a** Opener, consent, login/guest via Firebase (U-01, U-02)
   - [x] C3 turunan dari C1 dan C2; tes keempat kombinasi; consent disimpan lokal + versi teks
   - [x] Tombol masuk nonaktif sampai consent lengkap
-- [ ] **4b-sync** Klaim riwayat guest via `POST /api/v1/auth/guest/claim`: `guest_account_deleted`, `401 claimed`, retry (U-14)
-- [ ] **4b** Layout responsif: header, drawer (mobile), rail (tablet), sidebar (desktop), menu akun (U-09)
+- [x] **4b-sync** Klaim riwayat guest via `POST /api/v1/auth/guest/claim`: `guest_account_deleted`, `401 claimed`, retry (U-14) — service + classifier + state machine `useGuestClaim` + `claimWithAuth`; 14 tes; integrasi toast upgrade-akun menyusul alur Firebase live (Jalur A dev token non-anon → claim 403, tak bisa live)
+- [x] **4b** Layout responsif: header, drawer (mobile), rail (tablet), sidebar (desktop), menu akun (U-09) — `UserLayout` + `UserHeader`/`UserDrawer`/`UserRail`/`UserSidebar`/`UserNavContent`/`AccountMenu`; recent chats `GET /chats`; rute `/library` `/favorites` `/settings` (placeholder); smoke SSR 12/12; tinjauan visual/responsif browser tertunda (Fase 6)
 - [ ] **4c** Beranda, composer, sheet lampiran (U-03, U-04)
 - [ ] **4d-1** Kamera Mobile/iPad (U-05, U-12): `useCamera`, izin, depan/belakang, ganti kamera, pratinjau, matikan stream
 - [ ] **4d-2** Gambar Desktop (U-05, U-13): upload, drag & drop, tempel, screen capture, validasi
