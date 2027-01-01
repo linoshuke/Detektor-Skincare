@@ -64,19 +64,20 @@ def record_match(product: Product | None, name: str | None, brand: str | None) -
     if product is None:
         return "unknown"
     p_brand = tokens(product.brand)
-    p_name = tokens(product.name)
     r_brand = tokens(brand)
     r_name = tokens(name)
+    p_specific = specific_tokens(product.name) - p_brand
+    r_specific = specific_tokens(name) - p_brand - r_brand
     brand_overlap = p_brand & (r_brand | r_name)
-    name_overlap = p_name & r_name
+    name_overlap = p_specific & r_specific
 
-    if brand_overlap and (len(name_overlap) >= 2 or (name_overlap and not r_name - name_overlap)):
+    if brand_overlap and name_overlap:
         return "product"
     if name_overlap and (not r_brand or (p_brand & r_brand)):
         return "product"
     if brand_overlap:
         return "brand"
-    if not (p_brand or p_name) or not (r_brand or r_name):
+    if not (p_brand or p_specific) or not (r_brand or r_name):
         return "unknown"
     return "none"
 

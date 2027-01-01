@@ -42,11 +42,16 @@ def _resolve_side(
     if ref.get("barcode"):
         product = services.obf.get_by_barcode(str(ref["barcode"]))
         if product is None:
-            missing.append("barcode_tidak_ditemukan")
+            if getattr(services.obf, "last_error", None):
+                missing.append("openbeautyfacts_error")
+            else:
+                missing.append("barcode_tidak_ditemukan")
     else:
         candidates = services.obf.search(ref_entities["product_name"], limit=5)
         all_candidates.extend(candidates)
-        if not candidates:
+        if getattr(services.obf, "last_error", None):
+            missing.append("openbeautyfacts_error")
+        elif not candidates:
             missing.append("produk_tidak_ditemukan")
         resolved = resolution.resolve_product(
             candidates,
@@ -136,6 +141,11 @@ def comparison_rows(sides: list[ComparisonSide], services: AgentServices) -> lis
         )
 
     names = [side.product.name if side.product else None for side in sides]
+    product_status = (
+        "missing"
+        if not names or not all(names)
+        else ("same" if len(set(names)) == 1 else "different")
+    )
     halal = [side.halal.status if side.halal else "missing" for side in sides]
     bpom = [side.bpom.status if side.bpom else "missing" for side in sides]
     expiry = [side.expiry.status if side.expiry else "missing" for side in sides]
@@ -143,7 +153,7 @@ def comparison_rows(sides: list[ComparisonSide], services: AgentServices) -> lis
     risks = [side.risk for side in sides]
 
     return [
-        pair("product", names, "same" if len(set(names)) == 1 else ("different" if all(names) else "missing"), ("product_match",)),
+        pair("product", names, product_status, ("product_match",)),
         pair("halal", halal, row_status(halal), ("halal_status",)),
         pair("bpom", bpom, row_status(bpom), ("bpom_status",)),
         pair("expiry", expiry, row_status(expiry), ("expiry_status",)),

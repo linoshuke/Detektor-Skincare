@@ -321,23 +321,29 @@ def _run_turn_agent(
         db.refresh(check)
     except Exception as exc:
         request_id = get_request_id()
+        check_id = check.id
+        session_id = check.session_id
         logger.exception(
             "Chat turn evaluation failed request_id=%s check_id=%s",
             request_id,
-            check.id,
-            extra={"check_id": str(check.id), "request_id": request_id},
+            check_id,
+            extra={"check_id": str(check_id), "request_id": request_id},
         )
-        check.status = "failed"
-        check.error = "Check evaluation failed"
-        check.updated_at = checks_service.utcnow()
-        checks_service.add_event(db, check, "check_failed", {"error": check.error})
-        db.execute(
-            update(ChatSession)
-            .where(ChatSession.id == check.session_id)
-            .values(updated_at=checks_service.utcnow())
-        )
-        db.commit()
-        db.refresh(check)
+        db.rollback()
+        check = db.get(Check, check_id)
+        if check is not None:
+            check.status = "failed"
+            check.error = "Check evaluation failed"
+            check.updated_at = checks_service.utcnow()
+            checks_service.add_event(db, check, "check_failed", {"error": check.error})
+            if session_id is not None:
+                db.execute(
+                    update(ChatSession)
+                    .where(ChatSession.id == session_id)
+                    .values(updated_at=checks_service.utcnow())
+                )
+            db.commit()
+            db.refresh(check)
         mark_error_logged(exc)
         raise
     finally:

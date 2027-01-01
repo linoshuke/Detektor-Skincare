@@ -95,6 +95,7 @@ def import_runs(engine, runs_dir: Path, owner_uid: str | None, dry_run: bool) ->
                 id=uuid.uuid4(),
                 user_id=owner_uid,
                 status=_guess_status(report),
+                event_seq=1,
                 query=query,
                 normalized_query=_normalize_query(query),
                 intents=report.get("intents") or [],

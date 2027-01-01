@@ -37,6 +37,7 @@ class Check(Base):
         ForeignKey("checks.id", ondelete="SET NULL"), index=True, nullable=True
     )
     status: Mapped[str] = mapped_column(String(32), index=True, default="running")
+    event_seq: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     query: Mapped[str] = mapped_column(Text)
     normalized_query: Mapped[str | None] = mapped_column(Text, nullable=True)
     intents: Mapped[list] = mapped_column(JSONType, default=list)

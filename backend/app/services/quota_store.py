@@ -272,3 +272,67 @@ class PostgresQuotaStore:
                 )
             cutoff = now - 30 * 86400
             conn.execute(text("DELETE FROM llm_calls WHERE ts < :cutoff"), {"cutoff": cutoff})
+
+
+class SqliteQuotaStore(PostgresQuotaStore):
+    """SQLite-backed API quota store using the API llm_calls table."""
+
+    def reserve(
+        self,
+        *,
+        model: str,
+        kind: str,
+        estimated_tokens: int,
+        now_ts: float | None = None,
+        rpm: int = 0,
+        tpm: int = 0,
+        rpd: int = 0,
+        tpd: int = 0,
+        key_id: str = "",
+    ) -> tuple[QuotaDecision, int | None]:
+        now = time.time() if now_ts is None else now_ts
+        est = max(int(estimated_tokens), 0)
+        with self.engine.connect() as conn:
+            conn.exec_driver_sql("BEGIN IMMEDIATE")
+            try:
+                snap = self._snapshot_on(
+                    conn, now=now, rpm=rpm, tpm=tpm, rpd=rpd, tpd=tpd, key_id=key_id
+                )
+                decision = self._decision_from_snapshot(
+                    snap,
+                    estimated_tokens=est,
+                    now=now,
+                    rpm=rpm,
+                    tpm=tpm,
+                    rpd=rpd,
+                    tpd=tpd,
+                )
+                if not decision.allowed:
+                    conn.rollback()
+                    return decision, None
+                reservation_id = conn.execute(
+                    text(
+                        """
+                        INSERT INTO llm_calls(ts, day, model, kind, prompt_tokens, output_tokens, total_tokens, status, latency_ms, key_id, retry_after_s)
+                        VALUES (:ts, :day, :model, :kind, 0, 0, :total_tokens, 'reserved', NULL, :key_id, NULL)
+                        RETURNING id
+                        """
+                    ),
+                    {
+                        "ts": float(now),
+                        "day": pacific_day(now),
+                        "model": model,
+                        "kind": kind,
+                        "total_tokens": est,
+                        "key_id": key_id,
+                    },
+                ).scalar_one()
+                conn.execute(
+                    text("DELETE FROM llm_calls WHERE ts < :cutoff"),
+                    {"cutoff": now - 30 * 86400},
+                )
+                conn.commit()
+                return decision, int(reservation_id)
+            except Exception:
+                conn.rollback()
+                raise

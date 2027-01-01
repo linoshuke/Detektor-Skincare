@@ -93,6 +93,7 @@ def _ambiguity(
                     ambiguous = True
                     reasons.append("hanya brand dan jenis produk yang disebut; varian belum spesifik")
             elif not extras:
+                ambiguous = True
                 reasons.append("query hanya menyebut brand; varian belum spesifik")
 
     if best_score < 2:

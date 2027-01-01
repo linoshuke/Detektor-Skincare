@@ -180,9 +180,10 @@ class StepRunner:
             return StepResult(result=result, source="openbeautyfacts", evidence_ids=[ev.id])
 
         api_error = getattr(self.services.obf, "last_error", None)
-        state.report.missing_data.append("detail_produk_tidak_ditemukan")
         if api_error:
             state.report.missing_data.append("openbeautyfacts_error")
+        else:
+            state.report.missing_data.append("detail_produk_tidak_ditemukan")
         ev = self.services.evidence.add(
             "product_match",
             {"query": state.query, "barcode": step.args.get("barcode"), "error": api_error},

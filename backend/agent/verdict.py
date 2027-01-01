@@ -85,6 +85,9 @@ def build_single_verdict(report: AgentReport, evidence: EvidenceCollector) -> di
         if flags:
             risk = _medium(risk)
             reasons.append("ada bahan yang perlu diperhatikan")
+        if statuses["ingredients"] == "needs_review":
+            risk = _medium(risk)
+            reasons.append("sebagian besar komposisi belum dikenali; perlu review manual")
         elif not report.ingredients:
             reasons.append("komposisi tidak tersedia; bahan belum bisa dianalisis")
 

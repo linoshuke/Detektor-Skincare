@@ -422,6 +422,11 @@ class IntentClassifier:
         ):
             picked.discard("check_ingredients")
 
+        if "compare" in picked and ("pao" in low or "kadaluarsa" in low) and (
+            "expired" in low or "kadaluarsa" in low
+        ):
+            picked.discard("compare")
+
         if "compare" in picked:
             picked = {"compare"}
 

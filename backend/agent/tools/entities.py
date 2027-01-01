@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 import re
+from datetime import datetime
 from typing import Any
 
 # Small but practical Indonesian/local brand gazetteer (extendable)
@@ -226,11 +227,38 @@ def _norm(text: str) -> str:
     return t
 
 
+_BARCODE_CUE_RE = re.compile(r"\b(?:barcode|barkode|ean|gtin|kode\s+barang)\b", re.IGNORECASE)
+_PRICE_CUE_RE = re.compile(r"\b(?:rp|idr|harga|rupiah|ribu|juta)\b", re.IGNORECASE)
+_DATE_CUE_RE = re.compile(r"\b(?:tanggal|tgl|expired|kadaluarsa|kedaluwarsa|lahir|date)\b", re.IGNORECASE)
+
+
+def _looks_like_date(value: str) -> bool:
+    if len(value) != 8 or not value.startswith(("19", "20")):
+        return False
+    try:
+        datetime.strptime(value, "%Y%m%d")
+    except ValueError:
+        return False
+    return True
+
+
 def extract_barcode(text: str) -> str | None:
     # 7 digits is the shortest code users paste from a BPOM/barcode label in
     # practice; years (4 digits) and money amounts are still excluded.
-    m = re.search(r"\b(\d{7,14})\b", text)
-    return m.group(1) if m else None
+    source = str(text or "")
+    low = source.lower()
+    for match in re.finditer(r"\b(\d{7,14})\b", source):
+        digits = match.group(1)
+        prefix = low[max(0, match.start() - 24):match.start()]
+        suffix = low[match.end():match.end() + 24]
+        if _BARCODE_CUE_RE.search(prefix):
+            return digits
+        if _PRICE_CUE_RE.search(prefix + " " + suffix):
+            continue
+        if _DATE_CUE_RE.search(prefix + " " + suffix) or _looks_like_date(digits):
+            continue
+        return digits
+    return None
 
 
 def extract_bpom_no(text: str) -> str | None:
