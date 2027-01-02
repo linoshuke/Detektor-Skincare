@@ -1,1 +1,0 @@
-import{I as e}from"./DialogPortal-B9OGpMCe.js";import{Ct as t,j as n}from"./index-C-u5C7Z0.js";function r(){let r=t();return{primitiveElement:r,currentElement:n(()=>e(r.value))}}export{r as t};

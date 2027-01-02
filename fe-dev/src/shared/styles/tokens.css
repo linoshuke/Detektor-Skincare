@@ -1,0 +1,240 @@
+/*
+ * tokens.css — AReal: Skincare Detector (Fase 1 / F-01)
+ *
+ * Sumber kebenaran nilai:
+ *   1. 03_DESIGN_SPEC.md §2 (warna), §3 (tipografi), §4 (spasi/radius/shadow),
+ *      §5.1 (breakpoint), §6 (kontrak implementasi & bridge shadcn-vue).
+ *   2. ../../style/design-tokens.json (token mesin v1.5).
+ *
+ * Aturan:
+ *   - Jangan menambah hex/ukuran baru di komponen .vue; pakai var(--token)
+ *     atau utility Tailwind hasil pemetaan @theme di bawah.
+ *   - Token mentah memakai nama JSON/§6 (mis. --primary, --text-muted).
+ *   - Utility Tailwind memakai namespace @theme (mis. bg-primary,
+ *     text-muted-foreground, rounded-md, tablet:, desktop:).
+ *   - `accent` milik shadcn = `tint` (03 §6). Warna mint dekoratif memakai
+ *     nama JSON `brand-accent` agar tidak bertabrakan.
+ *   - `radius-control` bersifat kontekstual: pill di area user, md di area
+ *     admin melalui atribut data-area pada root/layout (03 §4, §6).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Token mentah (nilai literal hanya boleh di layer ini)            */
+/* ------------------------------------------------------------------ */
+:root {
+  /* §2.1 Warna dasar ------------------------------------------------ */
+  --primary: #0f7d74;
+  --primary-strong: #0a5f58;
+  --brand-accent: #5ce1ce;
+  --coral: #ff8a7a;
+  --ink: #12302d;
+  --ink-deep: #0f3d3e;
+  --text-muted: #5e7a76;
+  --text-muted-strong: #54706c;
+  --subtle: #93a7a4;
+  --line: #dce6e4;
+  --line-soft: #e2eae8;
+  --bg: #f8faf9;
+  --bg-admin: #f4f8f7;
+  --surface: #ffffff;
+  --tint: #ebf7f5;
+  --tint-strong: #bfede7;
+
+  /* §2.2 Warna status (latar + teks; selalu dipasangkan dengan teks) */
+  --success-bg: #ddf5f1;
+  --success-text: #0a5f58;
+  --danger-bg: #ffe6e1;
+  --danger-text: #a93f30;
+  --warning-bg: #fff1d6;
+  --warning-text: #805800;
+  --neutral-bg: #edf1f0;
+  --neutral-text: #54706c;
+
+  /* §2.3 Gradasi */
+  --grad-soft: linear-gradient(135deg, #e4f8f3 0%, #ffefea 100%);
+  --grad-admin: linear-gradient(135deg, #0f7d74 0%, #0a4f4a 100%);
+  --grad-brand: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+
+  /* §4 Overlay modal */
+  --overlay: rgb(18 48 45 / 45%);
+
+  /* §4 Spasi — hanya 7 langkah: 4, 8, 12, 16, 24, 32, 48 (dalam rem) */
+  --space-1: 0.25rem; /* 4px  */
+  --space-2: 0.5rem; /* 8px  */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+
+  /* §4 Kontrol, ikon, border */
+  --control-h: 2.75rem; /* 44px default */
+  --control-h-lg: 3rem; /* 48px CTA / login */
+  --icon-size: 1.5rem; /* 24px ikon outline */
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+
+  /* §5.2/§5.3 Ukuran layout */
+  --header-h-mobile: 3.5rem; /* 56px */
+  --header-h: 4rem; /* 64px */
+  --rail-w: 5.75rem; /* 92px */
+  --sidebar-user-w: 17.5rem; /* 280px */
+  --sidebar-admin-w: 16.25rem; /* 260px */
+  --insight-w: 22.5rem; /* 360px */
+  --content-tablet: 45rem; /* 720px */
+  --content-desktop: 55rem; /* 880px */
+  --modal-w: 32.5rem; /* 520px */
+  --flag-chip-h: 1.625rem; /* 26px */
+
+  /* §5.2 Scan — nilai dari JSON screen.scan */
+  --scan-padding: 1rem; /* 16 */
+  --scan-gap: 1rem; /* 16 */
+  --scan-header-h: 2.75rem; /* 44 */
+  --scan-banner-h: 2.0625rem; /* 33 */
+  --scan-toggle-w: 13.4375rem; /* 215 */
+  --scan-toggle-h: 2.875rem; /* 46 */
+  --scan-segment-h: 2.25rem; /* 36 */
+  --scan-viewfinder-min-h: 17.5rem; /* 280 */
+  --scan-frame-guide: 15rem; /* 240 */
+  --scan-line-w: 12.5rem; /* 200 */
+  --scan-line-h: 0.1875rem; /* 3 */
+  --scan-controls-h: 5.9375rem; /* 95 */
+  --scan-shutter: 5.25rem; /* 84 */
+  --scan-gallery-btn: 2.75rem; /* 44 */
+  --scan-switch-btn: 2.75rem; /* 44 */
+  --scan-switch-inset: 1.5rem; /* 24 */
+  --scan-dropzone-border-w: 1.5px;
+
+  /* §6 Radius kontrol kontekstual (di-override oleh [data-area="admin"]) */
+  --radius-control: var(--radius-pill);
+
+  /* -------------------------------------------------------------- */
+  /* 2. Bridge semantik shadcn-vue (03 §6)                          */
+  /* -------------------------------------------------------------- */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tint);
+  --secondary-foreground: var(--ink-deep);
+  --muted: var(--bg);
+  --muted-foreground: var(--text-muted);
+  /* shadcn `accent` = permukaan hover/tint (BUKAN mint brand-accent) */
+  --accent: var(--tint);
+  --accent-foreground: var(--ink-deep);
+  --destructive: var(--danger-text);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--primary);
+  --radius-base: 0.75rem;
+
+  /* Token sidebar shadcn (dipakai Fase 4/5) */
+  --sidebar-background: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--tint);
+  --sidebar-accent-foreground: var(--ink-deep);
+  --sidebar-border: var(--line-soft);
+  --sidebar-ring: var(--primary);
+}
+
+/* §6: kontrol di area admin memakai radius md, bukan pill */
+[data-area='admin'] {
+  --radius-control: var(--radius-md);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Token tema Tailwind v4 (menghasilkan utility)                    */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* §5.1 Hanya dua breakpoint desain: tablet 744, desktop 1280.
+     Reset breakpoint default Tailwind (sm/md/lg/xl/2xl). */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 46.5rem; /* 744px */
+  --breakpoint-desktop: 80rem; /* 1280px */
+
+  /* §3 Font — hanya Merriweather Sans (heading) & Inter (UI) */
+  --font-heading:
+    'Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui:
+    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* §4 Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* §4 Shadow */
+  --shadow-primary: 0 8px 24px rgb(15 125 116 / 30%);
+  --shadow-glow-accent: 0 0 12px rgb(92 224 207 / 70%);
+  /* Elevasi netral untuk menu/dropdown/popover (bukan kartu; kartu tanpa shadow). */
+  --shadow-overlay: 0 12px 32px rgb(18 48 45 / 16%);
+}
+
+/* Warna dijembatani secara inline agar utility selalu merujuk token mentah. */
+@theme inline {
+  /* Warna brand & permukaan */
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-brand-accent: var(--brand-accent);
+  --color-coral: var(--coral);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-bg: var(--bg);
+  --color-bg-admin: var(--bg-admin);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-tint-strong: var(--tint-strong);
+
+  /* Teks sekunder (nama JSON: text-muted / text-muted-strong) */
+  --color-muted-strong: var(--text-muted-strong);
+
+  /* Status: warna kuat untuk teks/ikon, -soft untuk latar badge */
+  --color-success: var(--success-text);
+  --color-success-soft: var(--success-bg);
+  --color-danger: var(--danger-text);
+  --color-danger-soft: var(--danger-bg);
+  --color-warning: var(--warning-text);
+  --color-warning-soft: var(--warning-bg);
+  --color-neutral: var(--neutral-text);
+  --color-neutral-soft: var(--neutral-bg);
+
+  /* Bridge semantik shadcn-vue */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar shadcn */
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}

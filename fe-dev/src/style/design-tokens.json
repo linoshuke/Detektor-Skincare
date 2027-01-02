@@ -1,0 +1,614 @@
+{
+  "$description": "AReal: Skincare Detector design tokens v1.5. Sumber: 03-design-spec.md",
+  "color": {
+    "primary": {
+      "$type": "color",
+      "$value": "#0F7D74"
+    },
+    "primary-strong": {
+      "$type": "color",
+      "$value": "#0A5F58"
+    },
+    "brand-accent": {
+      "$type": "color",
+      "$value": "#5CE1CE"
+    },
+    "coral": {
+      "$type": "color",
+      "$value": "#FF8A7A"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#12302D"
+    },
+    "ink-deep": {
+      "$type": "color",
+      "$value": "#0F3D3E"
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "#5E7A76"
+    },
+    "text-muted-strong": {
+      "$type": "color",
+      "$value": "#54706C"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "#93A7A4"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#DCE6E4"
+    },
+    "line-soft": {
+      "$type": "color",
+      "$value": "#E2EAE8"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "#F8FAF9"
+    },
+    "bg-admin": {
+      "$type": "color",
+      "$value": "#F4F8F7"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "#EBF7F5"
+    },
+    "tint-strong": {
+      "$type": "color",
+      "$value": "#BFEDE7"
+    },
+    "status": {
+      "success": {
+        "bg": {
+          "$type": "color",
+          "$value": "#DDF5F1"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#0A5F58"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$type": "color",
+          "$value": "#FFE6E1"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#A93F30"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$type": "color",
+          "$value": "#FFF1D6"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#805800"
+        }
+      },
+      "neutral": {
+        "bg": {
+          "$type": "color",
+          "$value": "#EDF1F0"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#54706C"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "#12302D73"
+    },
+    "flag": {
+      "red": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.status.danger.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.status.danger.text}"
+        }
+      },
+      "yellow": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.status.warning.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.status.warning.text}"
+        }
+      },
+      "green": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.status.success.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.status.success.text}"
+        }
+      }
+    }
+  },
+  "gradient": {
+    "soft": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E4F8F3",
+          "position": 0
+        },
+        {
+          "color": "#FFEFEA",
+          "position": 1
+        }
+      ]
+    },
+    "admin": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#0F7D74",
+          "position": 0
+        },
+        {
+          "color": "#0A4F4A",
+          "position": 1
+        }
+      ]
+    },
+    "brand": {
+      "$type": "gradient",
+      "$description": "03_DESIGN_SPEC.md §2.3; fungsi final menunggu inspeksi node-id=24-8.",
+      "$value": [
+        {
+          "color": "#0F766E",
+          "position": 0
+        },
+        {
+          "color": "#14B8A6",
+          "position": 1
+        }
+      ]
+    }
+  },
+  "font": {
+    "family": {
+      "heading": {
+        "$type": "fontFamily",
+        "$value": [
+          "Merriweather Sans",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "ui": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": 700,
+        "fontSize": "36px",
+        "lineHeight": "44px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        }
+      }
+    },
+    "h1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": 700,
+        "fontSize": "28px",
+        "lineHeight": "36px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        }
+      }
+    },
+    "h2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": 700,
+        "fontSize": "22px",
+        "lineHeight": "30px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "20px",
+          "lineHeight": "28px"
+        }
+      }
+    },
+    "h3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": 700,
+        "fontSize": "18px",
+        "lineHeight": "26px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "18px",
+          "lineHeight": "26px"
+        }
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": 700,
+        "fontSize": "14px",
+        "lineHeight": "20px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      }
+    },
+    "reading": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": 400,
+        "fontSize": "16px",
+        "lineHeight": "26px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "15px",
+          "lineHeight": "24px"
+        }
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontWeight": 400,
+        "fontSize": "14px",
+        "lineHeight": "20px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      }
+    },
+    "button": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontWeight": 600,
+        "fontSize": "14px",
+        "lineHeight": "20px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontWeight": 600,
+        "fontSize": "13px",
+        "lineHeight": "18px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontWeight": 400,
+        "fontSize": "12px",
+        "lineHeight": "16px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "12px",
+          "lineHeight": "16px"
+        }
+      }
+    },
+    "badge": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontWeight": 700,
+        "fontSize": "11px",
+        "lineHeight": "14px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "11px",
+          "lineHeight": "14px"
+        }
+      }
+    },
+    "stat": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontWeight": 700,
+        "fontSize": "32px",
+        "lineHeight": "40px"
+      },
+      "$extensions": {
+        "mobile": {
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        }
+      }
+    }
+  },
+  "spacing": {
+    "4": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "48px"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  },
+  "size": {
+    "control": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "header-mobile": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "header": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "rail": {
+      "$type": "dimension",
+      "$value": "92px"
+    },
+    "sidebar-user": {
+      "$type": "dimension",
+      "$value": "280px"
+    },
+    "sidebar-admin": {
+      "$type": "dimension",
+      "$value": "260px"
+    },
+    "insight-panel": {
+      "$type": "dimension",
+      "$value": "360px"
+    },
+    "content-tablet": {
+      "$type": "dimension",
+      "$value": "720px"
+    },
+    "content-desktop": {
+      "$type": "dimension",
+      "$value": "880px"
+    },
+    "modal": {
+      "$type": "dimension",
+      "$value": "520px"
+    },
+    "flag-chip": {
+      "$type": "dimension",
+      "$value": "26px"
+    }
+  },
+  "breakpoint": {
+    "tablet": {
+      "$type": "dimension",
+      "$value": "744px"
+    },
+    "desktop": {
+      "$type": "dimension",
+      "$value": "1280px"
+    }
+  },
+  "shadow": {
+    "primary": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "24px",
+        "spread": "0px",
+        "color": "#0F7D744D"
+      }
+    },
+    "glow-accent": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "12px",
+        "spread": "0px",
+        "color": "#5CE0CFB3"
+      }
+    }
+  },
+  "screen": {
+    "scan": {
+      "$description": "Layar penuh tanpa sidebar. Mobile/iPad: kamera. Desktop: dropzone upload, tanpa kamera.",
+      "padding": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "header-height": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "banner-height": {
+        "$type": "dimension",
+        "$value": "33px"
+      },
+      "mode-toggle": {
+        "width": {
+          "$type": "dimension",
+          "$value": "215px"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "46px"
+        },
+        "segment-height": {
+          "$type": "dimension",
+          "$value": "36px"
+        }
+      },
+      "viewfinder-min-height": {
+        "$type": "dimension",
+        "$value": "280px"
+      },
+      "frame-guide": {
+        "$type": "dimension",
+        "$value": "240px"
+      },
+      "scan-line": {
+        "width": {
+          "$type": "dimension",
+          "$value": "200px"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "3px"
+        }
+      },
+      "controls-height": {
+        "$type": "dimension",
+        "$value": "95px"
+      },
+      "shutter": {
+        "$type": "dimension",
+        "$value": "84px"
+      },
+      "gallery-button": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "camera": {
+        "switch-button": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "switch-inset-right": {
+          "$type": "dimension",
+          "$value": "24px"
+        }
+      },
+      "desktop-dropzone": {
+        "border-width": {
+          "$type": "dimension",
+          "$value": "1.5px"
+        },
+        "border-color": {
+          "$type": "color",
+          "$value": "{color.primary}"
+        },
+        "button-height": {
+          "$type": "dimension",
+          "$value": "44px"
+        }
+      }
+    }
+  }
+}

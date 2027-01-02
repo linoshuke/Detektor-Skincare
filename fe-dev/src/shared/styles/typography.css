@@ -1,0 +1,148 @@
+/*
+ * typography.css — skala tipografi 03_DESIGN_SPEC.md §3.
+ * Hanya Merriweather Sans (heading/bacaan) dan Inter (UI).
+ * Setiap kelas .type-* sudah responsif: ukuran mobile menjadi default,
+ * dan naik ke ukuran ≥744px (tablet/desktop) lewat media query token.
+ * Satuan rem (basis 16px).
+ */
+
+.type-display,
+.type-h1,
+.type-h2,
+.type-h3,
+.type-title,
+.type-reading {
+  font-family: var(--font-heading);
+}
+
+.type-body,
+.type-button,
+.type-label,
+.type-caption,
+.type-badge,
+.type-stat {
+  font-family: var(--font-ui);
+}
+
+/* Display — Merriweather 700, 28/36 → 36/44 */
+.type-display {
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 46.5rem) {
+  .type-display {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+/* H1 — 24/32 → 28/36 */
+.type-h1 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 46.5rem) {
+  .type-h1 {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+}
+
+/* H2 — 20/28 → 22/30 */
+.type-h2 {
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+@media (min-width: 46.5rem) {
+  .type-h2 {
+    font-size: 1.375rem;
+    line-height: 1.875rem;
+  }
+}
+
+/* H3 — 18/26 (sama di semua ukuran) */
+.type-h3 {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+/* Title — 14/20 */
+.type-title {
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Reading — Merriweather 400, 15/24 → 16/26 */
+.type-reading {
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+@media (min-width: 46.5rem) {
+  .type-reading {
+    font-size: 1rem;
+    line-height: 1.625rem;
+  }
+}
+
+/* Body — Inter 400, 14/20 */
+.type-body {
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Button — Inter 600, 14/20 */
+.type-button {
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Label — Inter 600, 13/18 */
+.type-label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+/* Caption — Inter 400, 12/16 */
+.type-caption {
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* Badge — Inter 700, 11/14 (ukuran teks minimum 11px) */
+.type-badge {
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+/* Stat — Inter 700, 28/36 → 32/40, angka tabular */
+.type-stat {
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 46.5rem) {
+  .type-stat {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+}
+
+/* Angka tabel/KPI memakai tabular-nums (03 §3) */
+.nums-tabular {
+  font-variant-numeric: tabular-nums;
+}
