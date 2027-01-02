@@ -58,13 +58,25 @@ function openFilePicker(): void {
 
 function onInputChange(event: Event): void {
   const input = event.target as HTMLInputElement
-  void processFile(input.files?.[0])
+  const files = Array.from(input.files ?? [])
   input.value = ''
+  if (files.length > 1) {
+    errorMessage.value = 'Please select one image at a time.'
+    emit('invalid', errorMessage.value)
+    return
+  }
+  void processFile(files[0])
 }
 
 function onDrop(event: DragEvent): void {
   dragging.value = false
-  void processFile(event.dataTransfer?.files?.[0])
+  const files = Array.from(event.dataTransfer?.files ?? [])
+  if (files.length > 1) {
+    errorMessage.value = 'Please select one image at a time.'
+    emit('invalid', errorMessage.value)
+    return
+  }
+  void processFile(files[0])
 }
 
 function onDragOver(event: DragEvent): void {
@@ -80,7 +92,12 @@ function onPaste(event: ClipboardEvent): void {
   const file = Array.from(event.clipboardData?.files ?? []).find((item) =>
     item.type.startsWith('image/'),
   )
-  if (file) void processFile(file)
+  if (file) {
+    void processFile(file)
+  } else {
+    // 02 §5: clipboard tanpa gambar diabaikan dengan pesan singkat.
+    errorMessage.value = 'Clipboard does not contain an image.'
+  }
 }
 
 async function onScreenCapture(): Promise<void> {

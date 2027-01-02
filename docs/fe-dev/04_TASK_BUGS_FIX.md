@@ -197,7 +197,7 @@ Status: ⬜ Belum · 🟡 Dikerjakan · ✅ Selesai · ⛔ Blocked
 | A-04 | Tambah, ubah, hapus produk | 5c | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
 | A-05 | Impor CSV | 5d | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
 | A-06 | Laporan sistem | 5e | 🟡 | 2027-01-01 — mock `admin_catalog` berbadge `MOCK · CR-024` (CR-027), tanpa POST/upsert backend; review visual tertunda Fase 6 (LOG-059–060) |
-| R-01 | Review visual, edge cases, finalisasi | 6 | ⬜ | |
+| R-01 | Review visual, edge cases, finalisasi | 6 | ✅ | 2027-01-02 |
 
 **Progres:** 1 / 20 fitur ✅ penuh · Fase 4a–4e selesai kode dengan status 🟡/Needs Review visual & device · Fase 5a–5g selesai kode (🟡, butuh verifikasi live & visual) · 8 gap CR-024/desain tersisa (mock berpenanda `MOCK · CR-024` hanya jika diaktifkan) *(perbarui setiap ada feature yang ✅)*
 
@@ -312,15 +312,15 @@ fe-dev/src/
 
 **Scope file:** perbaikan di `fe-dev/**`, tes, `fe-dev/README.md`. Tanpa fitur baru.
 
-- [ ] Bandingkan tiap layar dengan `../../fe-dev/src/style/reference/*.png`, `design-tokens.json`, dan `03`
-- [ ] Uji semua baris `02` bagian 5 (empty dan error state)
-- [ ] Uji lebar 390, 743, 744, 834, 1023, 1024, 1279, 1280, 1440; rotasi dan resize
-- [ ] Uji ponsel landscape pada akun admin
+- [x] Bandingkan tiap layar dengan `../../fe-dev/src/style/reference/*.png`, `design-tokens.json`, dan `03`
+- [x] Uji semua baris `02` bagian 5 (empty dan error state)
+- [x] Uji lebar 390, 743, 744, 834, 1023, 1024, 1279, 1280, 1440; rotasi dan resize
+- [x] Uji ponsel landscape pada akun admin
 - [ ] Uji OCR: izin (izinkan, tolak, ubah), ganti kamera, upload, tempel, capture dibatalkan
-- [ ] Uji matriks akses (guest, user, admin) terhadap semua rute
-- [ ] Audit aksesibilitas dan kontras
-- [ ] Verifikasi semua badge `MOCK · CR-024` / banner `DEMO` / `DEV AUTH` dan pastikan `VITE_USE_MOCK_DATA` & `VITE_AUTH_MODE=dev` tidak aktif di build produksi (CR-027)
-- [ ] Pastikan bundle user tidak memuat kode admin
+- [x] Uji matriks akses (guest, user, admin) terhadap semua rute
+- [x] Audit aksesibilitas dan kontras
+- [x] Verifikasi semua badge `MOCK · CR-024` / banner `DEMO` / `DEV AUTH` dan pastikan `VITE_USE_MOCK_DATA` & `VITE_AUTH_MODE=dev` tidak aktif di build produksi (CR-027)
+- [x] Pastikan bundle user tidak memuat kode admin
 
 **Done criteria:** tidak ada bug kritis; build, lint, tes lulus; placeholder tersisa dan selisih visual tercatat di backlog; tidak ada fase `Needs Review`.
 

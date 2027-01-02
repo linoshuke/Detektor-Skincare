@@ -62,12 +62,18 @@ describe('Button', () => {
 })
 
 describe('Checkbox', () => {
-  it('merender role checkbox dan dapat diinteraksi', async () => {
+  it('merender role checkbox dan memancarkan update:modelValue saat diklik', async () => {
     const w = mount(Checkbox, { props: { modelValue: false, id: 'cb' } })
     const root = w.find('button[role="checkbox"]')
     expect(root.attributes('aria-checked')).toBe('false')
     await root.trigger('click')
-    expect(root.exists()).toBe(true)
+    // Regresi Fase 6: reka-ui v2.13 CheckboxRoot memancarkan `update:modelValue`,
+    // bukan `update:checked`; v-model consent harus benar-benar berubah.
+    expect(w.emitted('update:modelValue')).toEqual([[true]])
+    await w.setProps({ modelValue: true })
+    expect(root.attributes('aria-checked')).toBe('true')
+    await root.trigger('click')
+    expect(w.emitted('update:modelValue')).toEqual([[true], [false]])
   })
 })
 
